@@ -1,6 +1,8 @@
 package com.hotdogs.app.data.local.entities
 
 import androidx.room3.*
+import com.example.hotdog.domain.entities.Caja
+import com.example.hotdog.domain.entities.Usuario
 
 @Entity(
     tableName = "movimientos_caja",

@@ -1,6 +1,8 @@
-package com.hotdogs.app.data.local.entities
+package com.example.hotdog.domain.entities
 
 import androidx.room3.*
+import com.hotdogs.app.data.local.entities.Orden
+import java.util.UUID
 
 @Entity(
     tableName = "pagos",
@@ -16,7 +18,7 @@ import androidx.room3.*
 )
 data class Pago(
     @PrimaryKey
-    val id: String = java.util.UUID.randomUUID().toString(),
+    val id: String = UUID.randomUUID().toString(),
 
     val ordenId: String,
     val metodo: String, // EFECTIVO, TRANSFERENCIA, TARJETA
