@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/transparent"
+    android:orientation="vertical">
+
+    <!-- Hero Image -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/modal_hero_height">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivDishHero"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/surface_divider"
+            android:contentDescription="@string/cd_favorite"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Hotdog.SheetHero" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/favorite_btn_modal_size"
+            android:layout_height="@dimen/favorite_btn_modal_size"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="@dimen/space_base"
+            android:layout_marginTop="@dimen/space_base"
+            app:cardBackgroundColor="@color/surface_white_90"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_back"
+                android:src="@drawable/ic_chevron_left" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnModalFavorite"
+            android:layout_width="@dimen/favorite_btn_modal_size"
+            android:layout_height="@dimen/favorite_btn_modal_size"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="@dimen/space_base"
+            android:layout_marginEnd="@dimen/space_base"
+            app:cardBackgroundColor="@color/surface_white_90"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="4dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/ivModalFavorite"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_favorite"
+                android:src="@drawable/ic_heart_outline" />
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+    <!-- Overlapping White Content Sheet -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-24dp"
+        app:cardBackgroundColor="@color/brand_bg"
+        app:cardElevation="0dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Hotdog.SheetHero"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/space_xl"
+            android:paddingTop="@dimen/space_lg"
+            android:paddingBottom="@dimen/space_xl">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="40dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="@dimen/space_base"
+                app:cardBackgroundColor="@color/surface_border"
+                app:cardCornerRadius="2dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp" />
+
+            <!-- Title, Category & Tag Badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.example.hotdog.ui.components.CustomTextView
+                        android:id="@+id/tvDishTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/text_modal_title"
+                        android:textStyle="bold" />
+
+                    <com.example.hotdog.ui.components.CustomTextView
+                        android:id="@+id/tvDishCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/brand_rust"
+                    app:cardCornerRadius="@dimen/radius_sm"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <com.example.hotdog.ui.components.CustomTextView
+                        android:id="@+id/tvDishBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="@color/text_inverse"
+                        android:textSize="@dimen/text_xs"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Rating Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.example.hotdog.ui.components.CustomTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/rating_stars_five"
+                    android:textColor="@color/brand_mustard"
+                    android:textSize="@dimen/text_base" />
+
+                <com.example.hotdog.ui.components.CustomTextView
+                    android:id="@+id/tvDishRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="@dimen/text_sm"
+                    android:textStyle="bold" />
+
+                <com.example.hotdog.ui.components.CustomTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/modal_reviews_count"
+                    android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
+            </LinearLayout>
+
+            <!-- Quantity Stepper & Total Price -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="@dimen/space_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/brand_mustard_15"
+                    app:cardCornerRadius="@dimen/radius_md"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/space_xs">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDecrease"
+                            style="@style/Widget.Hotdog.StepperButton"
+                            android:text="@string/action_decrease_qty" />
+
+                        <com.example.hotdog.ui.components.CustomTextView
+                            android:id="@+id/tvQuantity"
+                            android:layout_width="40dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_base"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnIncrease"
+                            style="@style/Widget.Hotdog.StepperButton"
+                            android:text="@string/action_increase_qty" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:orientation="vertical">
+
+                    <com.example.hotdog.ui.components.CustomTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/modal_total_label"
+                        android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
+
+                    <com.example.hotdog.ui.components.CustomTextView
+                        android:id="@+id/tvTotalPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/brand_mustard"
+                        android:textSize="@dimen/text_price_large"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Description -->
+            <com.example.hotdog.ui.components.CustomTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_xs"
+                android:text="@string/modal_description_label"
+                android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:id="@+id/tvDishDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_lg"
+                android:textAppearance="@style/TextAppearance.Hotdog.Body" />
+
+            <!-- Primary Action Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddToOrder"
+                style="@style/Widget.Hotdog.PrimaryButton"
+                android:layout_width="match_parent"
+                android:text="@string/action_add_to_order" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

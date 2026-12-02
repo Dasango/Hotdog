@@ -1,3 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hotdog</string>
+    <string name="app_name">Sabor Artesanal</string>
+
+    <!-- Top Header -->
+    <string name="header_brand_prefix">Nuestro</string>
+    <string name="header_brand_title">Sabor Artesanal</string>
+    <string name="cd_open_menu">Abrir menú</string>
+    <string name="cd_notifications">Notificaciones</string>
+    <string name="toast_drawer_opened">Menú lateral abierto</string>
+    <string name="toast_notifications_count">Tienes 2 notificaciones nuevas</string>
+
+    <!-- Search Bar -->
+    <string name="search_hint">Buscar comida...</string>
+    <string name="search_clear">Borrar</string>
+    <string name="cd_search_icon">Buscar</string>
+
+    <!-- Sections -->
+    <string name="section_recommended_title">Recomendado para ti</string>
+    <string name="badge_chefs_choice">Chef\'s Choice</string>
+    <string name="section_popular_title">Populares del menú</string>
+    <string name="action_see_all">Ver todo</string>
+    <string name="toast_show_all_catalog">Mostrando todo el catálogo</string>
+    <string name="empty_search_message">No encontramos platos con ese nombre.</string>
+
+    <!-- Categories -->
+    <string name="category_starters">Entradas</string>
+    <string name="category_mains">Plato Fuerte</string>
+    <string name="category_desserts">Postres</string>
+    <string name="category_drinks">Bebidas</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_menu">Menú</string>
+    <string name="nav_orders">Pedidos</string>
+    <string name="nav_profile">Perfil</string>
+    <string name="toast_tab_placeholder">Vista de \"%1$s\" (Diseño enfocado en Menú)</string>
+
+    <!-- Dish Detail Bottom Sheet -->
+    <string name="modal_reviews_count">(120+ reseñas)</string>
+    <string name="modal_total_label">Total</string>
+    <string name="modal_description_label">Descripción</string>
+    <string name="modal_default_description">Preparado al momento con ingredientes frescos seleccionados por nuestro chef.</string>
+    <string name="action_add_to_order">Agregar al Pedido</string>
+    <string name="action_decrease_qty">−</string>
+    <string name="action_increase_qty">+</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_favorite">Favorito</string>
+    <string name="cd_save_favorite">Guardar favorito</string>
+    <string name="cd_dish_image">Imagen del plato %1$s</string>
+
+    <!-- Formatting & Feedback -->
+    <string name="price_format">$%1$.2f</string>
+    <string name="rating_format">%1$.1f</string>
+    <string name="rating_stars_five">★★★★★</string>
+    <string name="toast_added_to_favorites">Añadido a favoritos: %1$s</string>
+    <string name="toast_removed_from_favorites">Quitado de favoritos</string>
+    <string name="toast_added_to_order">+%1$d %2$s agregado al pedido</string>
+
+    <!-- Sample Menu Dishes -->
+    <string name="dish_caesar_name">Ensalada César Gourmet</string>
+    <string name="dish_caesar_tag">Saludable</string>
+    <string name="dish_caesar_desc">Mix de hojas verdes orgánicas, aguacate fresco, nueces tostadas, lascas de queso parmesano y aderezo artesanal de la casa.</string>
+
+    <string name="dish_pizza_name">Pizza Rústica Artesanal</string>
+    <string name="dish_pizza_tag">Top Ventas</string>
+    <string name="dish_pizza_desc">Masa madre horneada a la leña con salsa de tomates San Marzano, mozzarella fior di latte, albahaca fresca y aceite de oliva.</string>
+
+    <string name="dish_salmon_name">Salmón a la Parrilla</string>
+    <string name="dish_salmon_tag">Chef</string>
+    <string name="dish_salmon_desc">Filete de salmón sellado con costra de hierbas finas, acompañado de espárragos salteados y reducción cítrica.</string>
+
+    <string name="dish_burger_name">Hamburguesa Brasa</string>
+    <string name="dish_burger_tag">Popular</string>
+    <string name="dish_burger_desc">Carne madurada 200g a la parrilla, queso cheddar añejo, cebolla caramelizada y pan brioche artesanal.</string>
+
+    <string name="dish_bruschetta_name">Bruschettas Mediterráneas</string>
+    <string name="dish_bruschetta_tag">Nuevo</string>
+    <string name="dish_bruschetta_desc">Pan campesino tostado al ajo con tomates cherry macerados, albahaca fresca y reducción de balsámico.</string>
+
+    <string name="dish_tacos_name">Tacos de Camarón</string>
+    <string name="dish_tacos_tag">Favorito</string>
+    <string name="dish_tacos_desc">Tres tortillas de maíz artesanal con camarones salteados al ajillo, pico de gallo de mango y crema de chipotle.</string>
+
+    <string name="dish_cake_name">Pastel de Chocolate</string>
+    <string name="dish_cake_tag">Irresistible</string>
+    <string name="dish_cake_desc">Bizcocho húmedo de cacao 70% ecuatoriano relleno de ganache sedoso y frutos rojos frescos.</string>
+
+    <string name="dish_cheesecake_name">Cheesecake Frutos Rojos</string>
+    <string name="dish_cheesecake_tag">Clásico</string>
+    <string name="dish_cheesecake_desc">Base crujiente de galleta artesanal con crema suave de queso y coulis natural de moras y fresas.</string>
+
+    <string name="dish_lemonade_name">Limonada de Hierbabuena</string>
+    <string name="dish_lemonade_tag">Refrescante</string>
+    <string name="dish_lemonade_desc">Jugo de limones recién exprimidos frappé con hojas frescas de hierbabuena orgánica.</string>
+
+    <string name="dish_coldbrew_name">Cold Brew Artesanal</string>
+    <string name="dish_coldbrew_tag">Especialidad</string>
+    <string name="dish_coldbrew_desc">Café de altura infusionado en frío durante 18 horas, servido con hielo cristalino y un toque cítrico.</string>
 </resources>

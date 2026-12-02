@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.example.hotdog.ui.components.PopularDishCard xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardPopular"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="@color/brand_bg"
+    app:cardCornerRadius="@dimen/radius_lg"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/surface_divider"
+    app:strokeWidth="@dimen/stroke_hairline">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="10dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivThumb"
+            android:layout_width="@dimen/popular_thumb_size"
+            android:layout_height="@dimen/popular_thumb_size"
+            android:background="@color/surface_divider"
+            android:contentDescription="@string/cd_favorite"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Hotdog.PopularThumb" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/btnFavoriteCard"
+            android:layout_width="@dimen/favorite_btn_row_size"
+            android:layout_height="@dimen/favorite_btn_row_size"
+            app:cardBackgroundColor="@color/brand_mustard_10"
+            app:cardCornerRadius="@dimen/radius_sm"
+            app:cardElevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:id="@+id/ivFavoriteIcon"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_save_favorite"
+                android:src="@drawable/ic_heart_outline" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.example.hotdog.ui.components.CustomTextView
+            android:id="@+id/tvDishName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="@dimen/space_sm"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Hotdog.CardTitle"
+            app:layout_constraintEnd_toStartOf="@id/btnFavoriteCard"
+            app:layout_constraintStart_toEndOf="@id/ivThumb"
+            app:layout_constraintTop_toTopOf="@id/ivThumb" />
+
+        <com.example.hotdog.ui.components.CustomTextView
+            android:id="@+id/tvCategory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textAppearance="@style/TextAppearance.Hotdog.Caption"
+            app:layout_constraintEnd_toEndOf="@id/tvDishName"
+            app:layout_constraintStart_toStartOf="@id/tvDishName"
+            app:layout_constraintTop_toBottomOf="@id/tvDishName" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="@id/ivThumb"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivThumb"
+            app:layout_constraintTop_toBottomOf="@id/tvCategory">
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rating_stars_five"
+                android:textColor="@color/brand_mustard"
+                android:textSize="@dimen/text_sm" />
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:id="@+id/tvRating"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_xs"
+                android:layout_weight="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="@dimen/text_2xs"
+                android:textStyle="bold" />
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:id="@+id/tvPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/brand_rust"
+                android:textSize="@dimen/text_card_title"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.example.hotdog.ui.components.PopularDishCard>

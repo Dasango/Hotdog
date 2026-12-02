@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/brand_bg"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/space_xl"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Material Search Input -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSearch"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_sm"
+            android:layout_marginBottom="@dimen/space_lg"
+            app:boxBackgroundColor="@color/surface_search"
+            app:boxCornerRadiusBottomEnd="@dimen/radius_lg"
+            app:boxCornerRadiusBottomStart="@dimen/radius_lg"
+            app:boxCornerRadiusTopEnd="@dimen/radius_lg"
+            app:boxCornerRadiusTopStart="@dimen/radius_lg"
+            app:boxStrokeColor="@color/brand_mustard"
+            app:endIconMode="clear_text"
+            app:hintEnabled="false"
+            app:startIconDrawable="@drawable/ic_search"
+            app:startIconTint="@color/text_muted">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/search_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingVertical="@dimen/space_md"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_muted"
+                android:textSize="@dimen/text_base" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Section: Recommended For You -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_recommended_title"
+                android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/brand_rust_10"
+                app:cardCornerRadius="@dimen/radius_xs"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <com.example.hotdog.ui.components.CustomTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="3dp"
+                    android:text="@string/badge_chefs_choice"
+                    android:textColor="@color/brand_rust"
+                    android:textSize="@dimen/text_xs"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Material Category Tabs -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:layout_marginBottom="@dimen/space_base"
+            android:background="@color/brand_bg"
+            app:tabIndicatorColor="@color/brand_mustard"
+            app:tabIndicatorFullWidth="true"
+            app:tabIndicatorHeight="@dimen/category_indicator_height"
+            app:tabMode="scrollable"
+            app:tabRippleColor="@color/brand_mustard_10"
+            app:tabSelectedTextColor="@color/brand_mustard"
+            app:tabTextColor="@color/text_muted" />
+
+        <!-- Horizontal Carousel -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRecommended"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/space_xl"
+            android:paddingEnd="@dimen/space_sm"
+            android:paddingBottom="@dimen/space_sm" />
+
+        <!-- Empty Search State -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/emptySearchContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:layout_marginBottom="@dimen/space_sm"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/surface_subtle"
+            app:cardCornerRadius="@dimen/radius_lg"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/surface_border"
+            app:strokeWidth="@dimen/stroke_hairline">
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:paddingHorizontal="@dimen/space_base"
+                android:paddingVertical="@dimen/space_2xl"
+                android:text="@string/empty_search_message"
+                android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Section: Popular Menu Items -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:layout_marginTop="@dimen/space_lg"
+            android:layout_marginBottom="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/section_popular_title"
+                android:textColor="@color/text_primary"
+                android:textSize="@dimen/text_popular_section"
+                android:textStyle="bold" />
+
+            <com.example.hotdog.ui.components.CustomTextView
+                android:id="@+id/tvSeeAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="@dimen/space_xs"
+                android:text="@string/action_see_all"
+                android:textColor="@color/brand_rust"
+                android:textSize="@dimen/text_sm"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Vertical Popular List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvPopular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/space_xl"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
