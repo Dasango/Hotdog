@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.hotdog.ui.components.RecommendedDishCard xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardRecommended"
     android:layout_width="@dimen/recommended_card_width"
     android:layout_height="@dimen/recommended_card_height"
     android:layout_marginEnd="@dimen/space_base"
@@ -40,7 +39,7 @@
                 android:layout_height="16dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/cd_favorite"
-                android:src="@drawable/ic_heart_outline" />
+                android:src="@drawable/ic_heart_filled" />
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
@@ -59,12 +58,13 @@
                 android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
-                <com.example.hotdog.ui.components.CustomTextView
+                <TextView
                     android:id="@+id/tvDishName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:maxLines="1"
+                    android:text="@string/dish_caesar_name"
                     android:textColor="@color/text_inverse"
                     android:textSize="@dimen/text_card_title"
                     android:textStyle="bold" />
@@ -76,7 +76,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -92,12 +92,13 @@
                         app:cardElevation="0dp"
                         app:strokeWidth="0dp">
 
-                        <com.example.hotdog.ui.components.CustomTextView
+                        <TextView
                             android:id="@+id/tvPrice"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:paddingHorizontal="6dp"
                             android:paddingVertical="2dp"
+                            android:text="$12.50"
                             android:textColor="@color/text_inverse"
                             android:textSize="@dimen/text_sm"
                             android:textStyle="bold" />
@@ -108,4 +109,4 @@
 
     </FrameLayout>
 
-</com.example.hotdog.ui.components.RecommendedDishCard>
+</com.google.android.material.card.MaterialCardView>

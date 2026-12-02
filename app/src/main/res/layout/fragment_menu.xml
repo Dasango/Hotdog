@@ -56,7 +56,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -71,7 +71,7 @@
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
-                <com.example.hotdog.ui.components.CustomTextView
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingHorizontal="8dp"
@@ -97,42 +97,57 @@
             app:tabMode="scrollable"
             app:tabRippleColor="@color/brand_mustard_10"
             app:tabSelectedTextColor="@color/brand_mustard"
-            app:tabTextColor="@color/text_muted" />
+            app:tabTextColor="@color/text_muted">
 
-        <!-- Horizontal Carousel -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvRecommended"
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/category_starters" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/category_mains" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/category_desserts" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/category_drinks" />
+        </com.google.android.material.tabs.TabLayout>
+
+        <!-- Ejemplo visual de carrusel horizontal (sustituir luego por RecyclerView + datos reales) -->
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:paddingStart="@dimen/space_xl"
             android:paddingEnd="@dimen/space_sm"
-            android:paddingBottom="@dimen/space_sm" />
+            android:paddingBottom="@dimen/space_sm"
+            android:scrollbars="none">
 
-        <!-- Empty Search State -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/emptySearchContainer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="@dimen/space_xl"
-            android:layout_marginBottom="@dimen/space_sm"
-            android:visibility="gone"
-            app:cardBackgroundColor="@color/surface_subtle"
-            app:cardCornerRadius="@dimen/radius_lg"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/surface_border"
-            app:strokeWidth="@dimen/stroke_hairline">
-
-            <com.example.hotdog.ui.components.CustomTextView
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:paddingHorizontal="@dimen/space_base"
-                android:paddingVertical="@dimen/space_2xl"
-                android:text="@string/empty_search_message"
-                android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
-        </com.google.android.material.card.MaterialCardView>
+                android:orientation="horizontal">
+
+                <include
+                    android:id="@+id/cardRec1"
+                    layout="@layout/item_recommended_dish" />
+
+                <include
+                    android:id="@+id/cardRec2"
+                    layout="@layout/item_recommended_dish" />
+
+                <include
+                    android:id="@+id/cardRec3"
+                    layout="@layout/item_recommended_dish" />
+            </LinearLayout>
+        </HorizontalScrollView>
 
         <!-- Section: Popular Menu Items -->
         <LinearLayout
@@ -144,7 +159,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -153,7 +168,7 @@
                 android:textSize="@dimen/text_popular_section"
                 android:textStyle="bold" />
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:id="@+id/tvSeeAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -167,13 +182,25 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Vertical Popular List -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvPopular"
+        <!-- Ejemplo visual de lista vertical (sustituir luego por RecyclerView + datos reales) -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/space_xl"
-            android:nestedScrollingEnabled="false" />
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/cardPop1"
+                layout="@layout/item_popular_dish" />
+
+            <include
+                android:id="@+id/cardPop2"
+                layout="@layout/item_popular_dish" />
+
+            <include
+                android:id="@+id/cardPop3"
+                layout="@layout/item_popular_dish" />
+        </LinearLayout>
 
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

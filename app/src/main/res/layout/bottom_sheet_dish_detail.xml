@@ -58,7 +58,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/cd_favorite"
-                android:src="@drawable/ic_heart_outline" />
+                android:src="@drawable/ic_heart_filled" />
         </com.google.android.material.card.MaterialCardView>
     </FrameLayout>
 
@@ -104,19 +104,21 @@
                     android:layout_weight="1"
                     android:orientation="vertical">
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:id="@+id/tvDishTitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:text="@string/dish_caesar_name"
                         android:textColor="@color/text_primary"
                         android:textSize="@dimen/text_modal_title"
                         android:textStyle="bold" />
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:id="@+id/tvDishCategory"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:text="@string/category_mains"
                         android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
                 </LinearLayout>
 
@@ -128,12 +130,13 @@
                     app:cardElevation="0dp"
                     app:strokeWidth="0dp">
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:id="@+id/tvDishBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:paddingHorizontal="10dp"
                         android:paddingVertical="4dp"
+                        android:text="@string/dish_caesar_tag"
                         android:textColor="@color/text_inverse"
                         android:textSize="@dimen/text_xs"
                         android:textStyle="bold" />
@@ -148,23 +151,24 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <com.example.hotdog.ui.components.CustomTextView
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/rating_stars_five"
                     android:textColor="@color/brand_mustard"
                     android:textSize="@dimen/text_base" />
 
-                <com.example.hotdog.ui.components.CustomTextView
+                <TextView
                     android:id="@+id/tvDishRating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
+                    android:text="4.8"
                     android:textColor="@color/text_primary"
                     android:textSize="@dimen/text_sm"
                     android:textStyle="bold" />
 
-                <com.example.hotdog.ui.components.CustomTextView
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
@@ -200,11 +204,12 @@
                             style="@style/Widget.Hotdog.StepperButton"
                             android:text="@string/action_decrease_qty" />
 
-                        <com.example.hotdog.ui.components.CustomTextView
+                        <TextView
                             android:id="@+id/tvQuantity"
                             android:layout_width="40dp"
                             android:layout_height="wrap_content"
                             android:gravity="center"
+                            android:text="1"
                             android:textColor="@color/text_primary"
                             android:textSize="@dimen/text_base"
                             android:textStyle="bold" />
@@ -227,16 +232,17 @@
                     android:gravity="end"
                     android:orientation="vertical">
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/modal_total_label"
                         android:textAppearance="@style/TextAppearance.Hotdog.Caption" />
 
-                    <com.example.hotdog.ui.components.CustomTextView
+                    <TextView
                         android:id="@+id/tvTotalPrice"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="$12.50"
                         android:textColor="@color/brand_mustard"
                         android:textSize="@dimen/text_price_large"
                         android:textStyle="bold" />
@@ -244,18 +250,19 @@
             </LinearLayout>
 
             <!-- Description -->
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/space_xs"
                 android:text="@string/modal_description_label"
                 android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:id="@+id/tvDishDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/space_lg"
+                android:text="@string/dish_caesar_desc"
                 android:textAppearance="@style/TextAppearance.Hotdog.Body" />
 
             <!-- Primary Action Button -->

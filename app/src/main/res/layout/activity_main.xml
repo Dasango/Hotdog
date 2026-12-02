@@ -28,13 +28,13 @@
             android:gravity="center"
             android:orientation="vertical">
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/header_brand_prefix"
                 android:textAppearance="@style/TextAppearance.Hotdog.BrandOverline" />
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/header_brand_title"
@@ -43,8 +43,9 @@
 
     </com.google.android.material.appbar.MaterialToolbar>
 
-    <androidx.fragment.app.FragmentContainerView
+    <include
         android:id="@+id/fragmentContainer"
+        layout="@layout/fragment_menu"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toTopOf="@id/bottomNav"

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.example.hotdog.ui.components.PopularDishCard xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cardPopular"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="14dp"
@@ -48,7 +47,7 @@
                 android:src="@drawable/ic_heart_outline" />
         </com.google.android.material.card.MaterialCardView>
 
-        <com.example.hotdog.ui.components.CustomTextView
+        <TextView
             android:id="@+id/tvDishName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -56,16 +55,18 @@
             android:layout_marginEnd="@dimen/space_sm"
             android:ellipsize="end"
             android:maxLines="1"
+            android:text="@string/dish_cake_name"
             android:textAppearance="@style/TextAppearance.Hotdog.CardTitle"
             app:layout_constraintEnd_toStartOf="@id/btnFavoriteCard"
             app:layout_constraintStart_toEndOf="@id/ivThumb"
             app:layout_constraintTop_toTopOf="@id/ivThumb" />
 
-        <com.example.hotdog.ui.components.CustomTextView
+        <TextView
             android:id="@+id/tvCategory"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
+            android:text="@string/category_desserts"
             android:textAppearance="@style/TextAppearance.Hotdog.Caption"
             app:layout_constraintEnd_toEndOf="@id/tvDishName"
             app:layout_constraintStart_toStartOf="@id/tvDishName"
@@ -83,27 +84,29 @@
             app:layout_constraintStart_toEndOf="@id/ivThumb"
             app:layout_constraintTop_toBottomOf="@id/tvCategory">
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/rating_stars_five"
                 android:textColor="@color/brand_mustard"
                 android:textSize="@dimen/text_sm" />
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:id="@+id/tvRating"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/space_xs"
                 android:layout_weight="1"
+                android:text="5.0"
                 android:textColor="@color/text_secondary"
                 android:textSize="@dimen/text_2xs"
                 android:textStyle="bold" />
 
-            <com.example.hotdog.ui.components.CustomTextView
+            <TextView
                 android:id="@+id/tvPrice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:text="$6.80"
                 android:textColor="@color/brand_rust"
                 android:textSize="@dimen/text_card_title"
                 android:textStyle="bold" />
@@ -111,4 +114,4 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</com.example.hotdog.ui.components.PopularDishCard>
+</com.google.android.material.card.MaterialCardView>
