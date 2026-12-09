@@ -39,6 +39,8 @@ android {
 dependencies {
     implementation(project(":core:designsystem"))
     implementation(project(":core:database"))
+    implementation(project(":core:data"))
+    implementation(project(":core:domain"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
