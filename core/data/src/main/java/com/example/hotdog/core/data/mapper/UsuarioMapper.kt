@@ -16,6 +16,7 @@ fun UsuarioEntity.toMap(): Map<String, Any?> =
         "id" to id,
         "nombre" to nombre,
         "passwordHash" to passwordHash,
+        "passwordSalt" to passwordSalt,
         "creadoEn" to creadoEn,
     )
 
@@ -24,5 +25,6 @@ fun DocumentSnapshot.toUsuarioEntity(): UsuarioEntity =
         id = getString("id") ?: id,
         nombre = getString("nombre") ?: "",
         passwordHash = getString("passwordHash") ?: "",
+        passwordSalt = getString("passwordSalt") ?: "",
         creadoEn = getLong("creadoEn") ?: 0L,
     )

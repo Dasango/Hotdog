@@ -13,5 +13,6 @@ data class UsuarioEntity(
     @PrimaryKey val id: String = UUID.randomUUID().toString(),
     val nombre: String,
     val passwordHash: String,
+    val passwordSalt: String,
     val creadoEn: Long = System.currentTimeMillis(),
 )
