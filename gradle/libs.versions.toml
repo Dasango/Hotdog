@@ -12,6 +12,7 @@ picasso = "2.8"
 room3 = "3.0.3"
 ksp = "2.3.12"
 sqlite = "2.7.1"
+kotlin = "2.2.10"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -31,3 +32,4 @@ androidx-sqlite-framework = { group = "androidx.sqlite", name = "sqlite-framewor
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
