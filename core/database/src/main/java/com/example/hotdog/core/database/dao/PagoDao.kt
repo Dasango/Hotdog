@@ -3,6 +3,7 @@ package com.example.hotdog.core.database.dao
 import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.Query
+import androidx.room3.Upsert
 import com.example.hotdog.core.database.entity.PagoEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -19,4 +20,10 @@ interface PagoDao {
             "WHERE o.negocioId = :negocioId ORDER BY p.pagadoEn DESC"
     )
     fun observarDeNegocio(negocioId: String): Flow<List<PagoEntity>>
+
+    @Upsert
+    suspend fun guardarTodos(pagos: List<PagoEntity>)
+
+    @Query("SELECT * FROM pagos WHERE id = :id")
+    suspend fun obtener(id: String): PagoEntity?
 }

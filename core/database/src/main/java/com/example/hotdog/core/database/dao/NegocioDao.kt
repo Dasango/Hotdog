@@ -22,4 +22,7 @@ interface NegocioDao {
 
     @Query("DELETE FROM negocios WHERE id = :id")
     suspend fun borrar(id: String)
+
+    @Upsert
+    suspend fun guardarTodos(negocios: List<NegocioEntity>)
 }

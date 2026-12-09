@@ -28,4 +28,10 @@ interface ItemStockDao {
 
     @Query("DELETE FROM items_stock WHERE id = :id")
     suspend fun borrar(id: String)
+
+    @Upsert
+    suspend fun guardarTodos(items: List<ItemStockEntity>)
+
+    @Query("SELECT id FROM items_stock WHERE negocioId = :negocioId")
+    suspend fun idsDeNegocio(negocioId: String): List<String>
 }

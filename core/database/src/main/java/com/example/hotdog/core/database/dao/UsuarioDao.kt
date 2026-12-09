@@ -4,6 +4,7 @@ import androidx.room3.Dao
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Update
+import androidx.room3.Upsert
 import com.example.hotdog.core.database.entity.UsuarioEntity
 
 @Dao
@@ -19,4 +20,7 @@ interface UsuarioDao {
 
     @Query("SELECT * FROM usuarios WHERE nombre = :nombre")
     suspend fun obtenerPorNombre(nombre: String): UsuarioEntity?
+
+    @Upsert
+    suspend fun guardar(usuario: UsuarioEntity)
 }

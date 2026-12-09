@@ -13,4 +13,10 @@ interface MetodoPagoDao {
 
     @Query("SELECT * FROM metodos_pago WHERE negocioId = :negocioId ORDER BY nombre")
     fun observarDeNegocio(negocioId: String): Flow<List<MetodoPagoEntity>>
+
+    @Upsert
+    suspend fun guardarTodos(metodos: List<MetodoPagoEntity>)
+
+    @Query("SELECT * FROM metodos_pago WHERE id = :id")
+    suspend fun obtener(id: String): MetodoPagoEntity?
 }

@@ -16,4 +16,7 @@ interface CategoriaDao {
 
     @Query("DELETE FROM categorias WHERE id = :id")
     suspend fun borrar(id: String)
+
+    @Upsert
+    suspend fun guardarTodos(categorias: List<CategoriaEntity>)
 }

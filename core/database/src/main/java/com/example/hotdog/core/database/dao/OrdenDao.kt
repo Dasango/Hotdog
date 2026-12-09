@@ -32,4 +32,7 @@ interface OrdenDao {
 
     @Query("UPDATE ordenes SET estado = :estado WHERE id = :id")
     suspend fun cambiarEstado(id: String, estado: String)
+
+    @Upsert
+    suspend fun guardarTodos(ordenes: List<OrdenEntity>)
 }
