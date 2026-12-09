@@ -25,4 +25,10 @@ interface ProductoDao {
 
     @Query("DELETE FROM productos WHERE id = :id")
     suspend fun borrar(id: String)
+
+    @Upsert
+    suspend fun guardarTodos(productos: List<ProductoEntity>)
+
+    @Query("SELECT p.id FROM productos p INNER JOIN categorias c ON c.id = p.categoriaId WHERE c.negocioId = :negocioId")
+    suspend fun idsDeNegocio(negocioId: String): List<String>
 }

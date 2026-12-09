@@ -16,4 +16,10 @@ interface MesaDao {
 
     @Query("DELETE FROM mesas WHERE id = :id")
     suspend fun borrar(id: String)
+
+    @Upsert
+    suspend fun guardarTodos(mesas: List<MesaEntity>)
+
+    @Query("SELECT id FROM mesas WHERE negocioId = :negocioId")
+    suspend fun idsDeNegocio(negocioId: String): List<String>
 }
