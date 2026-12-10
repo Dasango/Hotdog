@@ -29,4 +29,7 @@ interface MembresiaDao {
 
     @Query("DELETE FROM membresias WHERE usuarioId = :usuarioId AND negocioId = :negocioId")
     suspend fun quitar(usuarioId: String, negocioId: String)
+
+    @Upsert
+    suspend fun guardarTodos(membresias: List<MembresiaEntity>)
 }

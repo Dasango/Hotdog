@@ -25,4 +25,7 @@ dependencyResolutionManagement {
 rootProject.name = "Hotdog"
 include(":app")
 include(":core:database")
+include(":core:model")
+include(":core:data")
+include(":core:domain")
 include(":core:designsystem")
