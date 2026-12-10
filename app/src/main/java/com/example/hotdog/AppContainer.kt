@@ -81,8 +81,6 @@ class AppContainer(context: Context) {
         usuarioRemoto,
     )
 
-    val iniciarSesion = IniciarSesion(usuarioRepository, negocioRepository, session)
-
     val registrarUsuario = RegistrarUsuario(usuarioRepository, session)
 
     val tieneNegocios = TieneNegocios(negocioRepository, session)
@@ -96,6 +94,8 @@ class AppContainer(context: Context) {
         ordenRepository,
         session,
     )
+
+    val iniciarSesion = IniciarSesion(usuarioRepository, negocioRepository, cambiarNegocio, session)
 
     val unirseConCodigo = UnirseConCodigo(negocioRepository, cambiarNegocio, session)
 

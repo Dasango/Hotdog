@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pagos_titulo">Pagos</string>
+    <string name="pagos_en_construccion">Pantalla en construcción</string>
+</resources>

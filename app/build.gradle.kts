@@ -44,10 +44,18 @@ dependencies {
 
     implementation(project(":feature:auth"))
     implementation(project(":feature:negocio"))
+    implementation(project(":feature:inicio"))
+    implementation(project(":feature:catalogo"))
+    implementation(project(":feature:caja"))
+    implementation(project(":feature:pagos"))
+    implementation(project(":feature:cocina"))
+    implementation(project(":feature:stock"))
+    implementation(project(":feature:equipo"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
+    debugImplementation(libs.androidx.activity.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)

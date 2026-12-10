@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pruebas_nombre_app">Hotdog Pruebas</string>
+    <string name="pruebas_titulo">Menú de pruebas</string>
+    <string name="pruebas_seccion_datos">Datos y sesión</string>
+    <string name="pruebas_seccion_pantallas">Pantallas</string>
+    <string name="pruebas_cargar_datos">Cargar datos de prueba</string>
+    <string name="pruebas_sesion_dueno">Sesión de prueba: dueño</string>
+    <string name="pruebas_sesion_trabajador">Sesión de prueba: trabajador (cajero)</string>
+    <string name="pruebas_sesion_cocinero">Sesión de prueba: cocinero</string>
+    <string name="pruebas_cerrar_sesion">Cerrar sesión</string>
+    <string name="pruebas_crear_invitacion">Crear código de invitación (cajero)</string>
+    <string name="pruebas_codigo_creado">Código de invitación: %1$s</string>
+    <string name="pruebas_login">Login</string>
+    <string name="pruebas_que_hacer">¿Qué quieres hacer? (crear / unirse)</string>
+    <string name="pruebas_inicio">Inicio</string>
+    <string name="pruebas_catalogo">Productos</string>
+    <string name="pruebas_caja">Caja</string>
+    <string name="pruebas_pagos">Pagos</string>
+    <string name="pruebas_cocina">Cocina</string>
+    <string name="pruebas_stock">Inventario</string>
+    <string name="pruebas_mis_negocios">Mis negocios</string>
+    <string name="pruebas_cargando">Cargando…</string>
+    <string name="pruebas_sin_sesion">Sin sesión</string>
+    <string name="pruebas_estado">Usuario: %1$s\nNegocio: %2$s\nRol: %3$s</string>
+    <string name="pruebas_datos_cargados">Datos de prueba cargados</string>
+    <string name="pruebas_error_datos">No se pudieron cargar los datos de prueba</string>
+    <string name="pruebas_sin_usuario">No se pudo entrar. Primero toca «Cargar datos de prueba».</string>
+</resources>

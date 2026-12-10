@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/brand_bg"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_xl">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/pruebas_titulo"
+            android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+
+        <TextView
+            android:id="@+id/textoEstado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            android:textAppearance="@style/TextAppearance.Hotdog.Body" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/pruebas_seccion_datos"
+            android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCargarDatos"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_cargar_datos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonSesionDueno"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_sesion_dueno" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonSesionTrabajador"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_sesion_trabajador" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonSesionCocinero"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_sesion_cocinero" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCerrarSesion"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_cerrar_sesion" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCrearInvitacion"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_crear_invitacion" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/pruebas_seccion_pantallas"
+            android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonLogin"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_login" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonQueHacer"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_que_hacer" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonInicio"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_inicio" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCatalogo"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_catalogo" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCaja"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_caja" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonPagos"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_pagos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCocina"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_cocina" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonStock"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_stock" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonMisNegocios"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_mis_negocios" />
+    </LinearLayout>
+</ScrollView>
