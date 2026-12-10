@@ -3,11 +3,13 @@
     <!-- Base Brand Palette -->
     <color name="brand_mustard">#D9A21B</color>
     <color name="brand_mustard_pressed">#C59116</color>
-    <color name="brand_mustard_10">#1AD9A21B</color>
-    <color name="brand_mustard_15">#26D9A21B</color>
-    <color name="brand_mustard_20">#33D9A21B</color>
-    <color name="brand_mustard_30">#4DD9A21B</color>
-    <color name="brand_mustard_50">#80D9A21B</color>
+    <color name="brand_mustard_light">#E8BC4E</color>
+    <color name="brand_mustard_soft">#F7E7BD</color>
+    <color name="brand_mustard_10">#F2B705</color>
+    <color name="brand_mustard_15">#B38312</color>
+    <color name="brand_mustard_20">#996E0B</color>
+    <color name="brand_mustard_30">#7A5606</color>
+    <color name="brand_mustard_50">#593E03</color>
 
     <color name="brand_rust">#8B3A2B</color>
     <color name="brand_rust_10">#1A8B3A2B</color>
