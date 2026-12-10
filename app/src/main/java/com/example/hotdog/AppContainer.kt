@@ -25,6 +25,7 @@ import com.example.hotdog.core.domain.CrearNegocio
 import com.example.hotdog.core.domain.DevolverPago
 import com.example.hotdog.core.domain.IniciarSesion
 import com.example.hotdog.core.domain.RegistrarUsuario
+import com.example.hotdog.core.domain.TieneNegocios
 import com.example.hotdog.core.domain.UnirseConCodigo
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -83,6 +84,8 @@ class AppContainer(context: Context) {
     val iniciarSesion = IniciarSesion(usuarioRepository, negocioRepository, session)
 
     val registrarUsuario = RegistrarUsuario(usuarioRepository, session)
+
+    val tieneNegocios = TieneNegocios(negocioRepository, session)
 
     val crearNegocio = CrearNegocio(negocioRepository, session)
 

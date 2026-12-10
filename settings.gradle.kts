@@ -29,3 +29,6 @@ include(":core:model")
 include(":core:data")
 include(":core:domain")
 include(":core:designsystem")
+
+include(":feature:auth")
+include(":feature:negocio")

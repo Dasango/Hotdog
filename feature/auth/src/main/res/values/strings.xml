@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_campo_obligatorio">Este campo es obligatorio</string>
+
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_nombre">Nombre de usuario</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_crear_cuenta">¿No tienes cuenta? Regístrate</string>
+    <string name="login_error">Usuario o contraseña incorrectos</string>
+
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_nombre">Nombre de usuario</string>
+    <string name="registro_password">Contraseña</string>
+    <string name="registro_confirmar">Confirmar contraseña</string>
+    <string name="registro_registrar">Registrarme</string>
+    <string name="registro_volver">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="registro_nombre_ocupado">Ese nombre ya está registrado</string>
+    <string name="registro_no_coinciden">Las contraseñas no coinciden</string>
+</resources>
