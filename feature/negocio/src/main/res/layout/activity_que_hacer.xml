@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/brand_bg"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="@dimen/space_xl">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_xl"
+        android:text="@string/que_hacer_titulo"
+        android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonCrearNegocio"
+        style="@style/Widget.Hotdog.PrimaryButton"
+        android:layout_width="match_parent"
+        android:text="@string/que_hacer_crear_negocio" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonUnirseConCodigo"
+        style="@style/Widget.Hotdog.PrimaryButton"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/space_md"
+        android:text="@string/que_hacer_unirse_con_codigo" />
+</LinearLayout>

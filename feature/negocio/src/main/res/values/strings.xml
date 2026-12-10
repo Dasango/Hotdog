@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="que_hacer_titulo">¿Qué quieres hacer?</string>
+    <string name="que_hacer_crear_negocio">Crear negocio</string>
+    <string name="que_hacer_unirse_con_codigo">Unirse con código</string>
+</resources>

@@ -43,6 +43,7 @@ dependencies {
     implementation(project(":core:domain"))
 
     implementation(project(":feature:auth"))
+    implementation(project(":feature:negocio"))
 
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
