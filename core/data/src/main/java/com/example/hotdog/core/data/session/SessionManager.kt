@@ -17,6 +17,9 @@ class SessionManager(context: Context) {
     val rol: String?
         get() = prefs.getString(ROL, null)
 
+    val ultimoNegocioId: String?
+        get() = prefs.getString(ULTIMO_NEGOCIO_ID, null)
+
     val haySesion: Boolean
         get() = usuarioId != null
 
@@ -31,17 +34,23 @@ class SessionManager(context: Context) {
     fun cambiarNegocio(negocioId: String, rol: String) {
         prefs.edit()
             .putString(NEGOCIO_ACTIVO_ID, negocioId)
+            .putString(ULTIMO_NEGOCIO_ID, negocioId)
             .putString(ROL, rol)
             .apply()
     }
 
     fun cerrarSesion() {
-        prefs.edit().clear().apply()
+        prefs.edit()
+            .remove(USUARIO_ID)
+            .remove(NEGOCIO_ACTIVO_ID)
+            .remove(ROL)
+            .apply()
     }
 
     private companion object {
         const val USUARIO_ID = "usuarioId"
         const val NEGOCIO_ACTIVO_ID = "negocioActivoId"
         const val ROL = "rol"
+        const val ULTIMO_NEGOCIO_ID = "ultimoNegocioId"
     }
 }
