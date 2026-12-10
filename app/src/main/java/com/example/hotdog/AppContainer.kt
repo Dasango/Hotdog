@@ -17,6 +17,7 @@ import com.example.hotdog.core.data.repository.StockRepositoryImpl
 import com.example.hotdog.core.data.repository.UsuarioRepository
 import com.example.hotdog.core.data.repository.UsuarioRepositoryImpl
 import com.example.hotdog.core.data.session.SessionManager
+import com.example.hotdog.core.data.sync.EscuchaEnVivo
 import com.example.hotdog.core.database.DatabaseFactory
 import com.example.hotdog.core.database.HotdogDatabase
 import com.example.hotdog.core.domain.CambiarNegocio
@@ -28,6 +29,10 @@ import com.example.hotdog.core.domain.RegistrarUsuario
 import com.example.hotdog.core.domain.TieneNegocios
 import com.example.hotdog.core.domain.UnirseConCodigo
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
 
@@ -102,4 +107,12 @@ class AppContainer(context: Context) {
     val cobrarOrden = CobrarOrden(ordenRepository, catalogoRepository, stockRepository)
 
     val devolverPago = DevolverPago(ordenRepository)
+
+    val escuchaEnVivo = EscuchaEnVivo(negocioRepository, catalogoRepository, stockRepository, ordenRepository)
+
+    init {
+        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
+            session.negocioActivo.collect { escuchaEnVivo.cambiarNegocio(it) }
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package com.example.hotdog.core.data.repository
 
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.Devolucion
 import com.example.hotdog.core.model.Orden
 import com.example.hotdog.core.model.OrdenItem
@@ -27,4 +28,5 @@ interface OrdenRepository {
     suspend fun registrarPago(pago: Pago)
     suspend fun registrarDevoluciones(devoluciones: List<Devolucion>)
     suspend fun sincronizar(negocioId: String)
+    fun escucharCambios(negocioId: String): Suscripcion
 }

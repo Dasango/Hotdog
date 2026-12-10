@@ -11,6 +11,7 @@ import com.example.hotdog.core.model.OrdenItem
 import com.example.hotdog.core.model.Pago
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.tasks.await
 
 class OrdenRemoteDataSource(private val db: FirebaseFirestore) {
@@ -20,6 +21,26 @@ class OrdenRemoteDataSource(private val db: FirebaseFirestore) {
 
     private fun coleccionItems(negocioId: String, ordenId: String): CollectionReference =
         coleccion(negocioId, "ordenes").document(ordenId).collection("items")
+
+    fun escucharOrdenes(negocioId: String, alRecibir: (List<Orden>) -> Unit): ListenerRegistration =
+        coleccion(negocioId, "ordenes").addSnapshotListener { instantanea, _ ->
+            if (instantanea != null) alRecibir(instantanea.documents.map { it.toOrden() })
+        }
+
+    fun escucharItems(negocioId: String, ordenId: String, alRecibir: (List<OrdenItem>) -> Unit): ListenerRegistration =
+        coleccionItems(negocioId, ordenId).addSnapshotListener { instantanea, _ ->
+            if (instantanea != null) alRecibir(instantanea.documents.map { it.toOrdenItem() })
+        }
+
+    fun escucharPagos(negocioId: String, alRecibir: (List<Pago>) -> Unit): ListenerRegistration =
+        coleccion(negocioId, "pagos").addSnapshotListener { instantanea, _ ->
+            if (instantanea != null) alRecibir(instantanea.documents.map { it.toPago() })
+        }
+
+    fun escucharDevoluciones(negocioId: String, alRecibir: (List<Devolucion>) -> Unit): ListenerRegistration =
+        coleccion(negocioId, "devoluciones").addSnapshotListener { instantanea, _ ->
+            if (instantanea != null) alRecibir(instantanea.documents.map { it.toDevolucion() })
+        }
 
     fun guardarOrden(orden: Orden) {
         coleccion(orden.negocioId, "ordenes").document(orden.id).set(orden.toMap())

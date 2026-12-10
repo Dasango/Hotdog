@@ -26,6 +26,6 @@ dependencies {
 
     api(platform(libs.firebase.bom))
     api(libs.firebase.firestore)
-    implementation(libs.kotlinx.coroutines.android)
+    api(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.play.services)
 }

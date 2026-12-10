@@ -3,6 +3,7 @@ package com.example.hotdog.core.data.repository
 import com.example.hotdog.core.data.mapper.toEntity
 import com.example.hotdog.core.data.mapper.toModel
 import com.example.hotdog.core.data.remote.StockRemoteDataSource
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.database.dao.ItemStockDao
 import com.example.hotdog.core.model.ItemStock
 import kotlinx.coroutines.flow.Flow
@@ -38,6 +39,9 @@ class StockRepositoryImpl(
         itemStockDao.borrar(id)
         remoto.borrar(negocioId, id)
     }
+
+    override fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion =
+        remoto.escucharCambios(negocioId, alCambiar)
 
     override suspend fun sincronizar(negocioId: String) {
         itemStockDao.guardarTodos(remoto.obtenerTodos(negocioId).map { it.toEntity() })

@@ -14,24 +14,57 @@ import com.example.hotdog.core.model.Pago
 import com.example.hotdog.core.model.Producto
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.model.Usuario
+import kotlinx.coroutines.flow.first
+import java.util.UUID
 
 class DatosDePrueba(private val container: AppContainer) {
 
     suspend fun cargar(): Boolean {
         val dueno = asegurarUsuario(DUENO) ?: return false
         val trabajador = asegurarUsuario(TRABAJADOR) ?: return false
-        val cocinero = asegurarUsuario(COCINERO) ?: return false
+        val trabajador2 = asegurarUsuario(TRABAJADOR2) ?: return false
 
         val negocios = container.negocioRepository
+        negocios.migrarRolesAntiguos(NEGOCIO_ID)
+        container.usuarioRepository.iniciarSesion(COCINERO_ANTIGUO, PASSWORD)
+            ?.let { negocios.quitarMiembro(it.id, NEGOCIO_ID) }
         negocios.actualizarNegocio(Negocio(id = NEGOCIO_ID, nombre = "Hotdog de Prueba", creadoEn = CREADO_EN))
         negocios.cambiarRol(dueno.id, NEGOCIO_ID, Rol.DUENO)
-        negocios.cambiarRol(trabajador.id, NEGOCIO_ID, Rol.CAJERO)
-        negocios.cambiarRol(cocinero.id, NEGOCIO_ID, Rol.COCINERO)
+        negocios.cambiarRol(trabajador.id, NEGOCIO_ID, Rol.TRABAJADOR)
+        negocios.cambiarRol(trabajador2.id, NEGOCIO_ID, Rol.TRABAJADOR)
 
         cargarStock()
         cargarCatalogo()
         cargarOrdenes(trabajador.id)
         return true
+    }
+
+    suspend fun crearPedidoNuevo(): Int? {
+        val negocioId = container.session.negocioActivoId ?: return null
+        val usuarioId = container.session.usuarioId ?: return null
+        val producto = container.catalogoRepository.observarMenu(negocioId).first().firstOrNull() ?: return null
+        val numero = container.ordenRepository.siguienteNumero(negocioId)
+        val ordenId = UUID.randomUUID().toString()
+        val orden = Orden(
+            id = ordenId,
+            negocioId = negocioId,
+            usuarioId = usuarioId,
+            numero = numero,
+            estado = EstadoOrden.ABIERTA,
+            totalCentavos = producto.precioCentavos * 2,
+            creadaEn = System.currentTimeMillis(),
+        )
+        val item = OrdenItem(
+            id = UUID.randomUUID().toString(),
+            ordenId = ordenId,
+            productoId = producto.id,
+            nombre = producto.nombre,
+            cantidad = 2,
+            precioUnitarioCentavos = producto.precioCentavos,
+            estado = EstadoItem.PENDIENTE,
+        )
+        container.ordenRepository.crearOrden(orden, listOf(item))
+        return numero
     }
 
     private suspend fun asegurarUsuario(nombre: String): Usuario? =
@@ -200,7 +233,8 @@ class DatosDePrueba(private val container: AppContainer) {
     companion object {
         const val DUENO = "dueno_prueba"
         const val TRABAJADOR = "trabajador_prueba"
-        const val COCINERO = "cocinero_prueba"
+        const val TRABAJADOR2 = "trabajador2_prueba"
+        private const val COCINERO_ANTIGUO = "cocinero_prueba"
         const val PASSWORD = "prueba123"
         const val NEGOCIO_ID = "prueba-negocio"
         private const val CREADO_EN = 1765238400000L

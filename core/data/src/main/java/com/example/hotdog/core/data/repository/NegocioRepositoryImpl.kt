@@ -4,6 +4,7 @@ import com.example.hotdog.core.data.mapper.toEntity
 import com.example.hotdog.core.data.mapper.toModel
 import com.example.hotdog.core.data.remote.NegocioRemoteDataSource
 import com.example.hotdog.core.data.remote.UsuarioRemoteDataSource
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.database.dao.InvitacionDao
 import com.example.hotdog.core.database.dao.MembresiaDao
 import com.example.hotdog.core.database.dao.NegocioDao
@@ -11,6 +12,7 @@ import com.example.hotdog.core.database.dao.UsuarioDao
 import com.example.hotdog.core.model.Invitacion
 import com.example.hotdog.core.model.Membresia
 import com.example.hotdog.core.model.Negocio
+import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.model.Usuario
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -49,7 +51,7 @@ class NegocioRepositoryImpl(
             logo = logo,
             creadoEn = System.currentTimeMillis(),
         )
-        val membresia = Membresia(usuarioId = duenoId, negocioId = negocio.id, rol = "dueno")
+        val membresia = Membresia(usuarioId = duenoId, negocioId = negocio.id, rol = Rol.DUENO)
         negocioDao.guardar(negocio.toEntity())
         membresiaDao.guardar(membresia.toEntity())
         remoto.guardarNegocio(negocio)
@@ -63,7 +65,7 @@ class NegocioRepositoryImpl(
     }
 
     override suspend fun cambiarRol(usuarioId: String, negocioId: String, rol: String) {
-        val membresia = Membresia(usuarioId = usuarioId, negocioId = negocioId, rol = rol)
+        val membresia = Membresia(usuarioId = usuarioId, negocioId = negocioId, rol = Rol.normalizar(rol))
         membresiaDao.guardar(membresia.toEntity())
         remoto.guardarMembresia(membresia)
     }
@@ -77,7 +79,7 @@ class NegocioRepositoryImpl(
         val invitacion = Invitacion(
             codigo = generarCodigo(),
             negocioId = negocioId,
-            rol = rol,
+            rol = Rol.normalizar(rol),
             expira = System.currentTimeMillis() + duracionMillis,
         )
         invitacionDao.insertar(invitacion.toEntity())
@@ -117,6 +119,13 @@ class NegocioRepositoryImpl(
         membresiaDao.guardarTodos(membresias.filter { it.usuarioId in idsUsuarios }.map { it.toEntity() })
         invitacionDao.guardarTodos(remoto.invitacionesDeNegocio(negocioId).map { it.toEntity() })
     }
+
+    override suspend fun migrarRolesAntiguos(negocioId: String) {
+        remoto.migrarRolesAntiguos(negocioId)
+    }
+
+    override fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion =
+        remoto.escucharEquipo(negocioId, alCambiar)
 
     private fun generarCodigo(): String {
         val letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"

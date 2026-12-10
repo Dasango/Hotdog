@@ -53,11 +53,11 @@
             android:text="@string/pruebas_sesion_trabajador" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/botonSesionCocinero"
+            android:id="@+id/botonSesionTrabajador2"
             style="@style/Widget.Hotdog.PrimaryButton"
             android:layout_width="match_parent"
             android:layout_marginTop="@dimen/space_md"
-            android:text="@string/pruebas_sesion_cocinero" />
+            android:text="@string/pruebas_sesion_trabajador2" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonCerrarSesion"
@@ -72,6 +72,13 @@
             android:layout_width="match_parent"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/pruebas_crear_invitacion" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCrearPedido"
+            style="@style/Widget.Hotdog.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/pruebas_crear_pedido" />
 
         <TextView
             android:layout_width="wrap_content"

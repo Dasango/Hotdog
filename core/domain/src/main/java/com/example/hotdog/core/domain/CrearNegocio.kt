@@ -3,6 +3,7 @@ package com.example.hotdog.core.domain
 import com.example.hotdog.core.data.repository.NegocioRepository
 import com.example.hotdog.core.data.session.SessionManager
 import com.example.hotdog.core.model.Negocio
+import com.example.hotdog.core.model.Rol
 
 class CrearNegocio(
     private val negocioRepository: NegocioRepository,
@@ -12,7 +13,7 @@ class CrearNegocio(
         val usuarioId = session.usuarioId ?: return null
         if (nombre.isBlank()) return null
         val negocio = negocioRepository.crearNegocio(nombre.trim(), logo, usuarioId)
-        session.cambiarNegocio(negocio.id, "dueno")
+        session.cambiarNegocio(negocio.id, Rol.DUENO)
         return negocio
     }
 }

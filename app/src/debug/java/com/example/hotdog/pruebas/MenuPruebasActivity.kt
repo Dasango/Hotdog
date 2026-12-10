@@ -2,6 +2,7 @@ package com.example.hotdog.pruebas
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -27,8 +28,9 @@ class MenuPruebasActivity : AppCompatActivity() {
         alTocar(R.id.botonCargarDatos) { cargarDatos() }
         alTocar(R.id.botonSesionDueno) { iniciarSesionDePrueba(DatosDePrueba.DUENO) }
         alTocar(R.id.botonSesionTrabajador) { iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR) }
-        alTocar(R.id.botonSesionCocinero) { iniciarSesionDePrueba(DatosDePrueba.COCINERO) }
+        alTocar(R.id.botonSesionTrabajador2) { iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR2) }
         alTocar(R.id.botonCrearInvitacion) { crearInvitacion() }
+        alTocar(R.id.botonCrearPedido) { crearPedido() }
         alTocar(R.id.botonCerrarSesion) {
             app.sesion.cerrarSesion()
             mostrarEstado()
@@ -61,7 +63,9 @@ class MenuPruebasActivity : AppCompatActivity() {
     private fun cargarDatos() {
         textoEstado.setText(R.string.pruebas_cargando)
         lifecycleScope.launch {
-            val cargados = runCatching { DatosDePrueba(app.container).cargar() }.getOrDefault(false)
+            val resultado = runCatching { DatosDePrueba(app.container).cargar() }
+            resultado.exceptionOrNull()?.let { Log.e("Pruebas", "No se pudieron cargar los datos", it) }
+            val cargados = resultado.getOrDefault(false)
             avisar(if (cargados) R.string.pruebas_datos_cargados else R.string.pruebas_error_datos)
             mostrarEstado()
         }
@@ -83,12 +87,23 @@ class MenuPruebasActivity : AppCompatActivity() {
     private fun crearInvitacion() {
         lifecycleScope.launch {
             val invitacion = runCatching {
-                app.negocioRepository.crearInvitacion(DatosDePrueba.NEGOCIO_ID, Rol.CAJERO, DatosDePrueba.UN_DIA)
+                app.negocioRepository.crearInvitacion(DatosDePrueba.NEGOCIO_ID, Rol.TRABAJADOR, DatosDePrueba.UN_DIA)
             }.getOrNull()
             if (invitacion == null) {
                 avisar(R.string.pruebas_sin_usuario)
             } else {
                 textoEstado.text = getString(R.string.pruebas_codigo_creado, invitacion.codigo)
+            }
+        }
+    }
+
+    private fun crearPedido() {
+        lifecycleScope.launch {
+            val numero = runCatching { DatosDePrueba(app.container).crearPedidoNuevo() }.getOrNull()
+            if (numero == null) {
+                avisar(R.string.pruebas_sin_usuario)
+            } else {
+                textoEstado.text = getString(R.string.pruebas_pedido_creado, numero)
             }
         }
     }

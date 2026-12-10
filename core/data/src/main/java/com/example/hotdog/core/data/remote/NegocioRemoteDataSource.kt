@@ -4,9 +4,11 @@ import com.example.hotdog.core.data.mapper.toInvitacion
 import com.example.hotdog.core.data.mapper.toMap
 import com.example.hotdog.core.data.mapper.toMembresia
 import com.example.hotdog.core.data.mapper.toNegocio
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.Invitacion
 import com.example.hotdog.core.model.Membresia
 import com.example.hotdog.core.model.Negocio
+import com.example.hotdog.core.model.Rol
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
@@ -50,6 +52,28 @@ class NegocioRemoteDataSource(private val db: FirebaseFirestore) {
 
     suspend fun invitacionesDeNegocio(negocioId: String): List<Invitacion> =
         invitaciones.whereEqualTo("negocioId", negocioId).get().await().documents.map { it.toInvitacion() }
+
+    fun escucharEquipo(negocioId: String, alCambiar: () -> Unit): Suscripcion {
+        val equipo = membresias.whereEqualTo("negocioId", negocioId).addSnapshotListener { _, _ -> alCambiar() }
+        val codigos = invitaciones.whereEqualTo("negocioId", negocioId).addSnapshotListener { _, _ -> alCambiar() }
+        val negocio = negocios.document(negocioId).addSnapshotListener { _, _ -> alCambiar() }
+        return Suscripcion {
+            equipo.remove()
+            codigos.remove()
+            negocio.remove()
+        }
+    }
+
+    suspend fun migrarRolesAntiguos(negocioId: String) {
+        val documentos = membresias.whereEqualTo("negocioId", negocioId).get().await().documents +
+            invitaciones.whereEqualTo("negocioId", negocioId).get().await().documents
+        documentos.forEach { documento ->
+            val rol = documento.getString("rol")
+            if (rol != Rol.DUENO && rol != Rol.TRABAJADOR) {
+                documento.reference.update("rol", Rol.TRABAJADOR).await()
+            }
+        }
+    }
 
     private fun idMembresia(usuarioId: String, negocioId: String) = "${usuarioId}_$negocioId"
 }

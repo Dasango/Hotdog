@@ -2,13 +2,14 @@ package com.example.hotdog.core.data.mapper
 
 import com.example.hotdog.core.database.entity.MembresiaEntity
 import com.example.hotdog.core.model.Membresia
+import com.example.hotdog.core.model.Rol
 import com.google.firebase.firestore.DocumentSnapshot
 
 fun MembresiaEntity.toModel(): Membresia =
     Membresia(
         usuarioId = usuarioId,
         negocioId = negocioId,
-        rol = rol,
+        rol = Rol.normalizar(rol),
     )
 
 fun Membresia.toEntity(): MembresiaEntity =
@@ -29,5 +30,5 @@ fun DocumentSnapshot.toMembresia(): Membresia =
     Membresia(
         usuarioId = getString("usuarioId") ?: "",
         negocioId = getString("negocioId") ?: "",
-        rol = getString("rol") ?: "",
+        rol = Rol.normalizar(getString("rol")),
     )

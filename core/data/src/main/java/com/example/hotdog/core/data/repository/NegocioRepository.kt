@@ -1,5 +1,6 @@
 package com.example.hotdog.core.data.repository
 
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.Invitacion
 import com.example.hotdog.core.model.Membresia
 import com.example.hotdog.core.model.Negocio
@@ -21,4 +22,6 @@ interface NegocioRepository {
     suspend fun usarInvitacion(codigo: String, usuarioId: String): Membresia?
     suspend fun sincronizarMembresias(usuarioId: String)
     suspend fun sincronizar(negocioId: String)
+    suspend fun migrarRolesAntiguos(negocioId: String)
+    fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion
 }

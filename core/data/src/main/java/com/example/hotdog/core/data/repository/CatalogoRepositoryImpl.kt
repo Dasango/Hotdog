@@ -3,6 +3,7 @@ package com.example.hotdog.core.data.repository
 import com.example.hotdog.core.data.mapper.toEntity
 import com.example.hotdog.core.data.mapper.toModel
 import com.example.hotdog.core.data.remote.CatalogoRemoteDataSource
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.database.dao.CategoriaDao
 import com.example.hotdog.core.database.dao.ItemStockDao
 import com.example.hotdog.core.database.dao.MesaDao
@@ -75,6 +76,9 @@ class CatalogoRepositoryImpl(
         metodoPagoDao.guardar(metodo.toEntity())
         remoto.guardarMetodoPago(metodo)
     }
+
+    override fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion =
+        remoto.escucharCambios(negocioId, alCambiar)
 
     override suspend fun sincronizar(negocioId: String) {
         val categorias = remoto.categorias(negocioId)

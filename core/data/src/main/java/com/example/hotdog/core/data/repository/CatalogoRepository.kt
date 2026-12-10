@@ -1,5 +1,6 @@
 package com.example.hotdog.core.data.repository
 
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.Categoria
 import com.example.hotdog.core.model.Mesa
 import com.example.hotdog.core.model.MetodoPago
@@ -21,4 +22,5 @@ interface CatalogoRepository {
     suspend fun borrarMesa(negocioId: String, id: String)
     suspend fun guardarMetodoPago(metodo: MetodoPago)
     suspend fun sincronizar(negocioId: String)
+    fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion
 }

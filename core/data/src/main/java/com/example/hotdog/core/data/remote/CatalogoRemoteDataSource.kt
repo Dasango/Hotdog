@@ -5,6 +5,7 @@ import com.example.hotdog.core.data.mapper.toMap
 import com.example.hotdog.core.data.mapper.toMesa
 import com.example.hotdog.core.data.mapper.toMetodoPago
 import com.example.hotdog.core.data.mapper.toProducto
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.Categoria
 import com.example.hotdog.core.model.Mesa
 import com.example.hotdog.core.model.MetodoPago
@@ -17,6 +18,13 @@ class CatalogoRemoteDataSource(private val db: FirebaseFirestore) {
 
     private fun coleccion(negocioId: String, nombre: String): CollectionReference =
         db.collection("negocios").document(negocioId).collection(nombre)
+
+    fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion {
+        val registros = listOf("categorias", "productos", "mesas", "metodos_pago").map { nombre ->
+            coleccion(negocioId, nombre).addSnapshotListener { _, _ -> alCambiar() }
+        }
+        return Suscripcion { registros.forEach { it.remove() } }
+    }
 
     fun guardarCategoria(categoria: Categoria) {
         coleccion(categoria.negocioId, "categorias").document(categoria.id).set(categoria.toMap())

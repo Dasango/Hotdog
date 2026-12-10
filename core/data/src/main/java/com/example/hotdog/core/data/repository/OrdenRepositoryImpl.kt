@@ -4,6 +4,8 @@ import com.example.hotdog.core.data.mapper.toEntity
 import com.example.hotdog.core.data.mapper.toModel
 import com.example.hotdog.core.data.remote.OrdenRemoteDataSource
 import com.example.hotdog.core.data.remote.UsuarioRemoteDataSource
+import com.example.hotdog.core.data.sync.EscuchaOrdenes
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.database.dao.DevolucionDao
 import com.example.hotdog.core.database.dao.ItemStockDao
 import com.example.hotdog.core.database.dao.MesaDao
@@ -107,6 +109,22 @@ class OrdenRepositoryImpl(
         val orden = ordenDao.obtener(pago.ordenId) ?: return
         devoluciones.forEach { remoto.guardarDevolucion(orden.negocioId, it) }
     }
+
+    override fun escucharCambios(negocioId: String): Suscripcion =
+        EscuchaOrdenes(
+            negocioId = negocioId,
+            ordenDao = ordenDao,
+            ordenItemDao = ordenItemDao,
+            pagoDao = pagoDao,
+            devolucionDao = devolucionDao,
+            usuarioDao = usuarioDao,
+            mesaDao = mesaDao,
+            productoDao = productoDao,
+            itemStockDao = itemStockDao,
+            metodoPagoDao = metodoPagoDao,
+            remoto = remoto,
+            usuarioRemoto = usuarioRemoto,
+        ).iniciar()
 
     override suspend fun sincronizar(negocioId: String) {
         val ordenesRemotas = remoto.ordenes(negocioId)

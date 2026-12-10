@@ -2,11 +2,20 @@ package com.example.hotdog.core.data.session
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.hotdog.core.model.Rol
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 class SessionManager(context: Context) {
 
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences("sesion", Context.MODE_PRIVATE)
+
+    private val negocioActivoEstado = MutableStateFlow(
+        if (prefs.getString(USUARIO_ID, null) != null) prefs.getString(NEGOCIO_ACTIVO_ID, null) else null
+    )
+
+    val negocioActivo: StateFlow<String?> = negocioActivoEstado
 
     val usuarioId: String?
         get() = prefs.getString(USUARIO_ID, null)
@@ -15,7 +24,7 @@ class SessionManager(context: Context) {
         get() = prefs.getString(NEGOCIO_ACTIVO_ID, null)
 
     val rol: String?
-        get() = prefs.getString(ROL, null)
+        get() = prefs.getString(ROL, null)?.let { Rol.normalizar(it) }
 
     val ultimoNegocioId: String?
         get() = prefs.getString(ULTIMO_NEGOCIO_ID, null)
@@ -29,14 +38,16 @@ class SessionManager(context: Context) {
             .remove(NEGOCIO_ACTIVO_ID)
             .remove(ROL)
             .apply()
+        negocioActivoEstado.value = null
     }
 
     fun cambiarNegocio(negocioId: String, rol: String) {
         prefs.edit()
             .putString(NEGOCIO_ACTIVO_ID, negocioId)
             .putString(ULTIMO_NEGOCIO_ID, negocioId)
-            .putString(ROL, rol)
+            .putString(ROL, Rol.normalizar(rol))
             .apply()
+        negocioActivoEstado.value = negocioId
     }
 
     fun cerrarSesion() {
@@ -45,6 +56,7 @@ class SessionManager(context: Context) {
             .remove(NEGOCIO_ACTIVO_ID)
             .remove(ROL)
             .apply()
+        negocioActivoEstado.value = null
     }
 
     private companion object {

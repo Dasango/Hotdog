@@ -1,5 +1,6 @@
 package com.example.hotdog.core.data.repository
 
+import com.example.hotdog.core.data.sync.Suscripcion
 import com.example.hotdog.core.model.ItemStock
 import kotlinx.coroutines.flow.Flow
 
@@ -12,4 +13,5 @@ interface StockRepository {
     suspend fun ajustarCantidad(id: String, delta: Double)
     suspend fun borrar(negocioId: String, id: String)
     suspend fun sincronizar(negocioId: String)
+    fun escucharCambios(negocioId: String, alCambiar: () -> Unit): Suscripcion
 }
