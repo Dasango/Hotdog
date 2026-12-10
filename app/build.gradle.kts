@@ -42,6 +42,8 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:domain"))
 
+    implementation(project(":feature:auth"))
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.material)
