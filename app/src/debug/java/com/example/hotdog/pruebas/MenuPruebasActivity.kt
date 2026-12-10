@@ -1,0 +1,114 @@
+package com.example.hotdog.pruebas
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.example.hotdog.HotdogApplication
+import com.example.hotdog.R
+import com.example.hotdog.core.model.Rol
+import kotlinx.coroutines.launch
+
+class MenuPruebasActivity : AppCompatActivity() {
+
+    private val app: HotdogApplication
+        get() = application as HotdogApplication
+
+    private lateinit var textoEstado: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_menu_pruebas)
+        textoEstado = findViewById(R.id.textoEstado)
+
+        alTocar(R.id.botonCargarDatos) { cargarDatos() }
+        alTocar(R.id.botonSesionDueno) { iniciarSesionDePrueba(DatosDePrueba.DUENO) }
+        alTocar(R.id.botonSesionTrabajador) { iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR) }
+        alTocar(R.id.botonSesionCocinero) { iniciarSesionDePrueba(DatosDePrueba.COCINERO) }
+        alTocar(R.id.botonCrearInvitacion) { crearInvitacion() }
+        alTocar(R.id.botonCerrarSesion) {
+            app.sesion.cerrarSesion()
+            mostrarEstado()
+        }
+
+        abrir(R.id.botonLogin) { app.intentLogin(this) }
+        abrir(R.id.botonQueHacer) { app.intentQueHacer(this) }
+        abrir(R.id.botonInicio) { app.intentInicio(this) }
+        abrir(R.id.botonCatalogo) { app.intentCatalogo(this) }
+        abrir(R.id.botonCaja) { app.intentCaja(this) }
+        abrir(R.id.botonPagos) { app.intentPagos(this) }
+        abrir(R.id.botonCocina) { app.intentCocina(this) }
+        abrir(R.id.botonStock) { app.intentStock(this) }
+        abrir(R.id.botonMisNegocios) { app.intentMisNegocios(this) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        mostrarEstado()
+    }
+
+    private fun alTocar(idBoton: Int, accion: () -> Unit) {
+        findViewById<Button>(idBoton).setOnClickListener { accion() }
+    }
+
+    private fun abrir(idBoton: Int, crearIntent: () -> Intent) {
+        alTocar(idBoton) { startActivity(crearIntent()) }
+    }
+
+    private fun cargarDatos() {
+        textoEstado.setText(R.string.pruebas_cargando)
+        lifecycleScope.launch {
+            val cargados = runCatching { DatosDePrueba(app.container).cargar() }.getOrDefault(false)
+            avisar(if (cargados) R.string.pruebas_datos_cargados else R.string.pruebas_error_datos)
+            mostrarEstado()
+        }
+    }
+
+    private fun iniciarSesionDePrueba(nombre: String) {
+        textoEstado.setText(R.string.pruebas_cargando)
+        lifecycleScope.launch {
+            val usuario = runCatching { app.iniciarSesion(nombre, DatosDePrueba.PASSWORD) }.getOrNull()
+            if (usuario == null) {
+                avisar(R.string.pruebas_sin_usuario)
+            } else {
+                runCatching { app.cambiarNegocio(DatosDePrueba.NEGOCIO_ID) }
+            }
+            mostrarEstado()
+        }
+    }
+
+    private fun crearInvitacion() {
+        lifecycleScope.launch {
+            val invitacion = runCatching {
+                app.negocioRepository.crearInvitacion(DatosDePrueba.NEGOCIO_ID, Rol.CAJERO, DatosDePrueba.UN_DIA)
+            }.getOrNull()
+            if (invitacion == null) {
+                avisar(R.string.pruebas_sin_usuario)
+            } else {
+                textoEstado.text = getString(R.string.pruebas_codigo_creado, invitacion.codigo)
+            }
+        }
+    }
+
+    private fun mostrarEstado() {
+        lifecycleScope.launch {
+            val usuarioId = app.sesion.usuarioId
+            if (usuarioId == null) {
+                textoEstado.setText(R.string.pruebas_sin_sesion)
+                return@launch
+            }
+            val usuario = app.usuarioRepository.obtener(usuarioId)?.nombre ?: usuarioId
+            val negocio = app.sesion.negocioActivoId
+                ?.let { app.negocioRepository.obtenerNegocio(it)?.nombre }
+                ?: "-"
+            textoEstado.text = getString(R.string.pruebas_estado, usuario, negocio, app.sesion.rol ?: "-")
+        }
+    }
+
+    private fun avisar(mensaje: Int) {
+        Toast.makeText(this, mensaje, Toast.LENGTH_LONG).show()
+    }
+}
