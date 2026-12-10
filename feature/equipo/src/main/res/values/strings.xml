@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="equipo_titulo">Mis negocios</string>
+    <string name="equipo_en_construccion">Pantalla en construcción</string>
+</resources>
