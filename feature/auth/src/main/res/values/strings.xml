@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="auth_campo_obligatorio">Este campo es obligatorio</string>
+
     <string name="login_titulo">Iniciar sesión</string>
     <string name="login_nombre">Nombre de usuario</string>
     <string name="login_password">Contraseña</string>

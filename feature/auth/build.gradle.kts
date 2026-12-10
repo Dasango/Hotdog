@@ -29,6 +29,7 @@ dependencies {
     implementation(project(":core:domain"))
 
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.activity.ktx)
     implementation(libs.material)
     implementation(libs.androidx.constraintlayout)
 }
