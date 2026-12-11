@@ -6,7 +6,16 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_hotdog_gradient">
 
-    <!-- Saludo de arriba: aparece al abrir el formulario -->
+    <ImageView
+        android:id="@+id/imgHotdog"
+        android:layout_width="wrap_content"
+        android:layout_height="373dp"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="72dp"
+        android:contentDescription="@string/login_titulo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_hotdog_art" />
+
     <TextView
         android:id="@+id/textoSaludo"
         android:layout_width="match_parent"
@@ -21,7 +30,6 @@
         android:textSize="26sp"
         android:textStyle="bold" />
 
-    <!-- Pantalla inicial: bienvenida y botón -->
     <LinearLayout
         android:id="@+id/bienvenida"
         android:layout_width="match_parent"
@@ -41,7 +49,6 @@
             android:textSize="32sp"
             android:textStyle="bold" />
 
-        <!-- Botón Principal: Sólido -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonAbrir"
             android:layout_width="240dp"
@@ -52,7 +59,7 @@
             android:textColor="@color/text_inverse"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/brand_mustard"
+            app:backgroundTint="@color/login_amarillo"
             app:cornerRadius="27dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -63,12 +70,12 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/login_registrarse"
-            android:textColor="@color/brand_mustard"
+            android:textColor="@color/login_amarillo"
             android:textSize="16sp"
             android:textStyle="bold"
             app:cornerRadius="27dp"
             app:rippleColor="#33D4AF37"
-            app:strokeColor="@color/brand_mustard"
+            app:strokeColor="@color/login_amarillo"
             app:strokeWidth="2dp" />
 
         <ProgressBar
@@ -81,13 +88,19 @@
             android:visibility="gone" />
     </LinearLayout>
 
-    <!-- Tarjeta blanco hueso: empieza escondida y sube -->
+    <View
+        android:id="@+id/fondoCerrar"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
     <ScrollView
         android:id="@+id/tarjeta"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="@drawable/bg_bottom_sheet_card"
+        android:clickable="true"
         android:elevation="8dp"
         android:visibility="invisible">
 
@@ -112,173 +125,19 @@
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
-            <LinearLayout
+            <include
                 android:id="@+id/formularioLogin"
+                layout="@layout/include_form_login"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_height="wrap_content" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/campoNombre"
-                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/login_nombre"
-                    app:boxBackgroundColor="@color/surface_search"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:hintTextColor="@color/brand_rust">
-    
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/inputNombre"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-    
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/campoPassword"
-                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
-                    android:hint="@string/login_password"
-                    app:boxBackgroundColor="@color/surface_search"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:endIconMode="password_toggle"
-                    app:endIconTint="@color/brand_rust"
-                    app:hintTextColor="@color/brand_rust">
-    
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/inputPassword"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-    
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/botonEntrar"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="@dimen/space_xl"
-                    android:text="@string/login_entrar"
-                    android:textColor="@color/text_inverse"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/brand_mustard"
-                    app:cornerRadius="27dp" />
-            </LinearLayout>
-
-            <LinearLayout
+            <include
                 android:id="@+id/formularioRegistro"
+                layout="@layout/include_form_registro"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="gone" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/campoNombreRegistro"
-                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:hint="@string/registro_nombre"
-                    app:boxBackgroundColor="@color/surface_search"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:hintTextColor="@color/brand_rust">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/inputNombreRegistro"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="text"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/campoPasswordRegistro"
-                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
-                    android:hint="@string/registro_password"
-                    app:boxBackgroundColor="@color/surface_search"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:endIconMode="password_toggle"
-                    app:endIconTint="@color/brand_rust"
-                    app:hintTextColor="@color/brand_rust">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/inputPasswordRegistro"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/campoConfirmarRegistro"
-                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_md"
-                    android:hint="@string/registro_confirmar"
-                    app:boxBackgroundColor="@color/surface_search"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp"
-                    app:boxStrokeWidth="0dp"
-                    app:boxStrokeWidthFocused="0dp"
-                    app:endIconMode="password_toggle"
-                    app:endIconTint="@color/brand_rust"
-                    app:hintTextColor="@color/brand_rust">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/inputConfirmarRegistro"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="textPassword"
-                        android:maxLines="1"
-                        android:textColor="@color/text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/botonRegistrar"
-                    android:layout_width="match_parent"
-                    android:layout_height="54dp"
-                    android:layout_marginTop="@dimen/space_xl"
-                    android:text="@string/registro_registrar"
-                    android:textColor="@color/text_inverse"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/brand_mustard"
-                    app:cornerRadius="27dp" />
-            </LinearLayout>
             <ProgressBar
                 android:id="@+id/cargando"
                 android:layout_width="wrap_content"
@@ -289,16 +148,4 @@
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>
-
-    <!-- Va al final y con más elevation para quedar por encima de la tarjeta -->
-    <ImageView
-        android:id="@+id/imgHotdog"
-        android:layout_width="wrap_content"
-        android:layout_height="373dp"
-        android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="72dp"
-        android:contentDescription="@string/login_titulo"
-        android:elevation="10dp"
-        android:scaleType="fitCenter"
-        android:src="@drawable/ic_hotdog_art" />
 </FrameLayout>

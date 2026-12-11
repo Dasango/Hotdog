@@ -1,0 +1,124 @@
+package com.example.hotdog.feature.auth
+
+import android.app.Activity
+import android.view.animation.OvershootInterpolator
+import android.view.animation.PathInterpolator
+import android.view.inputmethod.InputMethodManager
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isInvisible
+import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
+import com.example.hotdog.feature.auth.databinding.ActivityLoginBinding
+
+class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
+
+    fun ajustarInsets() {
+        val margenTarjeta = binding.contenidoTarjeta.paddingBottom
+        val margenBienvenida = binding.bienvenida.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(binding.raiz) { vista, insets ->
+            val zona = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime(),
+            )
+            vista.updatePadding(left = zona.left, top = zona.top, right = zona.right)
+            binding.contenidoTarjeta.updatePadding(bottom = margenTarjeta + zona.bottom)
+            binding.bienvenida.updatePadding(bottom = margenBienvenida + zona.bottom)
+            insets
+        }
+    }
+
+    fun abrir(animar: Boolean) {
+        cancelarAnimaciones()
+        binding.fondoCerrar.isVisible = true
+        if (!animar) {
+            binding.bienvenida.alpha = 0f
+            binding.bienvenida.isInvisible = true
+            binding.tarjeta.translationY = 0f
+            binding.tarjeta.isVisible = true
+            binding.textoSaludo.alpha = 1f
+            binding.textoSaludo.translationY = 0f
+            binding.imgHotdog.translationY = dp(DESPLAZAMIENTO_HOTDOG_DP)
+            binding.imgHotdog.scaleX = ESCALA_GRANDE
+            binding.imgHotdog.scaleY = ESCALA_GRANDE
+            return
+        }
+
+        binding.bienvenida.animate()
+            .alpha(0f)
+            .setStartDelay(0)
+            .setDuration(DURACION / 3)
+            .withEndAction { binding.bienvenida.isInvisible = true }
+
+        binding.tarjeta.translationY = binding.tarjeta.height.toFloat()
+        binding.tarjeta.isVisible = true
+        binding.tarjeta.animate()
+            .translationY(0f)
+            .setStartDelay(0)
+            .setDuration(DURACION)
+            .setInterpolator(PathInterpolator(0.05f, 0.7f, 0.1f, 1f))
+            .withEndAction(null)
+
+        binding.textoSaludo.translationY = -dp(24)
+        binding.textoSaludo.animate()
+            .alpha(1f)
+            .translationY(0f)
+            .setStartDelay(DURACION / 3)
+            .setDuration(DURACION)
+
+        binding.imgHotdog.animate()
+            .translationY(dp(DESPLAZAMIENTO_HOTDOG_DP))
+            .scaleX(ESCALA_GRANDE)
+            .scaleY(ESCALA_GRANDE)
+            .setStartDelay(0)
+            .setDuration(DURACION)
+            .setInterpolator(OvershootInterpolator(1.2f))
+    }
+
+    fun cerrar(activity: Activity) {
+        cancelarAnimaciones()
+        binding.fondoCerrar.isVisible = false
+        activity.getSystemService(InputMethodManager::class.java)
+            ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
+        activity.currentFocus?.clearFocus()
+
+        binding.tarjeta.animate()
+            .translationY(binding.tarjeta.height.toFloat())
+            .setStartDelay(0)
+            .setDuration(DURACION / 2)
+            .withEndAction { binding.tarjeta.isInvisible = true }
+
+        binding.textoSaludo.animate()
+            .alpha(0f)
+            .setStartDelay(0)
+            .setDuration(DURACION / 3)
+
+        binding.imgHotdog.animate()
+            .translationY(0f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setStartDelay(0)
+            .setDuration(DURACION / 2)
+
+        binding.bienvenida.isVisible = true
+        binding.bienvenida.animate()
+            .alpha(1f)
+            .setStartDelay(DURACION / 4)
+            .setDuration(DURACION / 2)
+            .withEndAction(null)
+    }
+
+    private fun cancelarAnimaciones() {
+        binding.bienvenida.animate().cancel()
+        binding.tarjeta.animate().cancel()
+        binding.textoSaludo.animate().cancel()
+        binding.imgHotdog.animate().cancel()
+    }
+
+    private fun dp(valor: Int): Float = valor * binding.raiz.resources.displayMetrics.density
+
+    private companion object {
+        const val DURACION = 600L
+        const val ESCALA_GRANDE = 1.25f
+        const val DESPLAZAMIENTO_HOTDOG_DP = 40
+    }
+}

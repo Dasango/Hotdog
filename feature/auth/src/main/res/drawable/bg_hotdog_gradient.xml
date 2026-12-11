@@ -1,9 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient
-        android:angle="270"
-        android:startColor="@color/brand_mustard_light"
-        android:centerColor="@color/brand_mustard_15"
-        android:endColor="@color/brand_mustard_30"
-        android:type="linear" />
-</shape>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="412dp"
+    android:height="855dp"
+    android:viewportWidth="412"
+    android:viewportHeight="855">
+
+    <!-- Degradado base -->
+    <path android:pathData="M0,0H412V855H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="206" android:startY="0"
+                android:endX="206" android:endY="855">
+                <item android:offset="0" android:color="#FFFFC93C" />
+                <item android:offset="0.55" android:color="#FFF5AF23" />
+                <item android:offset="1" android:color="#FFD08810" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Brillo detrás del hot dog -->
+    <path android:pathData="M0,0H412V855H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial"
+                android:centerX="206" android:centerY="270"
+                android:gradientRadius="240"
+                android:startColor="#99FFE082"
+                android:endColor="#00FFE082" />
+        </aapt:attr>
+    </path>
+
+    <!-- Curva superior izquierda -->
+    <path android:fillColor="#26E88A00"
+        android:pathData="M0,0H232C210,62 158,78 105,96C50,115 12,142 0,188Z" />
+    <!-- Onda inferior trasera -->
+    <path android:fillColor="#1FA85A00"
+        android:pathData="M0,492C75,454 150,468 222,484C300,501 360,472 412,412V855H0Z" />
+
+    <!-- Onda inferior delantera -->
+    <path android:fillColor="#29A85A00"
+        android:pathData="M0,550C85,516 165,528 242,541C315,553 370,528 412,486V855H0Z" /></vector>
