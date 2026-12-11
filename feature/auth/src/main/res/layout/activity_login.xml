@@ -46,7 +46,7 @@
             android:layout_gravity="center_horizontal"
             android:fontFamily="sans-serif-black"
             android:letterSpacing="0.02"
-            android:shadowColor="#26000000"
+            android:shadowColor="@color/text_shadow_soft"
             android:shadowDy="3"
             android:shadowRadius="6"
             android:text="@string/login_bienvenido"
@@ -64,7 +64,7 @@
             android:textColor="@color/text_inverse"
             android:textSize="16sp"
             android:textStyle="bold"
-            app:backgroundTint="@color/login_amarillo"
+            app:backgroundTint="@color/brand_mustard"
             app:cornerRadius="27dp" />
 
         <com.google.android.material.button.MaterialButton
@@ -75,12 +75,12 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/login_registrarse"
-            android:textColor="@color/login_amarillo"
+            android:textColor="@color/brand_mustard"
             android:textSize="16sp"
             android:textStyle="bold"
             app:cornerRadius="27dp"
-            app:rippleColor="#33D4AF37"
-            app:strokeColor="@color/login_amarillo"
+            app:rippleColor="@color/brand_mustard_ripple"
+            app:strokeColor="@color/brand_mustard"
             app:strokeWidth="2dp" />
 
         <TextView
