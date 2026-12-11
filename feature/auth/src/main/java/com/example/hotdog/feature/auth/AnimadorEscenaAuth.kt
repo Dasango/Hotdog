@@ -13,16 +13,20 @@ import com.example.hotdog.feature.auth.databinding.ActivityLoginBinding
 
 class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
 
+    private val bienvenida get() = binding.bienvenida.root
+    private val tarjeta get() = binding.tarjeta.root
+
     fun ajustarInsets() {
-        val margenTarjeta = binding.contenidoTarjeta.paddingBottom
-        val margenBienvenida = binding.bienvenida.paddingBottom
+        val contenidoTarjeta = binding.tarjeta.contenidoTarjeta
+        val margenTarjeta = contenidoTarjeta.paddingBottom
+        val margenBienvenida = bienvenida.paddingBottom
         ViewCompat.setOnApplyWindowInsetsListener(binding.raiz) { vista, insets ->
             val zona = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime(),
             )
             vista.updatePadding(left = zona.left, top = zona.top, right = zona.right)
-            binding.contenidoTarjeta.updatePadding(bottom = margenTarjeta + zona.bottom)
-            binding.bienvenida.updatePadding(bottom = margenBienvenida + zona.bottom)
+            contenidoTarjeta.updatePadding(bottom = margenTarjeta + zona.bottom)
+            bienvenida.updatePadding(bottom = margenBienvenida + zona.bottom)
             insets
         }
     }
@@ -31,10 +35,10 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
         cancelarAnimaciones()
         binding.fondoCerrar.isVisible = true
         if (!animar) {
-            binding.bienvenida.alpha = 0f
-            binding.bienvenida.isInvisible = true
-            binding.tarjeta.translationY = 0f
-            binding.tarjeta.isVisible = true
+            bienvenida.alpha = 0f
+            bienvenida.isInvisible = true
+            tarjeta.translationY = 0f
+            tarjeta.isVisible = true
             binding.textoSaludo.alpha = 1f
             binding.textoSaludo.translationY = 0f
             binding.imgHotdog.translationY = dp(DESPLAZAMIENTO_HOTDOG_DP)
@@ -43,15 +47,15 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             return
         }
 
-        binding.bienvenida.animate()
+        bienvenida.animate()
             .alpha(0f)
             .setStartDelay(0)
             .setDuration(DURACION / 3)
-            .withEndAction { binding.bienvenida.isInvisible = true }
+            .withEndAction { bienvenida.isInvisible = true }
 
-        binding.tarjeta.translationY = binding.tarjeta.height.toFloat()
-        binding.tarjeta.isVisible = true
-        binding.tarjeta.animate()
+        tarjeta.translationY = tarjeta.height.toFloat()
+        tarjeta.isVisible = true
+        tarjeta.animate()
             .translationY(0f)
             .setStartDelay(0)
             .setDuration(DURACION)
@@ -81,11 +85,11 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
         activity.currentFocus?.clearFocus()
 
-        binding.tarjeta.animate()
-            .translationY(binding.tarjeta.height.toFloat())
+        tarjeta.animate()
+            .translationY(tarjeta.height.toFloat())
             .setStartDelay(0)
             .setDuration(DURACION / 2)
-            .withEndAction { binding.tarjeta.isInvisible = true }
+            .withEndAction { tarjeta.isInvisible = true }
 
         binding.textoSaludo.animate()
             .alpha(0f)
@@ -99,8 +103,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setStartDelay(0)
             .setDuration(DURACION / 2)
 
-        binding.bienvenida.isVisible = true
-        binding.bienvenida.animate()
+        bienvenida.isVisible = true
+        bienvenida.animate()
             .alpha(1f)
             .setStartDelay(DURACION / 4)
             .setDuration(DURACION / 2)
@@ -108,8 +112,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
     }
 
     private fun cancelarAnimaciones() {
-        binding.bienvenida.animate().cancel()
-        binding.tarjeta.animate().cancel()
+        bienvenida.animate().cancel()
+        tarjeta.animate().cancel()
         binding.textoSaludo.animate().cancel()
         binding.imgHotdog.animate().cancel()
     }

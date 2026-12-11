@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -30,80 +29,12 @@
         android:textSize="26sp"
         android:textStyle="bold" />
 
-    <LinearLayout
+    <include
         android:id="@+id/bienvenida"
+        layout="@layout/include_bienvenida"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/space_xl"
-        android:paddingEnd="@dimen/space_xl"
-        android:paddingBottom="80dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:fontFamily="sans-serif-black"
-            android:letterSpacing="0.02"
-            android:shadowColor="@color/text_shadow_soft"
-            android:shadowDy="3"
-            android:shadowRadius="6"
-            android:text="@string/login_bienvenido"
-            android:textColor="@color/text_inverse"
-            android:textSize="40sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/botonAbrir"
-            android:layout_width="240dp"
-            android:layout_height="54dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="28dp"
-            android:text="@string/login_iniciar_sesion"
-            android:textColor="@color/text_inverse"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/brand_mustard"
-            app:cornerRadius="27dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/botonRegistrarse"
-            style="?attr/materialButtonOutlinedStyle"
-            android:layout_width="240dp"
-            android:layout_height="54dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_md"
-            android:text="@string/login_registrarse"
-            android:textColor="@color/brand_mustard"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:cornerRadius="27dp"
-            app:rippleColor="@color/brand_mustard_ripple"
-            app:strokeColor="@color/brand_mustard"
-            app:strokeWidth="2dp" />
-
-        <TextView
-            android:id="@+id/textoPie"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_lg"
-            android:alpha="0.85"
-            android:text="@string/login_hecho_con_amor"
-            android:textColor="@color/text_inverse"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <ProgressBar
-            android:id="@+id/cargandoInicio"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="@dimen/space_base"
-            android:indeterminateTint="@color/brand_mustard"
-            android:visibility="gone" />
-    </LinearLayout>
+        android:layout_gravity="bottom" />
 
     <View
         android:id="@+id/fondoCerrar"
@@ -111,58 +42,12 @@
         android:layout_height="match_parent"
         android:visibility="gone" />
 
-    <ScrollView
+    <include
         android:id="@+id/tarjeta"
+        layout="@layout/include_tarjeta_auth"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@drawable/bg_bottom_sheet_card"
-        android:clickable="true"
-        android:elevation="8dp"
-        android:visibility="invisible">
+        android:visibility="invisible" />
 
-        <LinearLayout
-            android:id="@+id/contenidoTarjeta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/space_xl"
-            android:paddingTop="32dp"
-            android:paddingEnd="@dimen/space_xl"
-            android:paddingBottom="@dimen/space_xl">
-
-            <TextView
-                android:id="@+id/tituloTarjeta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginBottom="@dimen/space_lg"
-                android:text="@string/login_entrar"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-
-            <include
-                android:id="@+id/formularioLogin"
-                layout="@layout/include_form_login"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <include
-                android:id="@+id/formularioRegistro"
-                layout="@layout/include_form_registro"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:visibility="gone" />
-
-            <ProgressBar
-                android:id="@+id/cargando"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/space_base"
-                android:indeterminateTint="@color/brand_mustard"
-                android:visibility="gone" />
-        </LinearLayout>
-    </ScrollView>
 </FrameLayout>

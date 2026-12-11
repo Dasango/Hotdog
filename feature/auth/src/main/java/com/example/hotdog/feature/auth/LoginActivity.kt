@@ -16,6 +16,11 @@ class LoginActivity : AppCompatActivity() {
     private val viewModel: LoginViewModel by viewModels()
     private val registroViewModel: RegistroViewModel by viewModels()
 
+    private val bienvenida get() = binding.bienvenida
+    private val tarjeta get() = binding.tarjeta
+    private val formLogin get() = binding.tarjeta.formularioLogin
+    private val formRegistro get() = binding.tarjeta.formularioRegistro
+
     private var formularioAbierto = false
     private var modoRegistro = false
 
@@ -50,22 +55,22 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun configurarBotones() {
-        binding.botonAbrir.setOnClickListener { abrirFormulario(registro = false) }
-        binding.botonRegistrarse.setOnClickListener { abrirFormulario(registro = true) }
+        bienvenida.botonAbrir.setOnClickListener { abrirFormulario(registro = false) }
+        bienvenida.botonRegistrarse.setOnClickListener { abrirFormulario(registro = true) }
         binding.fondoCerrar.setOnClickListener { cerrarFormulario() }
 
-        binding.formularioLogin.botonEntrar.setOnClickListener {
+        formLogin.botonEntrar.setOnClickListener {
             viewModel.entrar(
-                binding.formularioLogin.inputNombre.text.toString(),
-                binding.formularioLogin.inputPassword.text.toString(),
+                formLogin.inputNombre.text.toString(),
+                formLogin.inputPassword.text.toString(),
             )
         }
 
-        binding.formularioRegistro.botonRegistrar.setOnClickListener {
+        formRegistro.botonRegistrar.setOnClickListener {
             registroViewModel.registrar(
-                binding.formularioRegistro.inputNombreRegistro.text.toString(),
-                binding.formularioRegistro.inputPasswordRegistro.text.toString(),
-                binding.formularioRegistro.inputConfirmarRegistro.text.toString(),
+                formRegistro.inputNombreRegistro.text.toString(),
+                formRegistro.inputPasswordRegistro.text.toString(),
+                formRegistro.inputConfirmarRegistro.text.toString(),
             )
         }
     }
@@ -87,26 +92,26 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun actualizarModo() {
-        binding.formularioLogin.root.isVisible = !modoRegistro
-        binding.formularioRegistro.root.isVisible = modoRegistro
-        binding.tituloTarjeta.setText(if (modoRegistro) R.string.registro_titulo else R.string.login_entrar)
+        formLogin.root.isVisible = !modoRegistro
+        formRegistro.root.isVisible = modoRegistro
+        tarjeta.tituloTarjeta.setText(if (modoRegistro) R.string.registro_titulo else R.string.login_entrar)
         binding.textoSaludo.setText(if (modoRegistro) R.string.registro_saludo else R.string.login_saludo)
     }
 
     private fun actualizarBienvenida(cargando: Boolean) {
-        binding.cargandoInicio.isVisible = cargando && !formularioAbierto
+        bienvenida.cargandoInicio.isVisible = cargando && !formularioAbierto
         val habilitados = !cargando && !formularioAbierto
-        binding.botonAbrir.isEnabled = habilitados
-        binding.botonRegistrarse.isEnabled = habilitados
+        bienvenida.botonAbrir.isEnabled = habilitados
+        bienvenida.botonRegistrarse.isEnabled = habilitados
     }
 
     private fun mostrarLogin(estado: LoginEstado) {
         actualizarBienvenida(estado.cargando)
         if (!modoRegistro) {
-            binding.cargando.isVisible = estado.cargando && formularioAbierto
-            binding.formularioLogin.botonEntrar.isEnabled = !estado.cargando
-            binding.formularioLogin.campoNombre.error = estado.errorNombre?.let { getString(it) }
-            binding.formularioLogin.campoPassword.error = estado.errorPassword?.let { getString(it) }
+            tarjeta.cargando.isVisible = estado.cargando && formularioAbierto
+            formLogin.botonEntrar.isEnabled = !estado.cargando
+            formLogin.campoNombre.error = estado.errorNombre?.let { getString(it) }
+            formLogin.campoPassword.error = estado.errorPassword?.let { getString(it) }
         }
         if (estado.listo) {
             abrirSiguientePantalla(estado.tieneNegocios)
@@ -115,11 +120,11 @@ class LoginActivity : AppCompatActivity() {
 
     private fun mostrarRegistro(estado: RegistroEstado) {
         if (!modoRegistro) return
-        binding.cargando.isVisible = estado.cargando && formularioAbierto
-        binding.formularioRegistro.botonRegistrar.isEnabled = !estado.cargando
-        binding.formularioRegistro.campoNombreRegistro.error = estado.errorNombre?.let { getString(it) }
-        binding.formularioRegistro.campoPasswordRegistro.error = estado.errorPassword?.let { getString(it) }
-        binding.formularioRegistro.campoConfirmarRegistro.error = estado.errorConfirmar?.let { getString(it) }
+        tarjeta.cargando.isVisible = estado.cargando && formularioAbierto
+        formRegistro.botonRegistrar.isEnabled = !estado.cargando
+        formRegistro.campoNombreRegistro.error = estado.errorNombre?.let { getString(it) }
+        formRegistro.campoPasswordRegistro.error = estado.errorPassword?.let { getString(it) }
+        formRegistro.campoConfirmarRegistro.error = estado.errorConfirmar?.let { getString(it) }
         if (estado.listo) {
             abrirSiguientePantalla(tieneNegocios = false)
         }
