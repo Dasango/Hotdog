@@ -12,6 +12,7 @@
     <string name="login_iniciar_sesion">Iniciar sesión</string>
     <string name="login_registrarse">Registrarse</string>
     <string name="login_saludo">Hola,\nun gusto tenerte de vuelta</string>
+    <string name="login_hecho_con_amor">Hecho con &lt;3</string>
     <string name="registro_saludo">Hola,\nun gusto conocerte</string>
 
     <string name="registro_titulo">Crear cuenta</string>
