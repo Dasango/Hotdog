@@ -47,10 +47,10 @@
 
     <ProgressBar
         android:id="@+id/cargandoInicio"
+        style="@style/Widget.Hotdog.Cargando"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/space_base"
-        android:indeterminateTint="@color/brand_mustard"
         android:visibility="gone" />
 </LinearLayout>

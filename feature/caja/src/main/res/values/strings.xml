@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="caja_titulo">Caja</string>
-    <string name="caja_en_construccion">Pantalla en construcción</string>
     <string name="caja_menu_titulo">Menú</string>
-    <string name="caja_menu_subtitulo">Explora los productos</string>
-    <string name="caja_categorias">Categorías</string>
     <string name="caja_buscar">Buscar producto</string>
     <string name="caja_nav_menu">Menú</string>
     <string name="caja_nav_cocina">Cocina</string>
     <string name="caja_nav_ajustes">Ajustes</string>
-    <string name="caja_cd_carrito">Ver pedido</string>
-    <string name="caja_cd_expandir">Expandir categoría</string>
-    <string name="caja_carrito_titulo">Tu pedido</string>
-    <string name="caja_carrito_total">Total</string>
-    <string name="caja_carrito_continuar">Continuar</string>
     <string name="caja_proximamente">Próximamente</string>
-    <string name="caja_pedido_listo">Pedido listo</string>
     <string name="caja_sin_productos">No hay productos</string>
     <string name="caja_sin_resultados">Sin resultados</string>
     <string name="caja_sin_negocio">No hay un negocio activo</string>

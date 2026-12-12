@@ -16,13 +16,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/pagos_titulo"
-            android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/pagos_en_construccion"
-            android:textAppearance="@style/TextAppearance.Hotdog.Body" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo" />
     </LinearLayout>
 </FrameLayout>

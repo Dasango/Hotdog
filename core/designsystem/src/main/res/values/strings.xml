@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="buscador_hint">Buscar</string>
+    <string name="burbuja_cd_carrito">Ver pedido</string>
+    <string name="contador_menos">−</string>
+    <string name="contador_mas">+</string>
+</resources>

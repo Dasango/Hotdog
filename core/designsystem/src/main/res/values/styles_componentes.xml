@@ -88,4 +88,66 @@
         <item name="android:textSize">@dimen/text_display</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <style name="TextAppearance.Hotdog.Enlace.Pequeno.Rojo">
+        <item name="android:textColor">@color/brand_rust</item>
+    </style>
+
+    <style name="Widget.Hotdog.Casilla" parent="Widget.Material3.CompoundButton.CheckBox" />
+
+    <style name="Widget.Hotdog.Cargando" parent="">
+        <item name="android:indeterminateTint">@color/brand_mustard</item>
+    </style>
+
+    <style name="Widget.Hotdog.Encabezado" parent="">
+        <item name="android:layout_height">@dimen/barra_alto</item>
+        <item name="android:background">@color/brand_mustard</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Encabezado" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Hotdog.BarraInferior" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:layout_height">@dimen/barra_alto</item>
+        <item name="android:background">@color/brand_bg</item>
+        <item name="elevation">0dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Hotdog.BarraInferior.Indicador</item>
+        <item name="itemIconTint">@color/text_primary</item>
+        <item name="itemIconSize">@dimen/barra_icono</item>
+        <item name="itemTextColor">@color/text_primary</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Hotdog.BarraInferior.Activa</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Hotdog.BarraInferior</item>
+        <item name="itemPaddingTop">@dimen/space_xs</item>
+        <item name="itemPaddingBottom">@dimen/space_sm</item>
+        <item name="activeIndicatorLabelPadding">0dp</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Hotdog.BarraInferior.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/transparent</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.BarraInferior" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_2xs</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.BarraInferior.Activa">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ThemeOverlay.Hotdog.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Hotdog.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Hotdog.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/transparent</item>
+    </style>
 </resources>

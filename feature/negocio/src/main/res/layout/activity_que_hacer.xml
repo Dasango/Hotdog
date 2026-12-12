@@ -13,18 +13,20 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/space_xl"
         android:text="@string/que_hacer_titulo"
-        android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+        android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/botonCrearNegocio"
-        style="@style/Widget.Hotdog.PrimaryButton"
+        style="@style/Widget.Hotdog.Button.Primario"
         android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
         android:text="@string/que_hacer_crear_negocio" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/botonUnirseConCodigo"
-        style="@style/Widget.Hotdog.PrimaryButton"
+        style="@style/Widget.Hotdog.Button.Primario"
         android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
         android:layout_marginTop="@dimen/space_md"
         android:text="@string/que_hacer_unirse_con_codigo" />
 </LinearLayout>

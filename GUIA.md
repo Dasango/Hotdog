@@ -106,6 +106,8 @@ Todos usamos la misma base de Firebase. Si dañas los datos de prueba, vuelve a 
 
 Todo lo visual reutilizable vive en `core/designsystem`. No copies colores ni tamaños a mano: usa estos estilos y valores, así todas las pantallas se ven igual que el login. Si necesitas algo que no está, avísale a David.
 
+**Ejemplos a seguir**: las tarjetas de Login y Registro (`feature/auth`) y la pestaña Menú (`feature/caja`, `activity_caja.xml`). Todo lo que diseñes tiene que verse y armarse como ellas, con estos mismos componentes.
+
 La vista previa del XML en Android Studio ya usa el tema `Theme.Hotdog` en todos los módulos (está en el `AndroidManifest.xml` de cada uno), no tienes que cambiarlo a mano.
 
 **Botones** (la altura se pone en el layout con `@dimen/button_height`):
@@ -147,6 +149,8 @@ Usa `Widget.Hotdog.Button.Secundario` para el botón con borde (acción menos im
 | `TextAppearance.Hotdog.Pequeno` | Texto pequeño (13sp) |
 | `TextAppearance.Hotdog.Enlace` | Texto tocable, color mostaza (14sp, negrita) |
 | `TextAppearance.Hotdog.Enlace.Pequeno` | Igual, pero de 13sp |
+| `TextAppearance.Hotdog.Enlace.Pequeno.Rojo` | Igual, pero color óxido (13sp) |
+| `TextAppearance.Hotdog.Encabezado` | Título del encabezado mostaza (19sp, negrita) |
 | `TextAppearance.Hotdog.Saludo` | Texto blanco sobre el fondo degradado (26sp) |
 | `TextAppearance.Hotdog.Hero` | Texto grande blanco con sombra (40sp) |
 
@@ -157,6 +161,61 @@ Usa `Widget.Hotdog.Button.Secundario` para el botón con borde (acción menos im
     android:text="@string/caja_titulo"
     android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
 ```
+
+**Casilla**: `style="@style/Widget.Hotdog.Casilla"` en el `CheckBox`.
+
+**Cargando**: `style="@style/Widget.Hotdog.Cargando"` en el `ProgressBar` (gira en mostaza).
+
+**Encabezado** (barra mostaza de arriba): `style="@style/Widget.Hotdog.Encabezado"` en un `LinearLayout` (ya trae la altura) y el título adentro con `TextAppearance.Hotdog.Encabezado`.
+
+```xml
+<LinearLayout
+    android:id="@+id/encabezado"
+    style="@style/Widget.Hotdog.Encabezado"
+    android:layout_width="match_parent">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/caja_menu_titulo"
+        android:textAppearance="@style/TextAppearance.Hotdog.Encabezado" />
+</LinearLayout>
+```
+
+**Barra inferior**: `style="@style/Widget.Hotdog.BarraInferior"` en el `BottomNavigationView` (ya trae la altura, los colores y los textos). Solo pones `android:layout_width` y `app:menu`.
+
+**Includes**: se ponen con `<include layout="@layout/..." />` y se usan desde el binding por su `android:id` (por ejemplo `binding.buscador.inputBusqueda`).
+
+| Layout | Qué es | Ids de adentro |
+|---|---|---|
+| `include_buscador` | Franja mostaza con la barra de búsqueda y la lupa | `campoBusqueda`, `inputBusqueda`, `botonLupa` |
+| `include_burbuja` | Burbuja flotante redonda con insignia de cantidad (carrito) | `iconoBurbuja`, `textoInsignia` |
+| `include_estado_vacio` | Hotdog triste con un texto, para listas vacías | `imagenVacio`, `textoVacio` |
+
+```xml
+<include
+    android:id="@+id/buscador"
+    layout="@layout/include_buscador"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+```
+
+El texto del buscador se cambia con `binding.buscador.inputBusqueda.setHint(R.string.caja_buscar)`.
+
+**Items de lista** (para los adapters, con `com.example.hotdog.core.designsystem.databinding`):
+
+| Layout | Binding | Qué es |
+|---|---|---|
+| `item_categoria` | `ItemCategoriaBinding` | Imagen redonda con el nombre abajo (`imagenCategoria`, `textoCategoria`) |
+| `item_producto` | `ItemProductoBinding` | Imagen cuadrada, contador − cantidad + y nombre y precio (`imagenProducto`, `textoMenos`, `textoCantidadProducto`, `textoMas`, `textoNombre`, `textoPrecio`) |
+
+```kotlin
+import com.example.hotdog.core.designsystem.databinding.ItemProductoBinding
+
+ItemProductoBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+```
+
+**Asa de la tarjeta** (la rayita de arriba de una tarjeta que sube desde abajo): un `View` de `@dimen/asa_ancho` por `@dimen/space_xs` con `android:background="@drawable/bg_asa"`.
 
 **Toast con carita**: muestra un mensaje con el hotdog feliz o triste. Usa `triste` para errores y `feliz` para avisos buenos. Acepta un texto de `strings.xml` o un `String`.
 
@@ -172,15 +231,16 @@ ToastConIcono.feliz(this, "Pedido enviado")
 | Tipo | Nombres |
 |---|---|
 | Colores de marca | `brand_mustard`, `brand_rust`, `brand_gold`, `brand_amber` |
-| Texto | `text_primary`, `text_secondary`, `text_muted`, `text_inverse` |
+| Texto | `text_primary`, `text_muted`, `text_inverse` |
 | Superficies y bordes | `surface_page`, `surface_border`, `input_stroke` |
 | Espacios | `space_xs` (4dp), `space_sm` (8dp), `space_md` (12dp), `space_base` (16dp), `space_lg` (20dp), `space_xl` (24dp), `space_2xl` (32dp) |
-| Esquinas | `radius_md` (12dp), `radius_lg` (16dp), `radius_xl` (24dp), `radius_sheet_card` (32dp) |
+| Esquinas | `radius_md` (12dp), `radius_xl` (24dp), `radius_pill` (100dp), `radius_sheet_card` (32dp) |
+| Barras | `barra_alto` (48dp), altura del encabezado y de la barra inferior |
 | Botones | `button_height`, `button_corner`, `button_width_compact` |
 
-**Imágenes y fondos** (se usan como `@drawable/...`): `ic_hotdog_art` (el hotdog grande), `icon_hotdog_laughter` y `icon_hotdog_sad` (las caritas), `bg_hotdog_gradient` (fondo amarillo degradado) y `bg_bottom_sheet_card` (fondo de la tarjeta).
+**Imágenes y fondos** (se usan como `@drawable/...`): `ic_hotdog_art` (el hotdog grande), `icon_hotdog_laughter` y `icon_hotdog_sad` (las caritas), `bg_hotdog_gradient` (fondo amarillo degradado), `bg_bottom_sheet_card` (fondo de la tarjeta), `bg_asa` (asa de la tarjeta), `ic_buscar` (lupa) e `ic_carrito` (carrito).
 
-Para ver todo junto y copiar, mira `feature/auth` (`activity_login.xml`, `include_form_login.xml`).
+Para ver todo junto y copiar, mira `feature/auth` (`activity_login.xml`, `include_tarjeta_auth.xml`, `include_form_login.xml`, `include_form_registro.xml`) y `feature/caja` (`activity_caja.xml`, `ProductoMenuAdapter`, `CategoriaMenuAdapter`).
 
 ## Git
 

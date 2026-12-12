@@ -13,8 +13,8 @@
 
     <ImageView
         android:id="@+id/imagenCategoria"
-        android:layout_width="@dimen/caja_categoria_imagen"
-        android:layout_height="@dimen/caja_categoria_imagen"
+        android:layout_width="@dimen/categoria_imagen"
+        android:layout_height="@dimen/categoria_imagen"
         android:contentDescription="@null"
         android:scaleType="fitCenter"
         tools:src="@drawable/ic_hotdog_art" />

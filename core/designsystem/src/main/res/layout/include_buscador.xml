@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_buscador"
+    android:clipChildren="true"
+    android:clipToPadding="true">
+
+    <LinearLayout
+        android:id="@+id/campoBusqueda"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/buscador_alto"
+        android:layout_marginStart="@dimen/space_xl"
+        android:layout_marginTop="@dimen/space_xs"
+        android:layout_marginEnd="@dimen/space_xl"
+        android:layout_marginBottom="@dimen/buscador_margen_inferior"
+        android:background="@drawable/bg_buscador_campo"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/inputBusqueda"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="@string/buscador_hint"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingStart="@dimen/space_base"
+            android:paddingEnd="@dimen/space_sm"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted"
+            android:textSize="@dimen/text_sm" />
+
+        <FrameLayout
+            android:id="@+id/botonLupa"
+            android:layout_width="@dimen/buscador_lupa"
+            android:layout_height="@dimen/buscador_lupa"
+            android:layout_marginEnd="@dimen/space_xs"
+            android:background="@drawable/bg_circulo_mostaza"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="@dimen/buscador_lupa_icono"
+                android:layout_height="@dimen/buscador_lupa_icono"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_buscar" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

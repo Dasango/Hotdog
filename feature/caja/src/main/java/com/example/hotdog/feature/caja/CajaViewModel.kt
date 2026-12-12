@@ -113,9 +113,9 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
-        val lineas = estadoLocal.lineas.mapNotNull { linea ->
-            porId[linea.productoId]?.let { LineaCarritoUi(it, linea.cantidad) }
-        }
+        val cantidades = estadoLocal.lineas
+            .filter { porId.containsKey(it.productoId) }
+            .associate { it.productoId to it.cantidad }
         return CajaEstado(
             hayNegocio = hayNegocio,
             busqueda = estadoLocal.busqueda,
@@ -124,10 +124,9 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
                     producto.categoriaId == estadoLocal.categoriaSeleccionadaId
             },
             categorias = categoriasMenu,
-            lineas = lineas,
+            cantidades = cantidades,
             ultimoProducto = estadoLocal.ultimoProductoId?.let { porId[it] },
-            cantidad = lineas.sumOf { it.cantidad },
-            totalCentavos = lineas.sumOf { it.subtotalCentavos },
+            cantidad = cantidades.values.sum(),
         )
     }
 }

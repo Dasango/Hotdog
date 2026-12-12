@@ -8,16 +8,10 @@
     android:background="@color/brand_bg"
     android:fitsSystemWindows="true">
 
-    <!-- "ActionBar" delgada, misma altura que el bottom nav -->
     <LinearLayout
         android:id="@+id/encabezado"
+        style="@style/Widget.Hotdog.Encabezado"
         android:layout_width="0dp"
-        android:layout_height="@dimen/caja_nav_alto"
-        android:background="@color/brand_mustard"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/space_xl"
-        android:paddingEnd="@dimen/space_xl"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -28,73 +22,17 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:text="@string/caja_menu_titulo"
-            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
-            android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_section_title"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Encabezado" />
     </LinearLayout>
 
-    <!-- Tarjeta mostaza que cuelga del ActionBar (bordes inferiores redondeados).
-         Al hacer scroll hacia abajo se encoge y queda un borde redondeado visible. -->
-    <FrameLayout
-        android:id="@+id/tarjetaBusqueda"
+    <include
+        android:id="@+id/buscador"
+        layout="@layout/include_buscador"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_caja_barra_busqueda"
-        android:clipChildren="true"
-        android:clipToPadding="true"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/encabezado">
-
-        <!-- Barra de búsqueda: blanca, delgada, lupa en círculo mostaza -->
-        <LinearLayout
-            android:id="@+id/campoBusqueda"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:layout_marginStart="@dimen/space_xl"
-            android:layout_marginTop="4dp"
-            android:layout_marginEnd="@dimen/space_xl"
-            android:layout_marginBottom="14dp"
-            android:background="@drawable/bg_caja_campo_busqueda"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/inputBusqueda"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:background="@null"
-                android:hint="@string/caja_buscar"
-                android:imeOptions="actionSearch"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingStart="16dp"
-                android:paddingEnd="8dp"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="@dimen/text_sm" />
-
-            <FrameLayout
-                android:id="@+id/botonLupa"
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginEnd="4dp"
-                android:background="@drawable/bg_caja_lupa_circulo"
-                android:clickable="true"
-                android:focusable="true">
-
-                <ImageView
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_caja_buscar_lupa" />
-            </FrameLayout>
-        </LinearLayout>
-    </FrameLayout>
+        app:layout_constraintTop_toBottomOf="@id/encabezado" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaCategorias"
@@ -108,9 +46,9 @@
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tarjetaBusqueda"
+        app:layout_constraintTop_toBottomOf="@id/buscador"
         tools:itemCount="4"
-        tools:listitem="@layout/item_categoria_menu" />
+        tools:listitem="@layout/item_categoria" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/zonaScroll"
@@ -140,94 +78,31 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:itemCount="6"
-                tools:listitem="@layout/item_producto_menu" />
+                tools:listitem="@layout/item_producto" />
 
-            <LinearLayout
+            <include
                 android:id="@+id/vistaVacia"
+                layout="@layout/include_estado_vacio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingStart="@dimen/space_2xl"
-                android:paddingTop="@dimen/space_2xl"
-                android:paddingEnd="@dimen/space_2xl"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="@dimen/caja_estado_vacio_imagen"
-                    android:layout_height="@dimen/caja_estado_vacio_imagen"
-                    android:contentDescription="@null"
-                    android:src="@drawable/icon_hotdog_sad" />
-
-                <TextView
-                    android:id="@+id/textoVacio"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/space_base"
-                    android:gravity="center"
-                    android:text="@string/caja_sin_productos"
-                    android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
-            </LinearLayout>
+                android:visibility="gone" />
         </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <FrameLayout
+    <include
         android:id="@+id/burbujaCarrito"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
+        layout="@layout/include_burbuja"
+        android:layout_width="@dimen/burbuja_tamano"
+        android:layout_height="@dimen/burbuja_tamano"
         android:layout_marginEnd="@dimen/space_base"
         android:layout_marginBottom="@dimen/space_base"
-        android:clickable="true"
-        android:focusable="true"
         app:layout_constraintBottom_toTopOf="@id/navegacionInferior"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <FrameLayout
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:layout_gravity="bottom|start"
-            android:background="@drawable/bg_caja_carrito_circulo">
-
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/caja_cd_carrito"
-                android:src="@drawable/ic_caja_carrito"
-                app:tint="@color/text_inverse" />
-        </FrameLayout>
-
-        <TextView
-            android:id="@+id/textoCantidadCarrito"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top|end"
-            android:background="@drawable/bg_caja_carrito_insignia"
-            android:gravity="center"
-            android:minWidth="28dp"
-            android:minHeight="28dp"
-            android:textColor="@color/brand_mustard"
-            android:textSize="@dimen/text_sm"
-            android:textStyle="bold"
-            tools:text="3" />
-    </FrameLayout>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/navegacionInferior"
+        style="@style/Widget.Hotdog.BarraInferior"
         android:layout_width="0dp"
-        android:layout_height="@dimen/caja_nav_alto"
-        android:background="@color/brand_bg"
-        app:elevation="0dp"
-        app:itemActiveIndicatorStyle="@style/Widget.Hotdog.BottomNavIndicator"
-        app:itemIconTint="@color/text_primary"
-        app:itemIconSize="20dp"
-        app:itemTextColor="@color/text_primary"
-        app:itemTextAppearanceActive="@style/Hotdog.BottomNav.LabelActive"
-        app:itemTextAppearanceInactive="@style/Hotdog.BottomNav.LabelInactive"
-        app:itemPaddingTop="4dp"
-        app:itemPaddingBottom="8dp"
-        app:activeIndicatorLabelPadding="0dp"
-        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

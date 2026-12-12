@@ -75,6 +75,7 @@
 
         <CheckBox
             android:id="@+id/checkTerminos"
+            style="@style/Widget.Hotdog.Casilla"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content" />
 
@@ -92,8 +93,7 @@
             android:layout_marginStart="@dimen/space_xs"
             android:background="?attr/selectableItemBackground"
             android:text="@string/registro_terminos_enlace"
-            android:textAppearance="@style/TextAppearance.Hotdog.Enlace.Pequeno"
-            android:textColor="@color/brand_rust" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Enlace.Pequeno.Rojo" />
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton

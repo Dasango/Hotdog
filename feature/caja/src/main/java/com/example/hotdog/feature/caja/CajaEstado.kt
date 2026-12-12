@@ -7,8 +7,7 @@ data class CajaEstado(
     val busqueda: String = "",
     val productos: List<Producto> = emptyList(),
     val categorias: List<CategoriaMenu> = emptyList(),
-    val lineas: List<LineaCarritoUi> = emptyList(),
+    val cantidades: Map<String, Int> = emptyMap(),
     val ultimoProducto: Producto? = null,
     val cantidad: Int = 0,
-    val totalCentavos: Long = 0,
 )

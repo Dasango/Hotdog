@@ -15,14 +15,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/pruebas_titulo"
-            android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
 
         <TextView
             android:id="@+id/textoEstado"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_sm"
-            android:textAppearance="@style/TextAppearance.Hotdog.Body" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -37,7 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="@string/pruebas_firebase"
-                android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+                android:textAppearance="@style/TextAppearance.Hotdog.Pequeno" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/botonCerrarSesion"
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/pruebas_seccion_datos"
-            android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno" />
 
         <GridLayout
             android:layout_width="match_parent"
@@ -122,7 +122,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/space_md"
             android:text="@string/pruebas_seccion_pantallas"
-            android:textAppearance="@style/TextAppearance.Hotdog.CardTitle" />
+            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno" />
 
         <GridLayout
             android:layout_width="match_parent"

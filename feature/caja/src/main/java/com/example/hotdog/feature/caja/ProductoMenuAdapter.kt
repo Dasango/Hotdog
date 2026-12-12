@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.hotdog.core.model.Producto
-import com.example.hotdog.feature.caja.databinding.ItemProductoMenuBinding
+import com.example.hotdog.core.designsystem.databinding.ItemProductoBinding
 import com.example.hotdog.core.designsystem.R as DesignR
 
 data class ProductoMenuUi(
@@ -20,10 +20,10 @@ class ProductoMenuAdapter(
     private val alQuitar: (Producto) -> Unit,
 ) : ListAdapter<ProductoMenuUi, ProductoMenuAdapter.Holder>(Comparador) {
 
-    class Holder(val binding: ItemProductoMenuBinding) : RecyclerView.ViewHolder(binding.root)
+    class Holder(val binding: ItemProductoBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
-        Holder(ItemProductoMenuBinding.inflate(LayoutInflater.from(parent.context), parent, false))
+        Holder(ItemProductoBinding.inflate(LayoutInflater.from(parent.context), parent, false))
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = getItem(position)

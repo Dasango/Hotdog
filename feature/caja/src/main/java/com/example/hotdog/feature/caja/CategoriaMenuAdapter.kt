@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import com.example.hotdog.feature.caja.databinding.ItemCategoriaMenuBinding
+import com.example.hotdog.core.designsystem.databinding.ItemCategoriaBinding
 import com.example.hotdog.core.designsystem.R as DesignR
 
 class CategoriaMenuAdapter(
@@ -14,13 +14,13 @@ class CategoriaMenuAdapter(
 ) : ListAdapter<CategoriaMenu, CategoriaMenuAdapter.Holder>(Comparador) {
 
     class Holder(
-        val binding: ItemCategoriaMenuBinding,
+        val binding: ItemCategoriaBinding,
     ) : RecyclerView.ViewHolder(binding.root) {
         val tipografiaBase: Typeface? = binding.textoCategoria.typeface
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
-        val binding = ItemCategoriaMenuBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        val binding = ItemCategoriaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return Holder(binding)
     }
 

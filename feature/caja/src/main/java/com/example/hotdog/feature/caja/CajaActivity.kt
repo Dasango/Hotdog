@@ -18,9 +18,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.caja.databinding.ActivityCajaBinding
-import com.example.hotdog.feature.caja.databinding.SheetCarritoBinding
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -48,17 +45,18 @@ class CajaActivity : AppCompatActivity() {
         binding.listaProductos.adapter = adaptadorProductos
         binding.listaCategorias.adapter = adaptadorCategorias
         binding.listaCategorias.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
-        binding.tarjetaBusqueda.post { alturaTarjetaBusqueda = binding.tarjetaBusqueda.height }
+        binding.buscador.inputBusqueda.setHint(R.string.caja_buscar)
+        binding.buscador.root.post { alturaTarjetaBusqueda = binding.buscador.root.height }
         binding.zonaScroll.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
             val dy = scrollY - oldScrollY
             if (dy > 4 && busquedaVisible) mostrarBusqueda(false)
             else if (dy < -4 && !busquedaVisible) mostrarBusqueda(true)
         }
 
-        binding.inputBusqueda.doAfterTextChanged { viewModel.buscar(it?.toString().orEmpty()) }
-        binding.campoBusqueda.setOnClickListener { abrirTeclado() }
-        binding.botonLupa.setOnClickListener { abrirTeclado() }
-        binding.burbujaCarrito.setOnClickListener { abrirCarrito() }
+        binding.buscador.inputBusqueda.doAfterTextChanged { viewModel.buscar(it?.toString().orEmpty()) }
+        binding.buscador.campoBusqueda.setOnClickListener { abrirTeclado() }
+        binding.buscador.botonLupa.setOnClickListener { abrirTeclado() }
+        binding.burbujaCarrito.root.setOnClickListener { ToastConIcono.feliz(this, R.string.caja_proximamente) }
         binding.navegacionInferior.setOnItemSelectedListener { item ->
             if (item.itemId == R.id.nav_caja_menu) {
                 true
@@ -76,14 +74,14 @@ class CajaActivity : AppCompatActivity() {
     }
 
     private fun abrirTeclado() {
-        binding.inputBusqueda.requestFocus()
+        binding.buscador.inputBusqueda.requestFocus()
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showSoftInput(binding.inputBusqueda, InputMethodManager.SHOW_IMPLICIT)
+        imm.showSoftInput(binding.buscador.inputBusqueda, InputMethodManager.SHOW_IMPLICIT)
     }
 
     private fun mostrarBusqueda(mostrar: Boolean) {
         busquedaVisible = mostrar
-        val tarjeta = binding.tarjetaBusqueda
+        val tarjeta = binding.buscador.root
         val altoCompleto = alturaTarjetaBusqueda.takeIf { it > 0 } ?: tarjeta.height
         if (altoCompleto <= 0) return
         val desde = if (tarjeta.isVisible) tarjeta.height else 0
@@ -93,7 +91,7 @@ class CajaActivity : AppCompatActivity() {
         animacionBusqueda?.cancel()
         if (mostrar) {
             tarjeta.visibility = View.VISIBLE
-            binding.campoBusqueda.visibility = View.VISIBLE
+            binding.buscador.campoBusqueda.visibility = View.VISIBLE
         }
         animacionBusqueda = ValueAnimator.ofInt(desde, hasta).apply {
             duration = 180
@@ -108,7 +106,7 @@ class CajaActivity : AppCompatActivity() {
                         tarjeta.layoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT
                     } else {
                         tarjeta.visibility = View.GONE
-                        binding.campoBusqueda.visibility = View.GONE
+                        binding.buscador.campoBusqueda.visibility = View.GONE
                     }
                     tarjeta.requestLayout()
                 }
@@ -118,14 +116,13 @@ class CajaActivity : AppCompatActivity() {
     }
 
     private fun mostrar(estado: CajaEstado) {
-        val cantidades = estado.lineas.associate { it.producto.id to it.cantidad }
-        adaptadorProductos.submitList(estado.productos.map { ProductoMenuUi(it, cantidades[it.id] ?: 0) })
+        adaptadorProductos.submitList(estado.productos.map { ProductoMenuUi(it, estado.cantidades[it.id] ?: 0) })
         adaptadorCategorias.submitList(estado.categorias)
 
         val sinContenido = estado.productos.isEmpty()
         binding.listaProductos.isVisible = !sinContenido
-        binding.vistaVacia.isVisible = sinContenido
-        binding.textoVacio.setText(
+        binding.vistaVacia.root.isVisible = sinContenido
+        binding.vistaVacia.textoVacio.setText(
             when {
                 !estado.hayNegocio -> R.string.caja_sin_negocio
                 estado.busqueda.isNotBlank() -> R.string.caja_sin_resultados
@@ -133,24 +130,7 @@ class CajaActivity : AppCompatActivity() {
             }
         )
 
-        binding.burbujaCarrito.isVisible = estado.cantidad > 0
-        binding.textoCantidadCarrito.text = estado.cantidad.toString()
-    }
-
-    private fun abrirCarrito() {
-        val estado = viewModel.estado.value
-        val dialogo = BottomSheetDialog(this)
-        val hoja = SheetCarritoBinding.inflate(layoutInflater)
-        val adaptador = CarritoLineaAdapter()
-        hoja.listaCarrito.adapter = adaptador
-        adaptador.submitList(estado.lineas)
-        hoja.textoTotalCarrito.text = FormatoDinero.centavos(estado.totalCentavos)
-        hoja.botonContinuar.setOnClickListener {
-            ToastConIcono.feliz(this, R.string.caja_pedido_listo)
-            dialogo.dismiss()
-        }
-        dialogo.setContentView(hoja.root)
-        dialogo.behavior.state = BottomSheetBehavior.STATE_EXPANDED
-        dialogo.show()
+        binding.burbujaCarrito.root.isVisible = estado.cantidad > 0
+        binding.burbujaCarrito.textoInsignia.text = estado.cantidad.toString()
     }
 }
