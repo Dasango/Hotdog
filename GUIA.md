@@ -37,7 +37,7 @@ feature/caja/
 - Dinero siempre en **centavos** (`Long`): `250` = $2,50.
 - Sin comentarios en el código.
 
-Ejemplo completo para copiar: `feature/cocina` (`CocinaActivity` + `activity_cocina.xml` + `CocinaViewModel` + `CocinaEstado`) y, ya armado, `feature/caja` (`MenuActivity`).
+Ejemplo completo para copiar: `feature/cocina` (`CocinaActivity` + `activity_cocina.xml` + `CocinaViewModel` + `CocinaEstado`) y, ya armado, `feature/menu` (`MenuActivity`).
 
 - El estado siempre es un `StateFlow` en el ViewModel (`val estado: StateFlow<XEstado>`) y la Activity lo recoge con `repeatOnLifecycle`. No uses `LiveData`.
 - Archivos nuevos con fin de línea **CRLF**. No cambies el fin de línea de un archivo que ya existe.
@@ -90,10 +90,31 @@ Para abrir otra pantalla **de tu mismo módulo**, usa `Intent(this, OtraActivity
 
 ### El flujo de la app
 
-- **Login** (`feature/auth`) → **Inicio** (`feature/inicio`, solo decide): si hay un último negocio válido abre **Menú**, si no abre **Mis negocios** (`feature/negocio`, `OnboardingActivity`).
-- **Modo trabajo** (dueño y trabajador), barra `nav_trabajo`: Menú (`feature/caja`, `MenuActivity`), Caja (`feature/caja`, `CajaActivity`: Pedidos y Fiados pendientes), Cocina (`feature/cocina`), Ajustes.
-- **Modo gestión** (solo dueño, se entra desde Ajustes), barra `nav_gestion` y flecha atrás arriba: Productos (`feature/catalogo`), Inventario (`feature/stock`), Ventas y pagos (`feature/pagos`), Ajustes.
-- Ajustes, Equipo, Clientes y el contenido de Mis negocios todavía no existen: la pestaña Ajustes muestra «Próximamente».
+- **Login** (`feature/auth`) → **Inicio** (`feature/inicio`, solo decide): si hay un último negocio válido abre **Menú**, si no abre **Mis negocios** (`feature/onboarding`, `OnboardingActivity`).
+- **Modo trabajo** (dueño y trabajador), barra `nav_trabajo`: Menú, Caja, Cocina y Ajustes.
+- **Modo gestión** (solo dueño, se entra desde Ajustes con la opción Gestión), barra `nav_gestion` y flecha atrás arriba: Productos, Inventario, Ventas y pagos y Ajustes. La misma `AjustesActivity` sirve en los dos modos: sabe en cuál está con `BarraInferior.esModoGestion(this)`.
+
+### Un módulo por pantalla, con sus tarjetas
+
+Quien programa una pantalla programa también las tarjetas de su módulo. Cada tarjeta ya existe vacía (una clase que extiende `TarjetaInferior` y su layout `tarjeta_*.xml`) y su pantalla ya la abre.
+
+| Módulo | Pantalla | Tarjetas |
+|---|---|---|
+| `feature/auth` | `LoginActivity` | Login y Registro (dentro de la pantalla) |
+| `feature/inicio` | `InicioActivity` (solo decide a dónde ir) | - |
+| `feature/onboarding` | `OnboardingActivity` (Mis negocios) | `CrearNegocioTarjeta`, `UnirseNegocioTarjeta` |
+| `feature/equipo` | - | `EquipoTarjeta`, `InvitarCodigoTarjeta` (las usan onboarding y ajustes) |
+| `feature/clientes` | - | `ClientesTarjeta` (la usan menú al cobrar y ajustes) |
+| `feature/menu` | `MenuActivity` (pestaña Menú) | `CarritoTarjeta` (la abre la burbuja del carrito) |
+| `feature/caja` | `CajaActivity` (Pedidos y Fiados pendientes) | `DetallePedidoTarjeta`, `CalculadoraTarjeta` |
+| `feature/cocina` | `CocinaActivity` | - |
+| `feature/ajustes` | `AjustesActivity` (en los dos modos) | `EditarNombreTarjeta`, `CambiarPasswordTarjeta` |
+| `feature/productos` | `ProductosActivity` | `FormularioProductoTarjeta`, `FormularioCategoriaTarjeta` |
+| `feature/inventario` | `InventarioActivity` | `FormularioItemStockTarjeta`, `FormularioCompraTarjeta`, `FormularioAjusteTarjeta` |
+| `feature/ventas` | `VentasActivity` (Historial y Reportes) | - |
+
+Un módulo puede usar las tarjetas de `feature/equipo` y `feature/clientes` (ya está en su `build.gradle.kts`), pero nunca al revés, para que no haya ciclos.
+
 - `core/compartir`: genera PDF, imagen PNG y CSV y abre el menú de compartir (para los reportes de Ventas y pagos).
 
 ```kotlin
@@ -142,7 +163,7 @@ Todos usamos la misma base de Firebase. Si dañas los datos de prueba, vuelve a 
 
 Todo lo visual reutilizable vive en `core/designsystem`. No copies colores ni tamaños a mano: usa estos estilos y valores. Si necesitas algo que no está, avísale a David.
 
-**Ejemplos a seguir**: las tarjetas de Login y Registro (`feature/auth`) y la pestaña Menú (`feature/caja`, `activity_menu.xml`).
+**Ejemplos a seguir**: las tarjetas de Login y Registro (`feature/auth`) y la pestaña Menú (`feature/menu`, `activity_menu.xml`).
 
 La vista previa del XML en Android Studio ya usa el tema `Theme.Hotdog` en todos los módulos.
 
@@ -176,7 +197,7 @@ BarraInferior.trabajo(this, binding.barraInferior, DesignR.id.pestana_cocina)
 - La raíz del layout se llama `raiz` y **no** lleva `fitsSystemWindows`. `PantallaConEncabezado` pone el título, pinta el encabezado detrás de la barra de estado y deja el espacio de la barra de navegación.
 - La Activity va con `android:theme="@style/Theme.Hotdog.Encabezado"` en el manifest.
 - En modo gestión: `BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_productos)`. Muestra la flecha atrás, que vuelve al modo trabajo.
-- Nadie define su propia barra ni su menú. Los menús `nav_trabajo` y `nav_gestion` y sus íconos (`ic_pestana_*`) están en designsystem. Al tocar una pestaña, `BarraInferior` le pide el Intent a `app` por la interfaz `NavegacionBarra` y cierra la pantalla actual. Si `app` devuelve `null` (Ajustes por ahora) sale el toast «Próximamente».
+- Nadie define su propia barra ni su menú. Los menús `nav_trabajo` y `nav_gestion` y sus íconos (`ic_pestana_*`) están en designsystem. Al tocar una pestaña, `BarraInferior` le pide el Intent a `app` por la interfaz `NavegacionBarra` y cierra la pantalla actual. Si `app` devuelve `null` sale el toast «Próximamente». Al abrir una pestaña desde la barra de gestión, `BarraInferior` marca el Intent con `EXTRA_MODO_GESTION`.
 
 **Tarjeta inferior** (todo lo que sube desde abajo: carrito, clientes, editar nombre, formularios). Tú solo haces el layout del contenido:
 

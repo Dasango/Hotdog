@@ -18,27 +18,32 @@ import com.example.hotdog.core.domain.DevolverPago
 import com.example.hotdog.core.domain.IniciarSesion
 import com.example.hotdog.core.domain.RegistrarUsuario
 import com.example.hotdog.core.domain.UnirseConCodigo
+import com.example.hotdog.feature.ajustes.AjustesActivity
+import com.example.hotdog.feature.ajustes.AjustesDependencias
+import com.example.hotdog.feature.ajustes.AjustesNavegacion
 import com.example.hotdog.feature.auth.AuthDependencias
 import com.example.hotdog.feature.auth.AuthNavegacion
 import com.example.hotdog.feature.auth.LoginActivity
 import com.example.hotdog.feature.caja.CajaActivity
 import com.example.hotdog.feature.caja.CajaDependencias
-import com.example.hotdog.feature.caja.MenuActivity
-import com.example.hotdog.feature.catalogo.CatalogoDependencias
-import com.example.hotdog.feature.catalogo.ProductosActivity
+import com.example.hotdog.feature.clientes.ClientesDependencias
 import com.example.hotdog.feature.cocina.CocinaActivity
 import com.example.hotdog.feature.cocina.CocinaDependencias
 import com.example.hotdog.feature.equipo.EquipoDependencias
 import com.example.hotdog.feature.inicio.InicioActivity
 import com.example.hotdog.feature.inicio.InicioDependencias
 import com.example.hotdog.feature.inicio.InicioNavegacion
-import com.example.hotdog.feature.negocio.NegocioDependencias
-import com.example.hotdog.feature.negocio.NegocioNavegacion
-import com.example.hotdog.feature.negocio.OnboardingActivity
-import com.example.hotdog.feature.pagos.PagosDependencias
-import com.example.hotdog.feature.pagos.VentasActivity
-import com.example.hotdog.feature.stock.InventarioActivity
-import com.example.hotdog.feature.stock.StockDependencias
+import com.example.hotdog.feature.inventario.InventarioActivity
+import com.example.hotdog.feature.inventario.InventarioDependencias
+import com.example.hotdog.feature.menu.MenuActivity
+import com.example.hotdog.feature.menu.MenuDependencias
+import com.example.hotdog.feature.onboarding.OnboardingActivity
+import com.example.hotdog.feature.onboarding.OnboardingDependencias
+import com.example.hotdog.feature.onboarding.OnboardingNavegacion
+import com.example.hotdog.feature.productos.ProductosActivity
+import com.example.hotdog.feature.productos.ProductosDependencias
+import com.example.hotdog.feature.ventas.VentasActivity
+import com.example.hotdog.feature.ventas.VentasDependencias
 import com.example.hotdog.core.designsystem.R as DesignR
 
 class HotdogApplication :
@@ -48,14 +53,18 @@ class HotdogApplication :
     AuthNavegacion,
     InicioDependencias,
     InicioNavegacion,
-    NegocioDependencias,
-    NegocioNavegacion,
-    CatalogoDependencias,
+    OnboardingDependencias,
+    OnboardingNavegacion,
+    EquipoDependencias,
+    ClientesDependencias,
+    MenuDependencias,
     CajaDependencias,
-    PagosDependencias,
     CocinaDependencias,
-    StockDependencias,
-    EquipoDependencias {
+    AjustesDependencias,
+    AjustesNavegacion,
+    ProductosDependencias,
+    InventarioDependencias,
+    VentasDependencias {
 
     lateinit var container: AppContainer
         private set
@@ -66,7 +75,7 @@ class HotdogApplication :
     override val sesion: SessionManager
         get() = container.session
 
-    val usuarioRepository: UsuarioRepository
+    override val usuarioRepository: UsuarioRepository
         get() = container.usuarioRepository
 
     override val negocioRepository: NegocioRepository
@@ -119,6 +128,9 @@ class HotdogApplication :
 
     override fun intentModoTrabajo(contexto: Context): Intent = intentMenu(contexto)
 
+    override fun intentGestion(contexto: Context): Intent =
+        Intent(contexto, ProductosActivity::class.java)
+
     override fun intentPestana(contexto: Context, pestana: Int): Intent? =
         when (pestana) {
             DesignR.id.pestana_menu -> intentMenu(contexto)
@@ -127,6 +139,7 @@ class HotdogApplication :
             DesignR.id.pestana_productos -> Intent(contexto, ProductosActivity::class.java)
             DesignR.id.pestana_inventario -> Intent(contexto, InventarioActivity::class.java)
             DesignR.id.pestana_ventas -> Intent(contexto, VentasActivity::class.java)
+            DesignR.id.pestana_ajustes -> Intent(contexto, AjustesActivity::class.java)
             else -> null
         }
 

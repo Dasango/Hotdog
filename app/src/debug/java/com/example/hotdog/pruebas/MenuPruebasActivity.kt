@@ -61,6 +61,7 @@ class MenuPruebasActivity : AppCompatActivity() {
         abrirPestana(R.id.botonProductos, DesignR.id.pestana_productos)
         abrirPestana(R.id.botonInventario, DesignR.id.pestana_inventario)
         abrirPestana(R.id.botonVentas, DesignR.id.pestana_ventas)
+        abrirPestana(R.id.botonAjustes, DesignR.id.pestana_ajustes)
     }
 
     override fun onResume() {

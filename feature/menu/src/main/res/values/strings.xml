@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="menu_titulo">Menú</string>
+    <string name="menu_buscar">Buscar producto</string>
+    <string name="menu_sin_productos">No hay productos</string>
+    <string name="menu_sin_resultados">Sin resultados</string>
+    <string name="menu_sin_negocio">No hay un negocio activo</string>
+    <string name="menu_carrito_titulo">Carrito</string>
+</resources>

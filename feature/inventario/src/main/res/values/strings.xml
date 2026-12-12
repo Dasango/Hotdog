@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inventario_titulo">Inventario</string>
+    <string name="inventario_en_construccion">Pantalla en construcción</string>
+    <string name="inventario_sin_negocio">No hay un negocio activo</string>
+    <string name="inventario_formulario_item_titulo">Ítem de stock</string>
+    <string name="inventario_formulario_compra_titulo">Registrar compra</string>
+    <string name="inventario_formulario_ajuste_titulo">Ajustar cantidad</string>
+</resources>

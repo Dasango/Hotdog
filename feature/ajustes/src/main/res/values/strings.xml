@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ajustes_titulo">Ajustes</string>
+    <string name="ajustes_en_construccion">Pantalla en construcción</string>
+    <string name="ajustes_sin_negocio">No hay un negocio activo</string>
+    <string name="ajustes_editar_nombre">Editar nombre</string>
+    <string name="ajustes_cambiar_password">Cambiar contraseña</string>
+    <string name="ajustes_equipo">Equipo</string>
+    <string name="ajustes_clientes">Clientes</string>
+    <string name="ajustes_cambiar_negocio">Cambiar de negocio</string>
+    <string name="ajustes_gestion">Gestión</string>
+    <string name="ajustes_modo_trabajo">Modo trabajo</string>
+</resources>

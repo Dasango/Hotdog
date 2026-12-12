@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="productos_titulo">Productos</string>
+    <string name="productos_en_construccion">Pantalla en construcción</string>
+    <string name="productos_sin_negocio">No hay un negocio activo</string>
+    <string name="productos_formulario_producto_titulo">Producto</string>
+    <string name="productos_formulario_categoria_titulo">Categoría</string>
+</resources>

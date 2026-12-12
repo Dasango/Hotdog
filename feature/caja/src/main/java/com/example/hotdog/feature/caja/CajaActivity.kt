@@ -24,6 +24,8 @@ class CajaActivity : AppCompatActivity() {
         setContentView(binding.root)
         PantallaConEncabezado.aplicar(this, binding.raiz, binding.encabezado, R.string.caja_titulo)
         BarraInferior.trabajo(this, binding.barraInferior, DesignR.id.pestana_caja)
+        binding.botonDetalle.setOnClickListener { DetallePedidoTarjeta(this).show() }
+        binding.botonCalculadora.setOnClickListener { CalculadoraTarjeta(this).show() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.estado.collect { mostrar(it) }

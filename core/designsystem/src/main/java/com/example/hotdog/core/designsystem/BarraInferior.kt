@@ -10,6 +10,11 @@ import com.example.hotdog.core.designsystem.databinding.IncludeEncabezadoBinding
 
 object BarraInferior {
 
+    const val EXTRA_MODO_GESTION = "modo_gestion"
+
+    fun esModoGestion(activity: Activity): Boolean =
+        activity.intent.getBooleanExtra(EXTRA_MODO_GESTION, false)
+
     fun trabajo(activity: Activity, barra: IncludeBarraInferiorBinding, @IdRes pestana: Int) {
         configurar(activity, barra, R.menu.nav_trabajo, pestana)
     }
@@ -45,6 +50,7 @@ object BarraInferior {
             if (intent == null) {
                 ToastConIcono.feliz(activity, R.string.proximamente)
             } else {
+                if (menu == R.menu.nav_gestion) intent.putExtra(EXTRA_MODO_GESTION, true)
                 abrir(activity, intent)
             }
             false

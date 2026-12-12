@@ -21,6 +21,7 @@
     <string name="pruebas_productos">Productos</string>
     <string name="pruebas_inventario">Inventario</string>
     <string name="pruebas_ventas">Ventas</string>
+    <string name="pruebas_ajustes">Ajustes</string>
     <string name="pruebas_caja">Caja</string>
     <string name="pruebas_cocina">Cocina</string>
     <string name="pruebas_cargando">Cargando…</string>
