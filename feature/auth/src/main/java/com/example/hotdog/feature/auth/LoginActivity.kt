@@ -83,9 +83,6 @@ class LoginActivity : AppCompatActivity() {
         formRegistro.textoTerminosEnlace.setOnClickListener {
             ToastConIcono.mostrar(this, R.string.registro_terminos_toast, R.drawable.icon_hotdog_sad)
         }
-        formRegistro.checkTerminos.setOnCheckedChangeListener { _, checked ->
-            if (checked) formRegistro.checkTerminos.error = null
-        }
     }
 
     private fun abrirFormulario(animar: Boolean = true, registro: Boolean = modoRegistro) {
@@ -123,8 +120,16 @@ class LoginActivity : AppCompatActivity() {
         if (!modoRegistro) {
             tarjeta.cargando.isVisible = estado.cargando && formularioAbierto
             formLogin.botonEntrar.isEnabled = !estado.cargando
-            formLogin.campoNombre.error = estado.errorNombre?.let { getString(it) }
-            formLogin.campoPassword.error = estado.errorPassword?.let { getString(it) }
+            val error = estado.errorNombre ?: estado.errorPassword
+            if (error != null) {
+                ToastConIcono.mostrar(this, error, R.drawable.icon_hotdog_sad)
+                if (estado.errorNombre != null) {
+                    formLogin.inputNombre.requestFocus()
+                } else {
+                    formLogin.inputPassword.requestFocus()
+                }
+                viewModel.consumirError()
+            }
         }
         if (estado.listo) {
             abrirSiguientePantalla(estado.tieneNegocios)
@@ -135,12 +140,26 @@ class LoginActivity : AppCompatActivity() {
         if (!modoRegistro) return
         tarjeta.cargando.isVisible = estado.cargando && formularioAbierto
         formRegistro.botonRegistrar.isEnabled = !estado.cargando
-        formRegistro.campoNombreRegistro.error = estado.errorNombre?.let { getString(it) }
-        formRegistro.campoPasswordRegistro.error = estado.errorPassword?.let { getString(it) }
-        formRegistro.campoConfirmarRegistro.error = estado.errorConfirmar?.let { getString(it) }
-        formRegistro.checkTerminos.error = estado.errorTerminos?.let { getString(it) }
+        val error = estado.errorNombre
+            ?: estado.errorPassword
+            ?: estado.errorConfirmar
+            ?: estado.errorTerminos
+        if (error != null) {
+            ToastConIcono.mostrar(this, error, R.drawable.icon_hotdog_sad)
+            enfocarCampoRegistro(estado)
+            registroViewModel.consumirError()
+        }
         if (estado.listo) {
             abrirSiguientePantalla(tieneNegocios = false)
+        }
+    }
+
+    private fun enfocarCampoRegistro(estado: RegistroEstado) {
+        when {
+            estado.errorNombre != null -> formRegistro.inputNombreRegistro.requestFocus()
+            estado.errorPassword != null -> formRegistro.inputPasswordRegistro.requestFocus()
+            estado.errorConfirmar != null -> formRegistro.inputConfirmarRegistro.requestFocus()
+            estado.errorTerminos != null -> formRegistro.checkTerminos.requestFocus()
         }
     }
 
