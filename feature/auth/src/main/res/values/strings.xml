@@ -1,25 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="auth_campo_obligatorio">Este campo es obligatorio</string>
-
+    <!-- Iniciar sesión -->
     <string name="login_titulo">Iniciar sesión</string>
     <string name="login_nombre">Nombre de usuario</string>
     <string name="login_password">Contraseña</string>
-    <string name="login_entrar">Entrar</string>
-    <string name="login_crear_cuenta">¿No tienes cuenta? Regístrate</string>
+    <string name="login_entrar">Iniciar sesión</string>
     <string name="login_error">Usuario o contraseña incorrectos</string>
+    <string name="login_usuario_vacio">Ingresa tu usuario</string>
+    <string name="login_password_vacio">Ingresa tu contraseña</string>
     <string name="login_bienvenido">Bienvenido</string>
     <string name="login_iniciar_sesion">Iniciar sesión</string>
     <string name="login_registrarse">Registrarse</string>
     <string name="login_saludo">Hola,\nun gusto tenerte de vuelta</string>
-    <string name="registro_saludo">Hola,\nun gusto conocerte</string>
+    <string name="login_hecho_con_amor">Hecho con amor y kotlin</string>
+    <string name="login_subtitulo">Ingresa para continuar</string>
+    <string name="login_olvide_password">¿Olvidaste tu contraseña?</string>
+    <string name="login_olvide_password_toast">lol jaja</string>
+    <string name="login_sin_cuenta">¿No tienes cuenta?</string>
+    <string name="login_registrate">Regístrate aquí</string>
 
+    <!-- Registro -->
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_nombre">Nombre de usuario</string>
     <string name="registro_password">Contraseña</string>
     <string name="registro_confirmar">Confirmar contraseña</string>
     <string name="registro_registrar">Registrarme</string>
-    <string name="registro_volver">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="registro_saludo">Hola,\nun gusto conocerte</string>
+    <string name="registro_subtitulo">Regístrate para continuar</string>
+    <string name="registro_terminos">Ya he leído los</string>
+    <string name="registro_terminos_enlace"><u>Términos y condiciones</u></string>
+    <string name="registro_terminos_toast">No hay jaja</string>
+    <string name="registro_terminos_requerido">Debes aceptar los términos y condiciones</string>
+    <string name="registro_volver_link">Inicia sesión</string>
+    <string name="registro_sin_cuenta">¿Ya tienes cuenta?</string>
     <string name="registro_nombre_ocupado">Ese nombre ya está registrado</string>
     <string name="registro_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="registro_nombre_vacio">Ingresa un nombre de usuario</string>
+    <string name="registro_password_vacio">Ingresa una contraseña</string>
+    <string name="registro_confirmar_vacio">Confirma tu contraseña</string>
 </resources>

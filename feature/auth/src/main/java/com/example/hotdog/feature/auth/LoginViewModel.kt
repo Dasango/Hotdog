@@ -22,11 +22,12 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     fun entrar(nombre: String, password: String) {
         val nombreLimpio = nombre.trim()
-        if (nombreLimpio.isEmpty() || password.isEmpty()) {
-            _estado.value = LoginEstado(
-                errorNombre = if (nombreLimpio.isEmpty()) R.string.auth_campo_obligatorio else null,
-                errorPassword = if (password.isEmpty()) R.string.auth_campo_obligatorio else null,
-            )
+        if (nombreLimpio.isEmpty()) {
+            _estado.value = LoginEstado(errorNombre = R.string.login_usuario_vacio)
+            return
+        }
+        if (password.isEmpty()) {
+            _estado.value = LoginEstado(errorPassword = R.string.login_password_vacio)
             return
         }
         _estado.value = LoginEstado(cargando = true)
@@ -37,6 +38,13 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 terminar()
             }
+        }
+    }
+
+    fun consumirError() {
+        val actual = _estado.value ?: return
+        if (actual.errorNombre != null || actual.errorPassword != null) {
+            _estado.value = actual.copy(errorNombre = null, errorPassword = null)
         }
     }
 

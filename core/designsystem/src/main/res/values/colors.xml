@@ -1,37 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base Brand Palette -->
-    <color name="brand_mustard">#D9A21B</color>
-    <color name="brand_mustard_pressed">#C59116</color>
-    <color name="brand_mustard_light">#E8BC4E</color>
-    <color name="brand_mustard_soft">#F7E7BD</color>
+    <color name="brand_mustard">#FDB924</color>
     <color name="brand_mustard_10">#F2B705</color>
     <color name="brand_mustard_15">#B38312</color>
-    <color name="brand_mustard_20">#996E0B</color>
-    <color name="brand_mustard_30">#7A5606</color>
-    <color name="brand_mustard_50">#593E03</color>
+    <color name="brand_mustard_ripple">#33FDB924</color>
+
+    <color name="brand_gold_light">#FFC93C</color>
+    <color name="brand_gold">#F5AF23</color>
+    <color name="brand_amber">#D08810</color>
+    <color name="brand_glow_start">#99FFE082</color>
+    <color name="brand_glow_end">#00FFE082</color>
+    <color name="brand_wave_top">#26E88A00</color>
+    <color name="brand_wave_back">#1FA85A00</color>
+    <color name="brand_wave_front">#29A85A00</color>
 
     <color name="brand_rust">#8B3A2B</color>
     <color name="brand_rust_10">#1A8B3A2B</color>
     <color name="brand_rust_25">#408B3A2B</color>
 
     <color name="brand_text">#2B2B2B</color>
-    <color name="brand_text_20">#332B2B2B</color>
-    <color name="brand_text_04">#0A2B2B2B</color>
-
     <color name="brand_bg">#FFFFFF</color>
 
     <!-- Surfaces & Neutrals -->
     <color name="surface_page">#FFFFFF</color>
-    <color name="surface_screen_outer">#F4F2EE</color>
     <color name="surface_search">#F8F8F8</color>
-    <color name="surface_subtle">#F9FAFB</color>
     <color name="surface_divider">#F3F4F6</color>
     <color name="surface_border">#E5E7EB</color>
     <color name="surface_white_90">#E6FFFFFF</color>
     <color name="surface_white_95">#F2FFFFFF</color>
-    <color name="surface_scrim">#80000000</color>
-    <color name="surface_top_gradient_start">#33000000</color>
 
     <!-- Text Hierarchy -->
     <color name="text_primary">#2B2B2B</color>
@@ -39,9 +36,8 @@
     <color name="text_muted">#9CA3AF</color>
     <color name="text_inverse">#FFFFFF</color>
     <color name="text_inverse_95">#F2FFFFFF</color>
+    <color name="text_shadow_soft">#26000000</color>
 
-    <!-- Standard Colors -->
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Utility -->
     <color name="transparent">#00000000</color>
 </resources>

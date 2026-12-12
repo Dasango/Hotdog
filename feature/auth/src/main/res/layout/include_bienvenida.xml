@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/space_xl"
+    android:paddingEnd="@dimen/space_xl"
+    android:paddingBottom="30dp"
+    android:gravity="bottom">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="sans-serif-black"
+        android:letterSpacing="0.02"
+        android:shadowColor="@color/text_shadow_soft"
+        android:shadowDy="3"
+        android:shadowRadius="6"
+        android:text="@string/login_bienvenido"
+        android:textColor="@color/text_inverse"
+        android:textSize="40sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonAbrir"
+        android:layout_width="240dp"
+        android:layout_height="54dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="28dp"
+        android:text="@string/login_iniciar_sesion"
+        android:textColor="@color/text_inverse"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@color/brand_mustard"
+        app:cornerRadius="27dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonRegistrarse"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="240dp"
+        android:layout_height="54dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_md"
+        android:text="@string/login_registrarse"
+        android:textColor="@color/brand_mustard"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="27dp"
+        app:rippleColor="@color/brand_mustard_ripple"
+        app:strokeColor="@color/brand_mustard"
+        app:strokeWidth="2dp" />
+
+    <TextView
+        android:id="@+id/textoPie"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_lg"
+        android:alpha="0.85"
+        android:text="@string/login_hecho_con_amor"
+        android:textColor="@color/text_inverse"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <ProgressBar
+        android:id="@+id/cargandoInicio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_base"
+        android:indeterminateTint="@color/brand_mustard"
+        android:visibility="gone" />
+</LinearLayout>

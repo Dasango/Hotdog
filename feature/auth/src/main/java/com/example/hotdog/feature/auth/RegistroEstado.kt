@@ -5,5 +5,6 @@ data class RegistroEstado(
     val errorNombre: Int? = null,
     val errorPassword: Int? = null,
     val errorConfirmar: Int? = null,
+    val errorTerminos: Int? = null,
     val listo: Boolean = false,
 )
