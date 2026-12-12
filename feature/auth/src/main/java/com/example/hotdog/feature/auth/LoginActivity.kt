@@ -7,6 +7,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.auth.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {
@@ -77,11 +78,11 @@ class LoginActivity : AppCompatActivity() {
 
         formLogin.textoRegistrarse.setOnClickListener { abrirFormulario(animar = true, registro = true) }
         formLogin.textoOlvidePassword.setOnClickListener {
-            ToastConIcono.mostrar(this, R.string.login_olvide_password_toast, R.drawable.icon_hotdog_laughter)
+            ToastConIcono.feliz(this, R.string.login_olvide_password_toast)
         }
         formRegistro.textoVolver.setOnClickListener { abrirFormulario(animar = true, registro = false) }
         formRegistro.textoTerminosEnlace.setOnClickListener {
-            ToastConIcono.mostrar(this, R.string.registro_terminos_toast, R.drawable.icon_hotdog_sad)
+            ToastConIcono.triste(this, R.string.registro_terminos_toast)
         }
     }
 
@@ -122,7 +123,7 @@ class LoginActivity : AppCompatActivity() {
             formLogin.botonEntrar.isEnabled = !estado.cargando
             val error = estado.errorNombre ?: estado.errorPassword
             if (error != null) {
-                ToastConIcono.mostrar(this, error, R.drawable.icon_hotdog_sad)
+                ToastConIcono.triste(this, error)
                 if (estado.errorNombre != null) {
                     formLogin.inputNombre.requestFocus()
                 } else {
@@ -145,7 +146,7 @@ class LoginActivity : AppCompatActivity() {
             ?: estado.errorConfirmar
             ?: estado.errorTerminos
         if (error != null) {
-            ToastConIcono.mostrar(this, error, R.drawable.icon_hotdog_sad)
+            ToastConIcono.triste(this, error)
             enfocarCampoRegistro(estado)
             registroViewModel.consumirError()
         }

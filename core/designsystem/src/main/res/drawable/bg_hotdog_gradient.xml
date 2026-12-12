@@ -6,7 +6,6 @@
     android:viewportWidth="412"
     android:viewportHeight="855">
 
-    <!-- Degradado base -->
     <path android:pathData="M0,0H412V855H0Z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="linear"
@@ -19,7 +18,6 @@
         </aapt:attr>
     </path>
 
-    <!-- Brillo detrás del hot dog -->
     <path android:pathData="M0,0H412V855H0Z">
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial"
@@ -30,14 +28,11 @@
         </aapt:attr>
     </path>
 
-    <!-- Curva superior izquierda -->
     <path android:fillColor="@color/brand_wave_top"
         android:pathData="M0,0H232C210,62 158,78 105,96C50,115 12,142 0,188Z" />
-    <!-- Onda inferior trasera -->
     <path android:fillColor="@color/brand_wave_back"
         android:pathData="M0,492C75,454 150,468 222,484C300,501 360,472 412,412V855H0Z" />
 
-    <!-- Onda inferior delantera -->
     <path android:fillColor="@color/brand_wave_front"
         android:pathData="M0,550C85,516 165,528 242,541C315,553 370,528 412,486V855H0Z" />
 </vector>

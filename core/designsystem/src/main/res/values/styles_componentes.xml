@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Hotdog.Button.Primario" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/brand_mustard</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+    </style>
+
+    <style name="Widget.Hotdog.Button.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/brand_mustard</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+        <item name="rippleColor">@color/brand_mustard_ripple</item>
+        <item name="strokeColor">@color/brand_mustard</item>
+        <item name="strokeWidth">@dimen/button_stroke</item>
+    </style>
+
+    <style name="Widget.Hotdog.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/transparent</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxStrokeWidth">@dimen/stroke_hairline</item>
+        <item name="boxStrokeWidthFocused">@dimen/stroke_hairline</item>
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Widget.Hotdog.Input.Texto" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/input_stroke</item>
+    </style>
+
+    <style name="Widget.Hotdog.Tarjeta" parent="">
+        <item name="android:background">@drawable/bg_bottom_sheet_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:elevation">@dimen/elevation_sheet</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Titulo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Subtitulo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Cuerpo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_base</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Pequeno" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Enlace" parent="">
+        <item name="android:textColor">@color/brand_mustard</item>
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Enlace.Pequeno" parent="TextAppearance.Hotdog.Enlace">
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Saludo" parent="">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_greeting</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Hero" parent="">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:shadowColor">@color/text_shadow_soft</item>
+        <item name="android:shadowDy">3</item>
+        <item name="android:shadowRadius">6</item>
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

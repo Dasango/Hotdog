@@ -5,22 +5,22 @@
     android:background="@drawable/bg_toast_icono"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingTop="8dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="@dimen/space_md"
+    android:paddingTop="@dimen/space_sm"
+    android:paddingEnd="@dimen/space_base"
+    android:paddingBottom="@dimen/space_sm">
 
     <ImageView
         android:id="@+id/iconoToast"
-        android:layout_width="36dp"
-        android:layout_height="36dp"
+        android:layout_width="@dimen/toast_icon_size"
+        android:layout_height="@dimen/toast_icon_size"
         android:importantForAccessibility="no" />
 
     <TextView
         android:id="@+id/textoToast"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="@dimen/toast_icon_gap"
         android:textColor="@color/text_inverse"
-        android:textSize="14sp" />
+        android:textSize="@dimen/text_base" />
 </LinearLayout>

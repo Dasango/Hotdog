@@ -102,6 +102,86 @@ Pasos: corre la app, abre **Hotdog Pruebas**, toca **Cargar datos de prueba** (l
 
 Todos usamos la misma base de Firebase. Si dañas los datos de prueba, vuelve a tocar **Cargar datos de prueba**.
 
+## Componentes de diseño
+
+Todo lo visual reutilizable vive en `core/designsystem`. No copies colores ni tamaños a mano: usa estos estilos y valores, así todas las pantallas se ven igual que el login. Si necesitas algo que no está, avísale a David.
+
+La vista previa del XML en Android Studio ya usa el tema `Theme.Hotdog` en todos los módulos (está en el `AndroidManifest.xml` de cada uno), no tienes que cambiarlo a mano.
+
+**Botones** (la altura se pone en el layout con `@dimen/button_height`):
+
+```xml
+<com.google.android.material.button.MaterialButton
+    style="@style/Widget.Hotdog.Button.Primario"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/button_height"
+    android:text="@string/caja_cobrar" />
+```
+
+Usa `Widget.Hotdog.Button.Secundario` para el botón con borde (acción menos importante).
+
+**Campo de texto**: `Widget.Hotdog.Input` va en el `TextInputLayout` y `Widget.Hotdog.Input.Texto` en el `TextInputEditText`. No uses `.error` ni `errorEnabled`: los errores se muestran con un toast.
+
+```xml
+<com.google.android.material.textfield.TextInputLayout
+    style="@style/Widget.Hotdog.Input"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.google.android.material.textfield.TextInputEditText
+        style="@style/Widget.Hotdog.Input.Texto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/caja_buscar" />
+</com.google.android.material.textfield.TextInputLayout>
+```
+
+**Tarjeta** (panel blanco con las esquinas de arriba redondeadas y sombra): `style="@style/Widget.Hotdog.Tarjeta"` en el contenedor.
+
+**Textos**: se usan con `android:textAppearance`.
+
+| Estilo | Para qué |
+|---|---|
+| `TextAppearance.Hotdog.Titulo` | Título de pantalla o tarjeta (28sp, negrita) |
+| `TextAppearance.Hotdog.Subtitulo` | Frase bajo el título (15sp) |
+| `TextAppearance.Hotdog.Cuerpo` | Texto normal (14sp) |
+| `TextAppearance.Hotdog.Pequeno` | Texto pequeño (13sp) |
+| `TextAppearance.Hotdog.Enlace` | Texto tocable, color mostaza (14sp, negrita) |
+| `TextAppearance.Hotdog.Enlace.Pequeno` | Igual, pero de 13sp |
+| `TextAppearance.Hotdog.Saludo` | Texto blanco sobre el fondo degradado (26sp) |
+| `TextAppearance.Hotdog.Hero` | Texto grande blanco con sombra (40sp) |
+
+```xml
+<TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="@string/caja_titulo"
+    android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+```
+
+**Toast con carita**: muestra un mensaje con el hotdog feliz o triste. Usa `triste` para errores y `feliz` para avisos buenos. Acepta un texto de `strings.xml` o un `String`.
+
+```kotlin
+import com.example.hotdog.core.designsystem.ToastConIcono
+
+ToastConIcono.triste(this, R.string.caja_error_sin_productos)
+ToastConIcono.feliz(this, "Pedido enviado")
+```
+
+**Valores** (en `colors.xml` y `dimens.xml` de `core/designsystem`): usa siempre `@color/...` y `@dimen/...` en vez de números o `#colores`.
+
+| Tipo | Nombres |
+|---|---|
+| Colores de marca | `brand_mustard`, `brand_rust`, `brand_gold`, `brand_amber` |
+| Texto | `text_primary`, `text_secondary`, `text_muted`, `text_inverse` |
+| Superficies y bordes | `surface_page`, `surface_border`, `input_stroke` |
+| Espacios | `space_xs` (4dp), `space_sm` (8dp), `space_md` (12dp), `space_base` (16dp), `space_lg` (20dp), `space_xl` (24dp), `space_2xl` (32dp) |
+| Esquinas | `radius_md` (12dp), `radius_lg` (16dp), `radius_xl` (24dp), `radius_sheet_card` (32dp) |
+| Botones | `button_height`, `button_corner`, `button_width_compact` |
+
+**Imágenes y fondos** (se usan como `@drawable/...`): `ic_hotdog_art` (el hotdog grande), `icon_hotdog_laughter` y `icon_hotdog_sad` (las caritas), `bg_hotdog_gradient` (fondo amarillo degradado) y `bg_bottom_sheet_card` (fondo de la tarjeta).
+
+Para ver todo junto y copiar, mira `feature/auth` (`activity_login.xml`, `include_form_login.xml`).
+
 ## Git
 
 1. `git switch master` y `git pull`

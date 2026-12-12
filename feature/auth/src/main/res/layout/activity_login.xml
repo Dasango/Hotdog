@@ -25,9 +25,7 @@
         android:paddingTop="40dp"
         android:paddingEnd="@dimen/space_xl"
         android:text="@string/login_saludo"
-        android:textColor="@color/text_inverse"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.Hotdog.Saludo" />
 
     <include
         android:id="@+id/bienvenida"
