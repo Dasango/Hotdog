@@ -5,5 +5,4 @@ data class LoginEstado(
     val errorNombre: Int? = null,
     val errorPassword: Int? = null,
     val listo: Boolean = false,
-    val tieneNegocios: Boolean = false,
 )

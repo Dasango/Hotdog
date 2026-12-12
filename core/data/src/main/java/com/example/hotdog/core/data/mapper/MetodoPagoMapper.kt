@@ -9,6 +9,7 @@ fun MetodoPagoEntity.toModel(): MetodoPago =
         id = id,
         negocioId = negocioId,
         nombre = nombre,
+        activo = activo,
     )
 
 fun MetodoPago.toEntity(): MetodoPagoEntity =
@@ -16,6 +17,7 @@ fun MetodoPago.toEntity(): MetodoPagoEntity =
         id = id,
         negocioId = negocioId,
         nombre = nombre,
+        activo = activo,
     )
 
 fun MetodoPago.toMap(): Map<String, Any?> =
@@ -23,6 +25,7 @@ fun MetodoPago.toMap(): Map<String, Any?> =
         "id" to id,
         "negocioId" to negocioId,
         "nombre" to nombre,
+        "activo" to activo,
     )
 
 fun DocumentSnapshot.toMetodoPago(): MetodoPago =
@@ -30,4 +33,5 @@ fun DocumentSnapshot.toMetodoPago(): MetodoPago =
         id = getString("id") ?: id,
         negocioId = getString("negocioId") ?: "",
         nombre = getString("nombre") ?: "",
+        activo = getBoolean("activo") ?: true,
     )

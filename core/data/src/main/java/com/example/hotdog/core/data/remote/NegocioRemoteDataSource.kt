@@ -31,9 +31,6 @@ class NegocioRemoteDataSource(private val db: FirebaseFirestore) {
         membresias.document(idMembresia(membresia.usuarioId, membresia.negocioId)).set(membresia.toMap())
     }
 
-    fun borrarMembresia(usuarioId: String, negocioId: String) {
-        membresias.document(idMembresia(usuarioId, negocioId)).delete()
-    }
 
     suspend fun membresiasDeUsuario(usuarioId: String): List<Membresia> =
         membresias.whereEqualTo("usuarioId", usuarioId).get().await().documents.map { it.toMembresia() }

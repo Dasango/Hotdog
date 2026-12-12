@@ -2,4 +2,7 @@
 <resources>
     <string name="caja_titulo">Caja</string>
     <string name="caja_en_construccion">Pantalla en construcción</string>
+    <string name="caja_sin_negocio">No hay un negocio activo</string>
+    <string name="caja_detalle_titulo">Detalle de pedido</string>
+    <string name="caja_calculadora_titulo">Calculadora</string>
 </resources>

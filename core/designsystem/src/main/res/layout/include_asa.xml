@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/asa"
+    android:layout_width="@dimen/asa_ancho"
+    android:layout_height="@dimen/space_xs"
+    android:layout_gravity="center_horizontal"
+    android:background="@drawable/bg_asa" />

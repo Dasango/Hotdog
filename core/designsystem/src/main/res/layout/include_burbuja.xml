@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/burbuja_tamano"
+    android:layout_height="@dimen/burbuja_tamano"
+    android:clickable="true"
+    android:focusable="true">
+
+    <FrameLayout
+        android:layout_width="@dimen/burbuja_circulo"
+        android:layout_height="@dimen/burbuja_circulo"
+        android:layout_gravity="bottom|start"
+        android:background="@drawable/bg_circulo_mostaza">
+
+        <ImageView
+            android:id="@+id/iconoBurbuja"
+            android:layout_width="@dimen/burbuja_icono"
+            android:layout_height="@dimen/burbuja_icono"
+            android:layout_gravity="center"
+            android:contentDescription="@string/burbuja_cd_carrito"
+            android:src="@drawable/ic_carrito"
+            app:tint="@color/text_inverse" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/textoInsignia"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_insignia"
+        android:gravity="center"
+        android:minWidth="@dimen/burbuja_insignia"
+        android:minHeight="@dimen/burbuja_insignia"
+        android:textColor="@color/brand_mustard"
+        android:textSize="@dimen/text_sm"
+        android:textStyle="bold"
+        tools:text="3" />
+</FrameLayout>

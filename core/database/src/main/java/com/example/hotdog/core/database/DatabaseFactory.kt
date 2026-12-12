@@ -12,5 +12,6 @@ object DatabaseFactory {
         Room.databaseBuilder<HotdogDatabase>(context.applicationContext, NOMBRE)
             .setDriver(AndroidSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
+            .fallbackToDestructiveMigration(dropAllTables = true)
             .build()
 }

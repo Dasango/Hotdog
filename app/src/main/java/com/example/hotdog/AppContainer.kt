@@ -2,12 +2,15 @@ package com.example.hotdog
 
 import android.content.Context
 import com.example.hotdog.core.data.remote.CatalogoRemoteDataSource
+import com.example.hotdog.core.data.remote.ClienteRemoteDataSource
 import com.example.hotdog.core.data.remote.NegocioRemoteDataSource
 import com.example.hotdog.core.data.remote.OrdenRemoteDataSource
 import com.example.hotdog.core.data.remote.StockRemoteDataSource
 import com.example.hotdog.core.data.remote.UsuarioRemoteDataSource
 import com.example.hotdog.core.data.repository.CatalogoRepository
 import com.example.hotdog.core.data.repository.CatalogoRepositoryImpl
+import com.example.hotdog.core.data.repository.ClienteRepository
+import com.example.hotdog.core.data.repository.ClienteRepositoryImpl
 import com.example.hotdog.core.data.repository.NegocioRepository
 import com.example.hotdog.core.data.repository.NegocioRepositoryImpl
 import com.example.hotdog.core.data.repository.OrdenRepository
@@ -26,7 +29,6 @@ import com.example.hotdog.core.domain.CrearNegocio
 import com.example.hotdog.core.domain.DevolverPago
 import com.example.hotdog.core.domain.IniciarSesion
 import com.example.hotdog.core.domain.RegistrarUsuario
-import com.example.hotdog.core.domain.TieneNegocios
 import com.example.hotdog.core.domain.UnirseConCodigo
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.CoroutineScope
@@ -61,6 +63,7 @@ class AppContainer(context: Context) {
     val catalogoRepository: CatalogoRepository = CatalogoRepositoryImpl(
         database.categoriaDao(),
         database.productoDao(),
+        database.ingredienteProductoDao(),
         database.mesaDao(),
         database.metodoPagoDao(),
         database.itemStockDao(),
@@ -69,7 +72,13 @@ class AppContainer(context: Context) {
 
     val stockRepository: StockRepository = StockRepositoryImpl(
         database.itemStockDao(),
+        database.compraDao(),
         StockRemoteDataSource(firestore),
+    )
+
+    val clienteRepository: ClienteRepository = ClienteRepositoryImpl(
+        database.clienteDao(),
+        ClienteRemoteDataSource(firestore),
     )
 
     val ordenRepository: OrdenRepository = OrdenRepositoryImpl(
@@ -88,14 +97,14 @@ class AppContainer(context: Context) {
 
     val registrarUsuario = RegistrarUsuario(usuarioRepository, session)
 
-    val tieneNegocios = TieneNegocios(negocioRepository, session)
 
-    val crearNegocio = CrearNegocio(negocioRepository, session)
+    val crearNegocio = CrearNegocio(negocioRepository, catalogoRepository, session)
 
     val cambiarNegocio = CambiarNegocio(
         negocioRepository,
         stockRepository,
         catalogoRepository,
+        clienteRepository,
         ordenRepository,
         session,
     )
@@ -104,11 +113,18 @@ class AppContainer(context: Context) {
 
     val unirseConCodigo = UnirseConCodigo(negocioRepository, cambiarNegocio, session)
 
-    val cobrarOrden = CobrarOrden(ordenRepository, catalogoRepository, stockRepository)
+    val cobrarOrden = CobrarOrden(ordenRepository, catalogoRepository, stockRepository, session)
 
     val devolverPago = DevolverPago(ordenRepository)
 
-    val escuchaEnVivo = EscuchaEnVivo(negocioRepository, catalogoRepository, stockRepository, ordenRepository)
+    val escuchaEnVivo = EscuchaEnVivo(
+        negocioRepository,
+        catalogoRepository,
+        stockRepository,
+        ordenRepository,
+        clienteRepository,
+        session,
+    )
 
     init {
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {

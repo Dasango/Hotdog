@@ -5,6 +5,7 @@ import com.example.hotdog.core.data.remote.UsuarioRemoteDataSource
 import com.example.hotdog.core.data.security.PasswordHasher
 import com.example.hotdog.core.database.dao.UsuarioDao
 import com.example.hotdog.core.database.entity.UsuarioEntity
+import com.example.hotdog.core.model.ReglasUsuario
 import com.example.hotdog.core.model.Usuario
 import java.util.UUID
 
@@ -17,7 +18,7 @@ class UsuarioRepositoryImpl(
 
     override suspend fun registrar(nombre: String, password: String): Usuario? {
         val limpio = nombre.trim()
-        if (limpio.isEmpty() || password.isEmpty()) return null
+        if (limpio.isEmpty() || !ReglasUsuario.passwordValida(password)) return null
         if (usuarioDao.obtenerPorNombre(limpio) != null) return null
         if (runCatching { remoto.buscarPorNombre(limpio) }.getOrNull() != null) return null
         val salt = PasswordHasher.generarSalt()
@@ -44,7 +45,7 @@ class UsuarioRepositoryImpl(
 
     override suspend fun cambiarPassword(id: String, actual: String, nueva: String): Boolean {
         val usuario = usuarioDao.obtener(id) ?: return false
-        if (nueva.isEmpty()) return false
+        if (!ReglasUsuario.passwordValida(nueva)) return false
         if (!PasswordHasher.verificar(actual, usuario.passwordSalt, usuario.passwordHash)) return false
         val salt = PasswordHasher.generarSalt()
         val nuevo = usuario.copy(passwordHash = PasswordHasher.hash(nueva, salt), passwordSalt = salt)
@@ -53,11 +54,19 @@ class UsuarioRepositoryImpl(
         return true
     }
 
-    override suspend fun actualizarNombre(id: String, nombre: String) {
-        val actual = usuarioDao.obtener(id) ?: return
-        val nuevo = actual.copy(nombre = nombre)
+    override suspend fun actualizarNombre(id: String, nombre: String): Boolean {
+        val limpio = nombre.trim()
+        if (limpio.isEmpty()) return false
+        val actual = usuarioDao.obtener(id) ?: return false
+        if (actual.nombre == limpio) return true
+        val local = usuarioDao.obtenerPorNombre(limpio)
+        if (local != null && local.id != id) return false
+        val remotoEncontrado = runCatching { remoto.buscarPorNombre(limpio) }.getOrElse { return false }
+        if (remotoEncontrado != null && remotoEncontrado.id != id) return false
+        val nuevo = actual.copy(nombre = limpio)
         usuarioDao.actualizar(nuevo)
         remoto.guardar(nuevo)
+        return true
     }
 
     override suspend fun sincronizar(id: String) {

@@ -3,7 +3,10 @@ package com.example.hotdog.core.database
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
 import com.example.hotdog.core.database.dao.CategoriaDao
+import com.example.hotdog.core.database.dao.ClienteDao
+import com.example.hotdog.core.database.dao.CompraDao
 import com.example.hotdog.core.database.dao.DevolucionDao
+import com.example.hotdog.core.database.dao.IngredienteProductoDao
 import com.example.hotdog.core.database.dao.InvitacionDao
 import com.example.hotdog.core.database.dao.ItemStockDao
 import com.example.hotdog.core.database.dao.MembresiaDao
@@ -16,7 +19,10 @@ import com.example.hotdog.core.database.dao.PagoDao
 import com.example.hotdog.core.database.dao.ProductoDao
 import com.example.hotdog.core.database.dao.UsuarioDao
 import com.example.hotdog.core.database.entity.CategoriaEntity
+import com.example.hotdog.core.database.entity.ClienteEntity
+import com.example.hotdog.core.database.entity.CompraEntity
 import com.example.hotdog.core.database.entity.DevolucionEntity
+import com.example.hotdog.core.database.entity.IngredienteProductoEntity
 import com.example.hotdog.core.database.entity.InvitacionEntity
 import com.example.hotdog.core.database.entity.ItemStockEntity
 import com.example.hotdog.core.database.entity.MembresiaEntity
@@ -44,8 +50,11 @@ import com.example.hotdog.core.database.entity.UsuarioEntity
         MetodoPagoEntity::class,
         PagoEntity::class,
         DevolucionEntity::class,
+        ClienteEntity::class,
+        IngredienteProductoEntity::class,
+        CompraEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class HotdogDatabase : RoomDatabase() {
@@ -62,4 +71,10 @@ abstract class HotdogDatabase : RoomDatabase() {
     abstract fun ordenItemDao(): OrdenItemDao
     abstract fun pagoDao(): PagoDao
     abstract fun devolucionDao(): DevolucionDao
+
+    abstract fun clienteDao(): ClienteDao
+
+    abstract fun ingredienteProductoDao(): IngredienteProductoDao
+
+    abstract fun compraDao(): CompraDao
 }

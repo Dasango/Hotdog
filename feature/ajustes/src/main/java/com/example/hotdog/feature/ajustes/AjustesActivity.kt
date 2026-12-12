@@ -1,0 +1,76 @@
+package com.example.hotdog.feature.ajustes
+
+import android.content.Intent
+import android.os.Bundle
+import androidx.activity.viewModels
+import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import com.example.hotdog.core.designsystem.BarraInferior
+import com.example.hotdog.core.designsystem.PantallaConEncabezado
+import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
+import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
+import com.example.hotdog.feature.clientes.ClientesTarjeta
+import com.example.hotdog.feature.equipo.EquipoTarjeta
+import kotlinx.coroutines.launch
+import com.example.hotdog.core.designsystem.R as DesignR
+
+class AjustesActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityAjustesBinding
+
+    private val viewModel: AjustesViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityAjustesBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        PantallaConEncabezado.aplicar(this, binding.raiz, binding.encabezado, R.string.ajustes_titulo)
+        val modoGestion = BarraInferior.esModoGestion(this)
+        if (modoGestion) {
+            BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_ajustes)
+        } else {
+            BarraInferior.trabajo(this, binding.barraInferior, DesignR.id.pestana_ajustes)
+        }
+        configurarOpciones(modoGestion)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.estado.collect { mostrar(it) }
+            }
+        }
+    }
+
+    private fun configurarOpciones(modoGestion: Boolean) {
+        val navegacion = application as AjustesNavegacion
+        opcion(binding.opcionEditarNombre, R.string.ajustes_editar_nombre) { EditarNombreTarjeta(this).show() }
+        opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) { CambiarPasswordTarjeta(this).show() }
+        opcion(binding.opcionEquipo, R.string.ajustes_equipo) { EquipoTarjeta(this).show() }
+        opcion(binding.opcionClientes, R.string.ajustes_clientes) { ClientesTarjeta(this).show() }
+        opcion(binding.opcionCambiarNegocio, R.string.ajustes_cambiar_negocio) {
+            startActivity(navegacion.intentOnboarding(this))
+        }
+        if (modoGestion) {
+            opcion(binding.opcionModo, R.string.ajustes_modo_trabajo) { abrir(navegacion.intentModoTrabajo(this)) }
+        } else {
+            opcion(binding.opcionModo, R.string.ajustes_gestion) { abrir(navegacion.intentGestion(this)) }
+        }
+    }
+
+    private fun opcion(fila: IncludeFilaOpcionBinding, @StringRes texto: Int, accion: () -> Unit) {
+        fila.textoOpcion.setText(texto)
+        fila.root.setOnClickListener { accion() }
+    }
+
+    private fun abrir(intent: Intent) {
+        startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+        finish()
+    }
+
+    private fun mostrar(estado: AjustesEstado) {
+        binding.vistaVacia.textoVacio.setText(
+            if (estado.hayNegocio) R.string.ajustes_en_construccion else R.string.ajustes_sin_negocio
+        )
+    }
+}

@@ -5,4 +5,5 @@ data class Categoria(
     val negocioId: String,
     val nombre: String,
     val orden: Int = 0,
+    val activo: Boolean = true,
 )

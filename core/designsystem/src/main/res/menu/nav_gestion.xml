@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/pestana_productos"
+        android:icon="@drawable/ic_pestana_productos_selector"
+        android:title="@string/pestana_productos" />
+    <item
+        android:id="@+id/pestana_inventario"
+        android:icon="@drawable/ic_pestana_inventario_selector"
+        android:title="@string/pestana_inventario" />
+    <item
+        android:id="@+id/pestana_ventas"
+        android:icon="@drawable/ic_pestana_ventas_selector"
+        android:title="@string/pestana_ventas" />
+    <item
+        android:id="@+id/pestana_ajustes"
+        android:icon="@drawable/ic_pestana_ajustes_selector"
+        android:title="@string/pestana_ajustes" />
+</menu>

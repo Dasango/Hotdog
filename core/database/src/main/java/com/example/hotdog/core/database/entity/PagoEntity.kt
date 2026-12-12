@@ -22,7 +22,7 @@ import java.util.UUID
             onDelete = ForeignKey.RESTRICT,
         ),
     ],
-    indices = [Index("ordenId"), Index("metodoPagoId"), Index("pagadoEn")],
+    indices = [Index("ordenId"), Index("metodoPagoId"), Index("pagadoEn"), Index("clienteId")],
 )
 data class PagoEntity(
     @PrimaryKey val id: String = UUID.randomUUID().toString(),
@@ -30,4 +30,8 @@ data class PagoEntity(
     val metodoPagoId: String,
     val montoCentavos: Long,
     val pagadoEn: Long = System.currentTimeMillis(),
+    val usuarioId: String = "",
+    val clienteId: String? = null,
+    val saldadoEn: Long? = null,
+    val saldadoMetodoPagoId: String? = null,
 )

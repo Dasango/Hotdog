@@ -1,9 +1,7 @@
 package com.example.hotdog.feature.auth
 
-import android.app.Activity
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
-import android.view.inputmethod.InputMethodManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isInvisible
@@ -31,9 +29,9 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
         }
     }
 
-    fun abrir(animar: Boolean) {
+    fun abrir(animar: Boolean, desdeArrastre: Boolean = false) {
+        val desplazamientoInicial = if (desdeArrastre) tarjeta.translationY else tarjeta.height.toFloat()
         cancelarAnimaciones()
-        binding.fondoCerrar.isVisible = true
         if (!animar) {
             bienvenida.alpha = 0f
             bienvenida.isInvisible = true
@@ -53,7 +51,7 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setDuration(DURACION / 3)
             .withEndAction { bienvenida.isInvisible = true }
 
-        tarjeta.translationY = tarjeta.height.toFloat()
+        tarjeta.translationY = desplazamientoInicial
         tarjeta.isVisible = true
         tarjeta.animate()
             .translationY(0f)
@@ -62,7 +60,9 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setInterpolator(PathInterpolator(0.05f, 0.7f, 0.1f, 1f))
             .withEndAction(null)
 
-        binding.textoSaludo.translationY = -dp(24)
+        if (!desdeArrastre) {
+            binding.textoSaludo.translationY = -dp(24)
+        }
         binding.textoSaludo.animate()
             .alpha(1f)
             .translationY(0f)
@@ -78,13 +78,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setInterpolator(OvershootInterpolator(1.2f))
     }
 
-    fun cerrar(activity: Activity) {
+    fun cerrar() {
         cancelarAnimaciones()
-        binding.fondoCerrar.isVisible = false
-        activity.getSystemService(InputMethodManager::class.java)
-            ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
-        activity.currentFocus?.clearFocus()
-
         tarjeta.animate()
             .translationY(tarjeta.height.toFloat())
             .setStartDelay(0)
@@ -109,6 +104,18 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setStartDelay(DURACION / 4)
             .setDuration(DURACION / 2)
             .withEndAction(null)
+    }
+
+    fun progreso(avance: Float) {
+        cancelarAnimaciones()
+        bienvenida.isVisible = true
+        bienvenida.alpha = 1f - avance
+        binding.textoSaludo.alpha = avance
+        binding.textoSaludo.translationY = -dp(24) * (1f - avance)
+        binding.imgHotdog.translationY = dp(DESPLAZAMIENTO_HOTDOG_DP) * avance
+        val escala = 1f + (ESCALA_GRANDE - 1f) * avance
+        binding.imgHotdog.scaleX = escala
+        binding.imgHotdog.scaleY = escala
     }
 
     private fun cancelarAnimaciones() {

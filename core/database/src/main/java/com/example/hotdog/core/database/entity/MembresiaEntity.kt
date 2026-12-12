@@ -27,4 +27,5 @@ data class MembresiaEntity(
     val usuarioId: String,
     val negocioId: String,
     val rol: String,
+    val activo: Boolean = true,
 )

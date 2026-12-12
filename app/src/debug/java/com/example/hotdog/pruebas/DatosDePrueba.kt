@@ -4,6 +4,7 @@ import com.example.hotdog.AppContainer
 import com.example.hotdog.core.model.Categoria
 import com.example.hotdog.core.model.EstadoItem
 import com.example.hotdog.core.model.EstadoOrden
+import com.example.hotdog.core.model.IngredienteProducto
 import com.example.hotdog.core.model.ItemStock
 import com.example.hotdog.core.model.Mesa
 import com.example.hotdog.core.model.MetodoPago
@@ -27,7 +28,7 @@ class DatosDePrueba(private val container: AppContainer) {
         val negocios = container.negocioRepository
         negocios.migrarRolesAntiguos(NEGOCIO_ID)
         container.usuarioRepository.iniciarSesion(COCINERO_ANTIGUO, PASSWORD)
-            ?.let { negocios.quitarMiembro(it.id, NEGOCIO_ID) }
+            ?.let { negocios.desactivarMiembro(it.id, NEGOCIO_ID) }
         negocios.actualizarNegocio(Negocio(id = NEGOCIO_ID, nombre = "Hotdog de Prueba", creadoEn = CREADO_EN))
         negocios.cambiarRol(dueno.id, NEGOCIO_ID, Rol.DUENO)
         negocios.cambiarRol(trabajador.id, NEGOCIO_ID, Rol.TRABAJADOR)
@@ -109,9 +110,21 @@ class DatosDePrueba(private val container: AppContainer) {
             catalogo.guardarMesa(Mesa(id = id("mesa-${indice + 1}"), negocioId = NEGOCIO_ID, nombre = nombre))
         }
 
-        listOf("efectivo" to "Efectivo", "tarjeta" to "Tarjeta", "deuna" to "Deuna").forEach { (clave, nombre) ->
-            catalogo.guardarMetodoPago(MetodoPago(id = id("metodo-$clave"), negocioId = NEGOCIO_ID, nombre = nombre))
-        }
+        listOf("efectivo" to "Efectivo", "tarjeta" to "Tarjeta", "deuna" to "Deuna", "fiado" to "Fiado", "regalo" to "Regalo")
+            .forEach { (clave, nombre) ->
+                catalogo.guardarMetodoPago(MetodoPago(id = id("metodo-$clave"), negocioId = NEGOCIO_ID, nombre = nombre))
+            }
+        listOf(
+            "clasico" to "salchicha",
+            "especial" to "salchicha",
+            "queso" to "salchicha",
+            "jumbo" to "salchicha",
+            "papas-peq" to "papas",
+            "papas-gra" to "papas",
+            "salchipapa" to "papas",
+            "cola" to "cola",
+            "agua" to "agua",
+        ).flatMap { (clave, stock) -> ingredientes(clave, stock) }.forEach { catalogo.guardarIngrediente(it) }
     }
 
     private suspend fun cargarOrdenes(usuarioId: String) {
@@ -178,6 +191,13 @@ class DatosDePrueba(private val container: AppContainer) {
             precioExtraCentavos = precioExtra,
         )
 
+    private fun ingredientes(clave: String, stock: String?): List<IngredienteProducto> {
+        if (stock == null) return emptyList()
+        val principal = IngredienteProducto(NEGOCIO_ID, id("prod-$clave"), id("stock-$stock"), 1.0)
+        val pan = IngredienteProducto(NEGOCIO_ID, id("prod-$clave"), id("stock-pan"), 1.0)
+        return if (stock == "salchicha") listOf(principal, pan) else listOf(principal)
+    }
+
     private fun producto(
         clave: String,
         categoria: String,
@@ -188,7 +208,6 @@ class DatosDePrueba(private val container: AppContainer) {
     ) = Producto(
         id = id("prod-$clave"),
         categoriaId = id(categoria),
-        itemStockId = stock?.let { id("stock-$it") },
         nombre = nombre,
         precioCentavos = precio,
         visibleEnMenu = visible,

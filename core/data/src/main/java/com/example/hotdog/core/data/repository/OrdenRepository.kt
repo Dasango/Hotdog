@@ -27,6 +27,10 @@ interface OrdenRepository {
     suspend fun cambiarEstadoItem(id: String, estado: String)
     suspend fun registrarPago(pago: Pago)
     suspend fun registrarDevoluciones(devoluciones: List<Devolucion>)
+    fun observarFiadosPendientes(negocioId: String): Flow<List<Pago>>
+    suspend fun saldarFiado(pagoId: String, metodoPagoId: String)
+    suspend fun anularOrden(id: String)
+    suspend fun anularItem(id: String)
     suspend fun sincronizar(negocioId: String)
     fun escucharCambios(negocioId: String): Suscripcion
 }

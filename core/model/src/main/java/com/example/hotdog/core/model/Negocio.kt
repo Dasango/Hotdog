@@ -5,4 +5,5 @@ data class Negocio(
     val nombre: String,
     val logo: String? = null,
     val creadoEn: Long,
+    val activo: Boolean = true,
 )

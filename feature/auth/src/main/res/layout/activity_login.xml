@@ -8,9 +8,9 @@
     <ImageView
         android:id="@+id/imgHotdog"
         android:layout_width="wrap_content"
-        android:layout_height="373dp"
+        android:layout_height="@dimen/auth_hotdog_alto"
         android:layout_gravity="top|center_horizontal"
-        android:layout_marginTop="72dp"
+        android:layout_marginTop="@dimen/auth_hotdog_margen_superior"
         android:contentDescription="@string/login_titulo"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_hotdog_art" />
@@ -22,12 +22,10 @@
         android:alpha="0"
         android:gravity="center_horizontal"
         android:paddingStart="@dimen/space_xl"
-        android:paddingTop="40dp"
+        android:paddingTop="@dimen/auth_saludo_margen_superior"
         android:paddingEnd="@dimen/space_xl"
         android:text="@string/login_saludo"
-        android:textColor="@color/text_inverse"
-        android:textSize="26sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.Hotdog.Saludo" />
 
     <include
         android:id="@+id/bienvenida"
@@ -36,11 +34,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom" />
 
-    <View
+    <include
         android:id="@+id/fondoCerrar"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone" />
+        layout="@layout/include_fondo_tarjeta" />
 
     <include
         android:id="@+id/tarjeta"
@@ -50,4 +46,4 @@
         android:layout_gravity="bottom"
         android:visibility="invisible" />
 
-</FrameLayout>
+</FrameLayout>

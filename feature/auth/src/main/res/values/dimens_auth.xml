@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="auth_hotdog_alto">373dp</dimen>
+    <dimen name="auth_hotdog_margen_superior">72dp</dimen>
+    <dimen name="auth_saludo_margen_superior">40dp</dimen>
+    <dimen name="auth_bienvenida_margen_inferior">30dp</dimen>
+    <dimen name="auth_bienvenida_espacio_botones">28dp</dimen>
+</resources>

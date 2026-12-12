@@ -11,7 +11,9 @@ import androidx.lifecycle.lifecycleScope
 import com.example.hotdog.HotdogApplication
 import com.example.hotdog.R
 import com.example.hotdog.core.model.Rol
+import com.google.android.material.materialswitch.MaterialSwitch
 import kotlinx.coroutines.launch
+import com.example.hotdog.core.designsystem.R as DesignR
 
 class MenuPruebasActivity : AppCompatActivity() {
 
@@ -19,16 +21,30 @@ class MenuPruebasActivity : AppCompatActivity() {
         get() = application as HotdogApplication
 
     private lateinit var textoEstado: TextView
+    private lateinit var preferencias: PreferenciasPruebas
+
+    private val usaFirebase: Boolean
+        get() = preferencias.usaFirebase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_menu_pruebas)
         textoEstado = findViewById(R.id.textoEstado)
+        preferencias = PreferenciasPruebas(this)
+
+        findViewById<MaterialSwitch>(R.id.interruptorFirebase).apply {
+            isChecked = preferencias.usaFirebase
+            setOnCheckedChangeListener { _, activado -> preferencias.usaFirebase = activado }
+        }
 
         alTocar(R.id.botonCargarDatos) { cargarDatos() }
-        alTocar(R.id.botonSesionDueno) { iniciarSesionDePrueba(DatosDePrueba.DUENO) }
-        alTocar(R.id.botonSesionTrabajador) { iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR) }
-        alTocar(R.id.botonSesionTrabajador2) { iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR2) }
+        alTocar(R.id.botonSesionDueno) { iniciarSesionDePrueba(DatosDePrueba.DUENO, DatosLocales.DUENO) }
+        alTocar(R.id.botonSesionTrabajador) {
+            iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR, DatosLocales.TRABAJADOR)
+        }
+        alTocar(R.id.botonSesionTrabajador2) {
+            iniciarSesionDePrueba(DatosDePrueba.TRABAJADOR2, DatosLocales.TRABAJADOR2)
+        }
         alTocar(R.id.botonCrearInvitacion) { crearInvitacion() }
         alTocar(R.id.botonCrearPedido) { crearPedido() }
         alTocar(R.id.botonCerrarSesion) {
@@ -37,14 +53,15 @@ class MenuPruebasActivity : AppCompatActivity() {
         }
 
         abrir(R.id.botonLogin) { app.intentLogin(this) }
-        abrir(R.id.botonQueHacer) { app.intentQueHacer(this) }
         abrir(R.id.botonInicio) { app.intentInicio(this) }
-        abrir(R.id.botonCatalogo) { app.intentCatalogo(this) }
-        abrir(R.id.botonCaja) { app.intentCaja(this) }
-        abrir(R.id.botonPagos) { app.intentPagos(this) }
-        abrir(R.id.botonCocina) { app.intentCocina(this) }
-        abrir(R.id.botonStock) { app.intentStock(this) }
-        abrir(R.id.botonMisNegocios) { app.intentMisNegocios(this) }
+        abrir(R.id.botonOnboarding) { app.intentOnboarding(this) }
+        abrirPestana(R.id.botonMenu, DesignR.id.pestana_menu)
+        abrirPestana(R.id.botonCaja, DesignR.id.pestana_caja)
+        abrirPestana(R.id.botonCocina, DesignR.id.pestana_cocina)
+        abrirPestana(R.id.botonProductos, DesignR.id.pestana_productos)
+        abrirPestana(R.id.botonInventario, DesignR.id.pestana_inventario)
+        abrirPestana(R.id.botonVentas, DesignR.id.pestana_ventas)
+        abrirPestana(R.id.botonAjustes, DesignR.id.pestana_ajustes)
     }
 
     override fun onResume() {
@@ -60,10 +77,21 @@ class MenuPruebasActivity : AppCompatActivity() {
         alTocar(idBoton) { startActivity(crearIntent()) }
     }
 
+    private fun abrirPestana(idBoton: Int, pestana: Int) {
+        alTocar(idBoton) { app.intentPestana(this, pestana)?.let { startActivity(it) } }
+    }
+
     private fun cargarDatos() {
         textoEstado.setText(R.string.pruebas_cargando)
         lifecycleScope.launch {
-            val resultado = runCatching { DatosDePrueba(app.container).cargar() }
+            val resultado = runCatching {
+                if (usaFirebase) {
+                    DatosDePrueba(app.container).cargar()
+                } else {
+                    DatosLocales(app.container).cargar()
+                    true
+                }
+            }
             resultado.exceptionOrNull()?.let { Log.e("Pruebas", "No se pudieron cargar los datos", it) }
             val cargados = resultado.getOrDefault(false)
             avisar(if (cargados) R.string.pruebas_datos_cargados else R.string.pruebas_error_datos)
@@ -71,35 +99,55 @@ class MenuPruebasActivity : AppCompatActivity() {
         }
     }
 
-    private fun iniciarSesionDePrueba(nombre: String) {
+    private fun iniciarSesionDePrueba(nombreFirebase: String, nombreLocal: String) {
         textoEstado.setText(R.string.pruebas_cargando)
         lifecycleScope.launch {
-            val usuario = runCatching { app.iniciarSesion(nombre, DatosDePrueba.PASSWORD) }.getOrNull()
-            if (usuario == null) {
-                avisar(R.string.pruebas_sin_usuario)
+            val entro = if (usaFirebase) {
+                iniciarSesionFirebase(nombreFirebase)
             } else {
-                runCatching { app.cambiarNegocio(DatosDePrueba.NEGOCIO_ID) }
+                runCatching { DatosLocales(app.container).iniciarSesion(nombreLocal) }.getOrDefault(false)
             }
+            if (!entro) avisar(R.string.pruebas_sin_usuario)
             mostrarEstado()
         }
     }
 
+    private suspend fun iniciarSesionFirebase(nombre: String): Boolean {
+        runCatching { app.iniciarSesion(nombre, DatosDePrueba.PASSWORD) }.getOrNull() ?: return false
+        runCatching { app.cambiarNegocio(DatosDePrueba.NEGOCIO_ID) }
+        return true
+    }
+
     private fun crearInvitacion() {
         lifecycleScope.launch {
-            val invitacion = runCatching {
-                app.negocioRepository.crearInvitacion(DatosDePrueba.NEGOCIO_ID, Rol.TRABAJADOR, DatosDePrueba.UN_DIA)
+            val codigo = runCatching {
+                if (usaFirebase) {
+                    app.negocioRepository.crearInvitacion(
+                        DatosDePrueba.NEGOCIO_ID,
+                        Rol.TRABAJADOR,
+                        DatosDePrueba.UN_DIA,
+                    ).codigo
+                } else {
+                    DatosLocales(app.container).crearInvitacion()
+                }
             }.getOrNull()
-            if (invitacion == null) {
+            if (codigo == null) {
                 avisar(R.string.pruebas_sin_usuario)
             } else {
-                textoEstado.text = getString(R.string.pruebas_codigo_creado, invitacion.codigo)
+                textoEstado.text = getString(R.string.pruebas_codigo_creado, codigo)
             }
         }
     }
 
     private fun crearPedido() {
         lifecycleScope.launch {
-            val numero = runCatching { DatosDePrueba(app.container).crearPedidoNuevo() }.getOrNull()
+            val numero = runCatching {
+                if (usaFirebase) {
+                    DatosDePrueba(app.container).crearPedidoNuevo()
+                } else {
+                    DatosLocales(app.container).crearPedidoNuevo()
+                }
+            }.getOrNull()
             if (numero == null) {
                 avisar(R.string.pruebas_sin_usuario)
             } else {

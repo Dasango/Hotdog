@@ -11,11 +11,17 @@ interface MetodoPagoDao {
     @Upsert
     suspend fun guardar(metodo: MetodoPagoEntity)
 
-    @Query("SELECT * FROM metodos_pago WHERE negocioId = :negocioId ORDER BY nombre")
+    @Query("SELECT * FROM metodos_pago WHERE negocioId = :negocioId AND activo = 1 ORDER BY nombre")
     fun observarDeNegocio(negocioId: String): Flow<List<MetodoPagoEntity>>
 
     @Upsert
     suspend fun guardarTodos(metodos: List<MetodoPagoEntity>)
+
+    @Query("SELECT * FROM metodos_pago WHERE negocioId = :negocioId AND nombre = :nombre")
+    suspend fun obtenerPorNombre(negocioId: String, nombre: String): MetodoPagoEntity?
+
+    @Query("UPDATE metodos_pago SET activo = 0 WHERE id = :id")
+    suspend fun desactivar(id: String)
 
     @Query("SELECT * FROM metodos_pago WHERE id = :id")
     suspend fun obtener(id: String): MetodoPagoEntity?

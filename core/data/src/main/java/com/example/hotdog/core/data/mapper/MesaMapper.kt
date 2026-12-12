@@ -9,6 +9,7 @@ fun MesaEntity.toModel(): Mesa =
         id = id,
         negocioId = negocioId,
         nombre = nombre,
+        activo = activo,
     )
 
 fun Mesa.toEntity(): MesaEntity =
@@ -16,6 +17,7 @@ fun Mesa.toEntity(): MesaEntity =
         id = id,
         negocioId = negocioId,
         nombre = nombre,
+        activo = activo,
     )
 
 fun Mesa.toMap(): Map<String, Any?> =
@@ -23,6 +25,7 @@ fun Mesa.toMap(): Map<String, Any?> =
         "id" to id,
         "negocioId" to negocioId,
         "nombre" to nombre,
+        "activo" to activo,
     )
 
 fun DocumentSnapshot.toMesa(): Mesa =
@@ -30,4 +33,5 @@ fun DocumentSnapshot.toMesa(): Mesa =
         id = getString("id") ?: id,
         negocioId = getString("negocioId") ?: "",
         nombre = getString("nombre") ?: "",
+        activo = getBoolean("activo") ?: true,
     )

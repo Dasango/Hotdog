@@ -15,21 +15,15 @@ import java.util.UUID
             childColumns = ["categoriaId"],
             onDelete = ForeignKey.CASCADE,
         ),
-        ForeignKey(
-            entity = ItemStockEntity::class,
-            parentColumns = ["id"],
-            childColumns = ["itemStockId"],
-            onDelete = ForeignKey.SET_NULL,
-        ),
     ],
-    indices = [Index("categoriaId"), Index("itemStockId")],
+    indices = [Index("categoriaId")],
 )
 data class ProductoEntity(
     @PrimaryKey val id: String = UUID.randomUUID().toString(),
     val categoriaId: String,
-    val itemStockId: String? = null,
     val nombre: String,
     val precioCentavos: Long,
     val foto: String? = null,
     val visibleEnMenu: Boolean = true,
+    val activo: Boolean = true,
 )

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/brand_bg"
+    android:padding="@dimen/space_xs">
+
+    <ImageView
+        android:id="@+id/imagenProducto"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:src="@drawable/ic_hotdog_art" />
+
+    <LinearLayout
+        android:id="@+id/contenedorCantidad"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/space_2xl"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:layout_marginBottom="@dimen/space_xs"
+        android:background="@drawable/bg_contador"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="@id/imagenProducto"
+        app:layout_constraintEnd_toEndOf="@id/imagenProducto">
+
+        <TextView
+            android:id="@+id/textoMenos"
+            android:layout_width="@dimen/space_2xl"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/contador_menos"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_modal_title"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/textoCantidadProducto"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="@dimen/space_lg"
+            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="2"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/textoMas"
+            android:layout_width="@dimen/space_2xl"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:text="@string/contador_mas"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_modal_title"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoNombre"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+        android:textColor="@color/text_primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imagenProducto"
+        tools:text="Hotdog clásico" />
+
+    <TextView
+        android:id="@+id/textoPrecio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textoNombre"
+        tools:text="$2.50" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

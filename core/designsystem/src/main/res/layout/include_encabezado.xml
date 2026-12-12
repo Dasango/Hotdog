@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/brand_mustard">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/barra_alto"
+        android:paddingStart="@dimen/space_sm"
+        android:paddingEnd="@dimen/space_xl">
+
+        <ImageButton
+            android:id="@+id/botonAtras"
+            style="@style/Widget.Hotdog.Encabezado.Atras"
+            android:layout_width="@dimen/barra_alto"
+            android:layout_height="@dimen/barra_alto"
+            android:layout_gravity="start|center_vertical"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/textoTitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:textAppearance="@style/TextAppearance.Hotdog.Encabezado"
+            tools:text="Menú" />
+    </FrameLayout>
+</FrameLayout>

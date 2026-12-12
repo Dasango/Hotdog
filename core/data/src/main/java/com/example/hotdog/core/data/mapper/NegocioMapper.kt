@@ -10,6 +10,7 @@ fun NegocioEntity.toModel(): Negocio =
         nombre = nombre,
         logo = logo,
         creadoEn = creadoEn,
+        activo = activo,
     )
 
 fun Negocio.toEntity(): NegocioEntity =
@@ -18,6 +19,7 @@ fun Negocio.toEntity(): NegocioEntity =
         nombre = nombre,
         logo = logo,
         creadoEn = creadoEn,
+        activo = activo,
     )
 
 fun Negocio.toMap(): Map<String, Any?> =
@@ -26,6 +28,7 @@ fun Negocio.toMap(): Map<String, Any?> =
         "nombre" to nombre,
         "logo" to logo,
         "creadoEn" to creadoEn,
+        "activo" to activo,
     )
 
 fun DocumentSnapshot.toNegocio(): Negocio =
@@ -34,4 +37,5 @@ fun DocumentSnapshot.toNegocio(): Negocio =
         nombre = getString("nombre") ?: "",
         logo = getString("logo"),
         creadoEn = getLong("creadoEn") ?: 0L,
+        activo = getBoolean("activo") ?: true,
     )

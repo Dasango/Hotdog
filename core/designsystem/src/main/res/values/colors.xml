@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Base Brand Palette -->
     <color name="brand_mustard">#FDB924</color>
-    <color name="brand_mustard_10">#F2B705</color>
-    <color name="brand_mustard_15">#B38312</color>
     <color name="brand_mustard_ripple">#33FDB924</color>
 
     <color name="brand_gold_light">#FFC93C</color>
@@ -16,28 +13,19 @@
     <color name="brand_wave_front">#29A85A00</color>
 
     <color name="brand_rust">#8B3A2B</color>
-    <color name="brand_rust_10">#1A8B3A2B</color>
-    <color name="brand_rust_25">#408B3A2B</color>
 
-    <color name="brand_text">#2B2B2B</color>
     <color name="brand_bg">#FFFFFF</color>
 
-    <!-- Surfaces & Neutrals -->
     <color name="surface_page">#FFFFFF</color>
-    <color name="surface_search">#F8F8F8</color>
-    <color name="surface_divider">#F3F4F6</color>
     <color name="surface_border">#E5E7EB</color>
-    <color name="surface_white_90">#E6FFFFFF</color>
-    <color name="surface_white_95">#F2FFFFFF</color>
 
-    <!-- Text Hierarchy -->
     <color name="text_primary">#2B2B2B</color>
-    <color name="text_secondary">#6B7280</color>
     <color name="text_muted">#9CA3AF</color>
     <color name="text_inverse">#FFFFFF</color>
-    <color name="text_inverse_95">#F2FFFFFF</color>
     <color name="text_shadow_soft">#26000000</color>
 
-    <!-- Utility -->
+    <color name="input_stroke">#9E9E9E</color>
+    <color name="toast_background">#E6323232</color>
+
     <color name="transparent">#00000000</color>
 </resources>

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Hotdog.Button.Primario" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/brand_mustard</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+    </style>
+
+    <style name="Widget.Hotdog.Button.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/brand_mustard</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+        <item name="rippleColor">@color/brand_mustard_ripple</item>
+        <item name="strokeColor">@color/brand_mustard</item>
+        <item name="strokeWidth">@dimen/button_stroke</item>
+    </style>
+
+    <style name="Widget.Hotdog.Button.Destructivo" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/brand_rust</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+    </style>
+
+    <style name="Widget.Hotdog.TarjetaContenido" parent="">
+        <item name="android:background">@drawable/bg_tarjeta_contenido</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/space_base</item>
+    </style>
+
+    <style name="Widget.Hotdog.FilaOpcion" parent="">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/fila_alto</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/space_base</item>
+        <item name="android:paddingEnd">@dimen/space_base</item>
+    </style>
+
+    <style name="Widget.Hotdog.Encabezado.Atras" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/encabezado_cd_atras</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:src">@drawable/ic_atras</item>
+    </style>
+
+    <style name="Widget.Hotdog.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/transparent</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_md</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_md</item>
+        <item name="boxStrokeColor">@color/input_stroke</item>
+        <item name="boxStrokeWidth">@dimen/stroke_hairline</item>
+        <item name="boxStrokeWidthFocused">@dimen/stroke_hairline</item>
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Widget.Hotdog.Input.Texto" parent="Widget.MaterialComponents.TextInputEditText.OutlinedBox">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/input_stroke</item>
+    </style>
+
+    <style name="Widget.Hotdog.Tarjeta" parent="">
+        <item name="android:background">@drawable/bg_bottom_sheet_card</item>
+        <item name="android:clickable">true</item>
+        <item name="android:elevation">@dimen/elevation_sheet</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Titulo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Subtitulo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_subtitle</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Cuerpo" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_base</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Pequeno" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Enlace" parent="">
+        <item name="android:textColor">@color/brand_mustard</item>
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Enlace.Pequeno" parent="TextAppearance.Hotdog.Enlace">
+        <item name="android:textSize">@dimen/text_small</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Saludo" parent="">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_greeting</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Hero" parent="">
+        <item name="android:fontFamily">sans-serif-black</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:shadowColor">@color/text_shadow_soft</item>
+        <item name="android:shadowDy">3</item>
+        <item name="android:shadowRadius">6</item>
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_display</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Enlace.Pequeno.Rojo">
+        <item name="android:textColor">@color/brand_rust</item>
+    </style>
+
+    <style name="Widget.Hotdog.Casilla" parent="Widget.Material3.CompoundButton.CheckBox" />
+
+    <style name="Widget.Hotdog.Cargando" parent="">
+        <item name="android:indeterminateTint">@color/brand_mustard</item>
+    </style>
+
+    <style name="Widget.Hotdog.Encabezado" parent="">
+        <item name="android:layout_height">@dimen/barra_alto</item>
+        <item name="android:background">@color/brand_mustard</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/space_xl</item>
+        <item name="android:paddingEnd">@dimen/space_xl</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.Encabezado" parent="">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Hotdog.BarraInferior" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:layout_height">@dimen/barra_alto</item>
+        <item name="android:background">@color/brand_bg</item>
+        <item name="elevation">0dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Hotdog.BarraInferior.Indicador</item>
+        <item name="itemIconTint">@color/text_primary</item>
+        <item name="itemIconSize">@dimen/barra_icono</item>
+        <item name="itemTextColor">@color/text_primary</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Hotdog.BarraInferior.Activa</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Hotdog.BarraInferior</item>
+        <item name="itemPaddingTop">@dimen/space_xs</item>
+        <item name="itemPaddingBottom">@dimen/space_sm</item>
+        <item name="activeIndicatorLabelPadding">0dp</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+
+    <style name="Widget.Hotdog.BarraInferior.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/transparent</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.BarraInferior" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">@dimen/text_2xs</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="TextAppearance.Hotdog.BarraInferior.Activa">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="ThemeOverlay.Hotdog.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Hotdog.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Hotdog.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/transparent</item>
+    </style>
+</resources>

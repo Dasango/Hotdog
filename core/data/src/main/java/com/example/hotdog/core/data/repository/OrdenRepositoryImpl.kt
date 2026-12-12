@@ -16,6 +16,9 @@ import com.example.hotdog.core.database.dao.PagoDao
 import com.example.hotdog.core.database.dao.ProductoDao
 import com.example.hotdog.core.database.dao.UsuarioDao
 import com.example.hotdog.core.model.Devolucion
+import com.example.hotdog.core.model.EstadoItem
+import com.example.hotdog.core.model.EstadoOrden
+import com.example.hotdog.core.model.MetodoPagoEspecial
 import com.example.hotdog.core.model.Orden
 import com.example.hotdog.core.model.OrdenItem
 import com.example.hotdog.core.model.Pago
@@ -108,6 +111,24 @@ class OrdenRepositoryImpl(
         val pago = pagoDao.obtener(devoluciones.first().pagoId) ?: return
         val orden = ordenDao.obtener(pago.ordenId) ?: return
         devoluciones.forEach { remoto.guardarDevolucion(orden.negocioId, it) }
+    }
+
+    override fun observarFiadosPendientes(negocioId: String): Flow<List<Pago>> =
+        pagoDao.observarFiadosPendientes(negocioId, MetodoPagoEspecial.FIADO).map { lista -> lista.map { it.toModel() } }
+
+    override suspend fun saldarFiado(pagoId: String, metodoPagoId: String) {
+        pagoDao.saldar(pagoId, metodoPagoId, System.currentTimeMillis())
+        val pago = pagoDao.obtener(pagoId) ?: return
+        val orden = ordenDao.obtener(pago.ordenId) ?: return
+        remoto.guardarPago(orden.negocioId, pago.toModel())
+    }
+
+    override suspend fun anularOrden(id: String) {
+        cambiarEstadoOrden(id, EstadoOrden.ANULADA)
+    }
+
+    override suspend fun anularItem(id: String) {
+        cambiarEstadoItem(id, EstadoItem.ANULADO)
     }
 
     override fun escucharCambios(negocioId: String): Suscripcion =

@@ -11,6 +11,10 @@ fun PagoEntity.toModel(): Pago =
         metodoPagoId = metodoPagoId,
         montoCentavos = montoCentavos,
         pagadoEn = pagadoEn,
+        usuarioId = usuarioId,
+        clienteId = clienteId,
+        saldadoEn = saldadoEn,
+        saldadoMetodoPagoId = saldadoMetodoPagoId,
     )
 
 fun Pago.toEntity(): PagoEntity =
@@ -20,6 +24,10 @@ fun Pago.toEntity(): PagoEntity =
         metodoPagoId = metodoPagoId,
         montoCentavos = montoCentavos,
         pagadoEn = pagadoEn,
+        usuarioId = usuarioId,
+        clienteId = clienteId,
+        saldadoEn = saldadoEn,
+        saldadoMetodoPagoId = saldadoMetodoPagoId,
     )
 
 fun Pago.toMap(): Map<String, Any?> =
@@ -29,6 +37,10 @@ fun Pago.toMap(): Map<String, Any?> =
         "metodoPagoId" to metodoPagoId,
         "montoCentavos" to montoCentavos,
         "pagadoEn" to pagadoEn,
+        "usuarioId" to usuarioId,
+        "clienteId" to clienteId,
+        "saldadoEn" to saldadoEn,
+        "saldadoMetodoPagoId" to saldadoMetodoPagoId,
     )
 
 fun DocumentSnapshot.toPago(): Pago =
@@ -38,4 +50,8 @@ fun DocumentSnapshot.toPago(): Pago =
         metodoPagoId = getString("metodoPagoId") ?: "",
         montoCentavos = getLong("montoCentavos") ?: 0L,
         pagadoEn = getLong("pagadoEn") ?: 0L,
+        usuarioId = getString("usuarioId") ?: "",
+        clienteId = getString("clienteId"),
+        saldadoEn = getLong("saldadoEn"),
+        saldadoMetodoPagoId = getString("saldadoMetodoPagoId"),
     )

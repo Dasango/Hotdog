@@ -37,7 +37,11 @@ feature/caja/
 - Dinero siempre en **centavos** (`Long`): `250` = $2,50.
 - Sin comentarios en el código.
 
-Ejemplo completo para copiar: `feature/auth` (`LoginActivity` + `activity_login.xml` + `LoginViewModel` + `LoginEstado`).
+Ejemplo completo para copiar: `feature/cocina` (`CocinaActivity` + `activity_cocina.xml` + `CocinaViewModel` + `CocinaEstado`) y, ya armado, `feature/menu` (`MenuActivity`).
+
+- El estado siempre es un `StateFlow` en el ViewModel (`val estado: StateFlow<XEstado>`) y la Activity lo recoge con `repeatOnLifecycle`. No uses `LiveData`.
+- Archivos nuevos con fin de línea **CRLF**. No cambies el fin de línea de un archivo que ya existe.
+- Nada de enums: usa los `object` con constantes de `core:model`.
 
 ### Cómo uso los datos
 
@@ -58,7 +62,7 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
 }
 ```
 
-- `sesion.usuarioId`, `sesion.negocioActivoId` y `sesion.rol` te dicen quién entró, en qué negocio y con qué rol (`dueno` o `trabajador`). Usa las constantes `Rol`, `EstadoOrden` y `EstadoItem` de `core:model`, no escribas los textos a mano.
+- `sesion.usuarioId`, `sesion.negocioActivoId` y `sesion.rol` te dicen quién entró, en qué negocio y con qué rol (`dueno` o `trabajador`). Si tu pantalla tiene que reaccionar a cambios, observa `sesion.negocioActivo` y `sesion.rolActivo` (son `StateFlow`). Usa las constantes `Rol`, `EstadoOrden`, `EstadoItem` y `MetodoPagoEspecial` de `core:model`, no escribas los textos a mano.
 - No se crean tablas, DAOs ni consultas propias. Si te falta una función o un caso de uso, avísale a David.
 
 ### Los datos se actualizan solos
@@ -72,11 +76,64 @@ Para probarlo con dos teléfonos: entra con `trabajador_prueba` en uno y con `tr
 Nunca importes una Activity de otro módulo. Si tu pantalla tiene que abrir otra, usa tu interfaz `<Tarea>Navegacion`:
 
 ```kotlin
-val navegacion = application as CajaNavegacion
-startActivity(navegacion.intentCobrar(this, ordenId))
+val navegacion = application as InicioNavegacion
+startActivity(navegacion.intentMenu(this))
 ```
 
 Para abrir otra pantalla **de tu mismo módulo**, usa `Intent(this, OtraActivity::class.java)` normal y declárala en tu `AndroidManifest.xml`.
+
+### Cómo agrego una pantalla nueva
+
+1. Crea `XActivity`, `activity_x.xml`, `XViewModel` y `XEstado` en tu módulo (copia los de `feature/cocina`).
+2. Declárala en el `AndroidManifest.xml` de tu módulo con `android:theme="@style/Theme.Hotdog.Encabezado"` si tiene encabezado.
+3. Si otro módulo la tiene que abrir, David agrega la función en la `<Tarea>Navegacion` de ese módulo y la implementa en `app/HotdogApplication`. Si es una pestaña de la barra, se agrega en `intentPestana`.
+
+### El flujo de la app
+
+- **Login** (`feature/auth`) → **Inicio** (`feature/inicio`, solo decide): si hay un último negocio válido abre **Menú**, si no abre **Mis negocios** (`feature/onboarding`, `OnboardingActivity`).
+- **Modo trabajo** (dueño y trabajador), barra `nav_trabajo`: Menú, Caja, Cocina y Ajustes.
+- **Modo gestión** (solo dueño, se entra desde Ajustes con la opción Gestión), barra `nav_gestion` y flecha atrás arriba: Productos, Inventario, Ventas y pagos y Ajustes. La misma `AjustesActivity` sirve en los dos modos: sabe en cuál está con `BarraInferior.esModoGestion(this)`.
+
+### Un módulo por pantalla, con sus tarjetas
+
+Quien programa una pantalla programa también las tarjetas de su módulo. Cada tarjeta ya existe vacía (una clase que extiende `TarjetaInferior` y su layout `tarjeta_*.xml`) y su pantalla ya la abre.
+
+| Módulo | Pantalla | Tarjetas |
+|---|---|---|
+| `feature/auth` | `LoginActivity` | Login y Registro (dentro de la pantalla) |
+| `feature/inicio` | `InicioActivity` (solo decide a dónde ir) | - |
+| `feature/onboarding` | `OnboardingActivity` (Mis negocios) | `CrearNegocioTarjeta`, `UnirseNegocioTarjeta` |
+| `feature/equipo` | - | `EquipoTarjeta`, `InvitarCodigoTarjeta` (las usan onboarding y ajustes) |
+| `feature/clientes` | - | `ClientesTarjeta` (la usan menú al cobrar y ajustes) |
+| `feature/menu` | `MenuActivity` (pestaña Menú) | `CarritoTarjeta` (la abre la burbuja del carrito) |
+| `feature/caja` | `CajaActivity` (Pedidos y Fiados pendientes) | `DetallePedidoTarjeta`, `CalculadoraTarjeta` |
+| `feature/cocina` | `CocinaActivity` | - |
+| `feature/ajustes` | `AjustesActivity` (en los dos modos) | `EditarNombreTarjeta`, `CambiarPasswordTarjeta` |
+| `feature/productos` | `ProductosActivity` | `FormularioProductoTarjeta`, `FormularioCategoriaTarjeta` |
+| `feature/inventario` | `InventarioActivity` | `FormularioItemStockTarjeta`, `FormularioCompraTarjeta`, `FormularioAjusteTarjeta` |
+| `feature/ventas` | `VentasActivity` (Historial y Reportes) | - |
+
+Un módulo puede usar las tarjetas de `feature/equipo` y `feature/clientes` (ya está en su `build.gradle.kts`), pero nunca al revés, para que no haya ciclos.
+
+- `core/compartir`: genera PDF, imagen PNG y CSV y abre el menú de compartir (para los reportes de Ventas y pagos).
+
+```kotlin
+val uri = Compartir.csv(this, "ventas", listOf(listOf("Fecha", "Total"), listOf("12/12", "25,00")))
+Compartir.abrirMenuCompartir(this, uri, Compartir.TIPO_CSV)
+```
+
+También están `Compartir.pdf(contexto, nombre, titulo, lineas, imagenes)`, `Compartir.imagen(contexto, nombre, bitmap)` y `Compartir.bitmapDeVista(vista)`.
+
+### La base de datos
+
+- **Nada se borra.** Negocios, miembros, productos, categorías, ítems de stock, clientes, mesas, métodos de pago, ingredientes y compras tienen `activo`; "borrar" en una pantalla es `desactivar...`. Los pedidos se anulan (`EstadoOrden.ANULADA`) y un producto quitado de un pedido queda `EstadoItem.ANULADO`.
+- **Cliente**: nombre, teléfono opcional, `creadoPor` (usuario). Solo clientes regulares, para fiar o regalar. Repositorio: `clienteRepository`.
+- **Métodos de pago**: además de los del negocio existen `MetodoPagoEspecial.FIADO` y `REGALO`. Un fiado parcial se guarda como dos pagos (lo pagado con su método y el resto como Fiado). El fiado queda pendiente hasta que `ordenRepository.saldarFiado(pagoId, metodoPagoId)` lo marca con `saldadoEn`. Pago y pedido guardan `clienteId`, y el pago guarda qué `usuarioId` lo registró.
+- **Cobrar**: `cobrarOrden(ordenId, metodoPagoId, clienteId, montoFiadoCentavos)` registra los pagos y descuenta el stock. La venta nunca se bloquea por falta de stock: la cantidad puede quedar negativa.
+- **Ingredientes por producto** (`IngredienteProducto`: producto, ítem de stock y cantidad) reemplazan al antiguo `Producto.itemStockId`. Opcionales.
+- **Ítem de stock**: `unidad`, `alertaMinima` (el mínimo para la alerta), `vendibleComoExtra` y `precioExtraCentavos`.
+- **Compra**: ítem, cantidad, `costoCentavos` y usuario. `stockRepository.registrarCompra` suma al stock y `anularCompra` lo revierte. Ganancia = ventas menos compras (`totalCompras`).
+- **Usuario**: el nombre es el usuario de entrada. `actualizarNombre` devuelve `false` si está vacío u ocupado, y la contraseña necesita al menos `ReglasUsuario.PASSWORD_MINIMO` (6) caracteres.
 
 ## Cómo probar tu pantalla sola: "Hotdog Pruebas"
 
@@ -101,6 +158,150 @@ Hotdog Pruebas tiene:
 Pasos: corre la app, abre **Hotdog Pruebas**, toca **Cargar datos de prueba** (la primera vez), elige una sesión y toca el botón de tu pantalla.
 
 Todos usamos la misma base de Firebase. Si dañas los datos de prueba, vuelve a tocar **Cargar datos de prueba**.
+
+## Componentes de diseño
+
+Todo lo visual reutilizable vive en `core/designsystem`. No copies colores ni tamaños a mano: usa estos estilos y valores. Si necesitas algo que no está, avísale a David.
+
+**Ejemplos a seguir**: las tarjetas de Login y Registro (`feature/auth`) y la pestaña Menú (`feature/menu`, `activity_menu.xml`).
+
+La vista previa del XML en Android Studio ya usa el tema `Theme.Hotdog` en todos los módulos.
+
+**Pantalla con encabezado y barra** (así arrancan todas las pantallas de las pestañas):
+
+```xml
+<include
+    android:id="@+id/encabezado"
+    layout="@layout/include_encabezado"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" />
+
+<include
+    android:id="@+id/barraInferior"
+    layout="@layout/include_barra_inferior"
+    android:layout_width="0dp"
+    android:layout_height="@dimen/barra_alto"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" />
+```
+
+```kotlin
+PantallaConEncabezado.aplicar(this, binding.raiz, binding.encabezado, R.string.cocina_titulo)
+BarraInferior.trabajo(this, binding.barraInferior, DesignR.id.pestana_cocina)
+```
+
+- La raíz del layout se llama `raiz` y **no** lleva `fitsSystemWindows`. `PantallaConEncabezado` pone el título, pinta el encabezado detrás de la barra de estado y deja el espacio de la barra de navegación.
+- La Activity va con `android:theme="@style/Theme.Hotdog.Encabezado"` en el manifest.
+- En modo gestión: `BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_productos)`. Muestra la flecha atrás, que vuelve al modo trabajo.
+- Nadie define su propia barra ni su menú. Los menús `nav_trabajo` y `nav_gestion` y sus íconos (`ic_pestana_*`) están en designsystem. Al tocar una pestaña, `BarraInferior` le pide el Intent a `app` por la interfaz `NavegacionBarra` y cierra la pantalla actual. Si `app` devuelve `null` sale el toast «Próximamente». Al abrir una pestaña desde la barra de gestión, `BarraInferior` marca el Intent con `EXTRA_MODO_GESTION`.
+
+**Tarjeta inferior** (todo lo que sube desde abajo: carrito, clientes, editar nombre, formularios). Tú solo haces el layout del contenido:
+
+```kotlin
+val tarjeta = TarjetaInferior(this)
+val contenido = TarjetaClienteBinding.inflate(layoutInflater)
+tarjeta.ponerTitulo(R.string.caja_cliente_titulo)
+tarjeta.ponerContenido(contenido.root)
+contenido.botonGuardar.setOnClickListener { tarjeta.dismiss() }
+tarjeta.show()
+```
+
+Regla de las tarjetas: **toda tarjeta normal** (carrito, clientes, formularios, editar nombre, etc.) **extiende `TarjetaInferior`**, que ya trae asa, arrastre para cerrar y cierre al tocar afuera, sin código extra. Solo una tarjeta metida dentro de una pantalla con animación propia (como la de Login y Registro) usa `ArrastreTarjeta` de designsystem, que da el arrastre arriba y abajo, el fondo que cierra al tocar afuera (`@layout/include_fondo_tarjeta`) y un progreso de 0 a 1 para sincronizar la animación de la pantalla. Las dos usan `@layout/include_asa`. Nadie copia código de arrastre ni de tocar afuera en su tarjeta.
+
+**Fila de opción** (opción tocable de una lista, con flecha):
+
+```xml
+<include
+    android:id="@+id/opcionCambiarNegocio"
+    layout="@layout/include_fila_opcion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" />
+```
+
+```kotlin
+binding.opcionCambiarNegocio.textoOpcion.setText(R.string.ajustes_cambiar_negocio)
+binding.opcionCambiarNegocio.root.setOnClickListener { }
+```
+
+Ids: `iconoOpcion` (oculto si no le pones ícono), `textoOpcion`, `textoValor` (oculto, para un dato a la derecha) e `iconoFlecha` (ocúltalo si no abre nada).
+
+**Tarjeta de contenido** (bloque redondeado con borde para agrupar info, como un pedido): `style="@style/Widget.Hotdog.TarjetaContenido"` en un `LinearLayout` (ya es vertical y trae padding). `Widget.Hotdog.Tarjeta` es solo para tarjetas que suben desde abajo.
+
+**Botones** (la altura se pone en el layout con `@dimen/button_height`):
+
+```xml
+<com.google.android.material.button.MaterialButton
+    style="@style/Widget.Hotdog.Button.Primario"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/button_height"
+    android:text="@string/caja_cobrar" />
+```
+
+- `Widget.Hotdog.Button.Secundario`: botón con borde (acción menos importante).
+- `Widget.Hotdog.Button.Destructivo`: para Cerrar sesión, Anular, Desactivar. Pide confirmación antes de anular.
+
+**Campo de texto**: `Widget.Hotdog.Input` va en el `TextInputLayout` y `Widget.Hotdog.Input.Texto` en el `TextInputEditText`. No uses `.error` ni `errorEnabled`: los errores se muestran con un toast.
+
+**Textos**: se usan con `android:textAppearance`.
+
+| Estilo | Para qué |
+|---|---|
+| `TextAppearance.Hotdog.Titulo` | Título de pantalla o tarjeta (28sp, negrita) |
+| `TextAppearance.Hotdog.Subtitulo` | Frase bajo el título (15sp) |
+| `TextAppearance.Hotdog.Cuerpo` | Texto normal (14sp) |
+| `TextAppearance.Hotdog.Pequeno` | Texto pequeño (13sp) |
+| `TextAppearance.Hotdog.Enlace` | Texto tocable, color mostaza (14sp, negrita) |
+| `TextAppearance.Hotdog.Enlace.Pequeno` | Igual, pero de 13sp |
+| `TextAppearance.Hotdog.Enlace.Pequeno.Rojo` | Igual, pero color óxido (13sp) |
+| `TextAppearance.Hotdog.Encabezado` | Título del encabezado mostaza (19sp, negrita) |
+| `TextAppearance.Hotdog.Saludo` | Texto blanco sobre el fondo degradado (26sp) |
+| `TextAppearance.Hotdog.Hero` | Texto grande blanco con sombra (40sp) |
+
+**Casilla**: `Widget.Hotdog.Casilla`. **Cargando**: `Widget.Hotdog.Cargando` en el `ProgressBar`.
+
+**Includes** (se usan desde el binding por su `android:id`, por ejemplo `binding.buscador.inputBusqueda`):
+
+| Layout | Qué es | Ids de adentro |
+|---|---|---|
+| `include_encabezado` | Encabezado mostaza con título y flecha atrás | `textoTitulo`, `botonAtras` |
+| `include_barra_inferior` | Barra inferior (la configura `BarraInferior`) | la raíz |
+| `include_fila_opcion` | Fila de opción | `iconoOpcion`, `textoOpcion`, `textoValor`, `iconoFlecha` |
+| `include_buscador` | Franja mostaza con la barra de búsqueda y la lupa | `campoBusqueda`, `inputBusqueda`, `botonLupa` |
+| `include_burbuja` | Burbuja flotante redonda con insignia (carrito, calculadora) | `iconoBurbuja`, `textoInsignia` |
+| `include_estado_vacio` | Hotdog triste con un texto, para listas vacías | `imagenVacio`, `textoVacio` |
+
+**Items de lista** (`com.example.hotdog.core.designsystem.databinding`): `item_categoria` (`ItemCategoriaBinding`: `imagenCategoria`, `textoCategoria`) e `item_producto` (`ItemProductoBinding`: `imagenProducto`, `textoMenos`, `textoCantidadProducto`, `textoMas`, `textoNombre`, `textoPrecio`).
+
+**Toast con carita**: `ToastConIcono.triste(this, R.string.x)` para errores y `ToastConIcono.feliz(this, "texto")` para avisos buenos.
+
+**Colores** (`@color/...`, no inventes otros):
+
+| Grupo | Nombres |
+|---|---|
+| Marca | `brand_mustard`, `brand_mustard_ripple`, `brand_gold_light`, `brand_gold`, `brand_amber`, `brand_rust`, `brand_bg` |
+| Fondo del login | `brand_glow_start`, `brand_glow_end`, `brand_wave_top`, `brand_wave_back`, `brand_wave_front` |
+| Superficies | `surface_page`, `surface_border`, `input_stroke`, `toast_background`, `transparent` |
+| Texto | `text_primary`, `text_muted`, `text_inverse`, `text_shadow_soft` |
+
+**Medidas** (`@dimen/...`):
+
+| Grupo | Nombres |
+|---|---|
+| Espacios | `space_2xs` (2), `space_xs` (4), `space_sm` (8), `space_md` (12), `space_base` (16), `space_lg` (20), `space_xl` (24), `space_2xl` (32) |
+| Esquinas | `radius_md` (12), `radius_xl` (24), `radius_pill` (100), `radius_sheet_card` (32) |
+| Textos | `text_2xs` (10sp), `text_sm` (12), `text_base` (14), `text_small` (13), `text_subtitle` (15), `text_button` (16), `text_section_title` (19), `text_modal_title` (20), `text_greeting` (26), `text_title` (28), `text_display` (40) |
+| Bordes y sombras | `stroke_hairline` (1), `button_stroke` (2), `elevation_sheet` (8) |
+| Botones | `button_height` (54), `button_corner` (27), `button_width_compact` (240), `link_padding` (6) |
+| Barras | `barra_alto` (48), `barra_icono` (20), `fila_alto` (56) |
+| Componentes | `buscador_alto`, `buscador_margen_inferior`, `buscador_lupa`, `buscador_lupa_icono`, `burbuja_tamano`, `burbuja_circulo`, `burbuja_icono`, `burbuja_insignia`, `estado_vacio_imagen`, `categoria_imagen`, `asa_ancho`, `toast_icon_size`, `toast_icon_gap` |
+
+Si un tamaño es solo de tu pantalla, ponlo en un `dimens_<tarea>.xml` de tu módulo (como `dimens_auth.xml`), nunca un número suelto en el layout.
+
+**Imágenes** (`@drawable/...`): `ic_hotdog_art`, `icon_hotdog_laughter`, `icon_hotdog_sad`, `bg_hotdog_gradient`, `bg_bottom_sheet_card`, `bg_tarjeta_contenido`, `bg_asa`, `ic_buscar`, `ic_carrito`, `ic_atras`, `ic_flecha` y los `ic_pestana_*`.
 
 ## Git
 

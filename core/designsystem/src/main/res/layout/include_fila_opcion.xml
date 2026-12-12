@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Hotdog.FilaOpcion"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <ImageView
+        android:id="@+id/iconoOpcion"
+        android:layout_width="@dimen/barra_icono"
+        android:layout_height="@dimen/barra_icono"
+        android:layout_marginEnd="@dimen/space_md"
+        android:contentDescription="@null"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/textoOpcion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+        tools:text="Opción" />
+
+    <TextView
+        android:id="@+id/textoValor"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+        android:textColor="@color/text_muted"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/iconoFlecha"
+        android:layout_width="@dimen/barra_icono"
+        android:layout_height="@dimen/barra_icono"
+        android:layout_marginStart="@dimen/space_sm"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_flecha" />
+</LinearLayout>

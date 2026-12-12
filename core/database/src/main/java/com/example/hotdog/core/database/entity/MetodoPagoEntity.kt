@@ -22,4 +22,5 @@ data class MetodoPagoEntity(
     @PrimaryKey val id: String = UUID.randomUUID().toString(),
     val negocioId: String,
     val nombre: String,
+    val activo: Boolean = true,
 )

@@ -17,7 +17,8 @@ interface NegocioRepository {
     suspend fun crearNegocio(nombre: String, logo: String?, duenoId: String): Negocio
     suspend fun actualizarNegocio(negocio: Negocio)
     suspend fun cambiarRol(usuarioId: String, negocioId: String, rol: String)
-    suspend fun quitarMiembro(usuarioId: String, negocioId: String)
+    suspend fun desactivarMiembro(usuarioId: String, negocioId: String)
+    suspend fun desactivarNegocio(negocio: Negocio)
     suspend fun crearInvitacion(negocioId: String, rol: String, duracionMillis: Long): Invitacion
     suspend fun usarInvitacion(codigo: String, usuarioId: String): Membresia?
     suspend fun sincronizarMembresias(usuarioId: String)

@@ -14,20 +14,20 @@ interface ItemStockDao {
     @Query("SELECT * FROM items_stock WHERE id = :id")
     suspend fun obtener(id: String): ItemStockEntity?
 
-    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId ORDER BY nombre")
+    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId AND activo = 1 ORDER BY nombre")
     fun observarDeNegocio(negocioId: String): Flow<List<ItemStockEntity>>
 
-    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId AND cantidad <= alertaMinima ORDER BY nombre")
+    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId AND activo = 1 AND cantidad <= alertaMinima ORDER BY nombre")
     fun observarEnAlerta(negocioId: String): Flow<List<ItemStockEntity>>
 
-    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId AND vendibleComoExtra = 1 ORDER BY nombre")
+    @Query("SELECT * FROM items_stock WHERE negocioId = :negocioId AND activo = 1 AND vendibleComoExtra = 1 ORDER BY nombre")
     fun observarExtras(negocioId: String): Flow<List<ItemStockEntity>>
 
     @Query("UPDATE items_stock SET cantidad = cantidad + :delta WHERE id = :id")
     suspend fun ajustarCantidad(id: String, delta: Double)
 
-    @Query("DELETE FROM items_stock WHERE id = :id")
-    suspend fun borrar(id: String)
+    @Query("UPDATE items_stock SET activo = 0 WHERE id = :id")
+    suspend fun desactivar(id: String)
 
     @Upsert
     suspend fun guardarTodos(items: List<ItemStockEntity>)

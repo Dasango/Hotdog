@@ -70,9 +70,15 @@ class NegocioRepositoryImpl(
         remoto.guardarMembresia(membresia)
     }
 
-    override suspend fun quitarMiembro(usuarioId: String, negocioId: String) {
-        membresiaDao.quitar(usuarioId, negocioId)
-        remoto.borrarMembresia(usuarioId, negocioId)
+    override suspend fun desactivarMiembro(usuarioId: String, negocioId: String) {
+        val actual = membresiaDao.obtener(usuarioId, negocioId)?.toModel() ?: return
+        val inactiva = actual.copy(activo = false)
+        membresiaDao.guardar(inactiva.toEntity())
+        remoto.guardarMembresia(inactiva)
+    }
+
+    override suspend fun desactivarNegocio(negocio: Negocio) {
+        actualizarNegocio(negocio.copy(activo = false))
     }
 
     override suspend fun crearInvitacion(negocioId: String, rol: String, duracionMillis: Long): Invitacion {
