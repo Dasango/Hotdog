@@ -8,4 +8,5 @@
     <dimen name="caja_lista_espacio_inferior">104dp</dimen>
     <dimen name="caja_asa_ancho">40dp</dimen>
     <dimen name="caja_estado_vacio_imagen">120dp</dimen>
+    <dimen name="caja_nav_alto">48dp</dimen>
 </resources>

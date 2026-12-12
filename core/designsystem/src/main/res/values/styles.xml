@@ -26,7 +26,17 @@
 
     <!-- Material BottomNavigation Active Indicator -->
     <style name="Widget.Hotdog.BottomNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/brand_mustard_15</item>
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <style name="Hotdog.BottomNav.LabelInactive" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <style name="Hotdog.BottomNav.LabelActive" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <!-- Material TextAppearance Styles -->
