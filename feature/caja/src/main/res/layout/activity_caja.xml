@@ -26,10 +26,11 @@
             android:id="@+id/textoTitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
             android:text="@string/caja_menu_titulo"
             android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
             android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_sm"
+            android:textSize="@dimen/text_section_title"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -77,18 +78,20 @@
                 android:textSize="@dimen/text_sm" />
 
             <FrameLayout
+                android:id="@+id/botonLupa"
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:layout_marginEnd="4dp"
-                android:background="@drawable/bg_caja_lupa_circulo">
+                android:background="@drawable/bg_caja_lupa_circulo"
+                android:clickable="true"
+                android:focusable="true">
 
                 <ImageView
                     android:layout_width="16dp"
                     android:layout_height="16dp"
                     android:layout_gravity="center"
                     android:contentDescription="@null"
-                    android:src="@drawable/ic_caja_buscar_lupa"
-                    app:tint="@color/text_primary" />
+                    android:src="@drawable/ic_caja_buscar_lupa" />
             </FrameLayout>
         </LinearLayout>
     </FrameLayout>

@@ -4,8 +4,11 @@ import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
+import android.content.Context
+import android.view.inputmethod.InputMethodManager
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
@@ -25,6 +28,7 @@ class CajaActivity : AppCompatActivity() {
     private var busquedaVisible = true
     private var alturaTarjetaBusqueda = 0
     private var animacionBusqueda: ValueAnimator? = null
+    private var generacionBusqueda = 0
     private val viewModel: CajaViewModel by viewModels()
 
     private val adaptadorProductos = ProductoMenuAdapter { viewModel.agregar(it) }
@@ -37,6 +41,7 @@ class CajaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCajaBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        window.statusBarColor = ContextCompat.getColor(this, DesignR.color.brand_mustard)
 
         binding.listaProductos.adapter = adaptadorProductos
         binding.listaCategorias.adapter = adaptadorCategorias
@@ -52,6 +57,8 @@ class CajaActivity : AppCompatActivity() {
             viewModel.cambiarModo(activo)
         }
         binding.inputBusqueda.doAfterTextChanged { viewModel.buscar(it?.toString().orEmpty()) }
+        binding.campoBusqueda.setOnClickListener { abrirTeclado() }
+        binding.botonLupa.setOnClickListener { abrirTeclado() }
         binding.burbujaCarrito.setOnClickListener { abrirCarrito() }
         binding.navegacionInferior.setOnItemSelectedListener { item ->
             if (item.itemId == R.id.nav_caja_menu) {
@@ -69,17 +76,26 @@ class CajaActivity : AppCompatActivity() {
         }
     }
 
+    private fun abrirTeclado() {
+        binding.inputBusqueda.requestFocus()
+        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.showSoftInput(binding.inputBusqueda, InputMethodManager.SHOW_IMPLICIT)
+    }
+
     private fun mostrarBusqueda(mostrar: Boolean) {
         busquedaVisible = mostrar
         val tarjeta = binding.tarjetaBusqueda
         val altoCompleto = alturaTarjetaBusqueda.takeIf { it > 0 } ?: tarjeta.height
         if (altoCompleto <= 0) return
-        val altoMinimo = (24 * resources.displayMetrics.density).toInt()
-        val desde = tarjeta.layoutParams.height.takeIf { it > 0 } ?: altoCompleto
-        val hasta = if (mostrar) altoCompleto else altoMinimo
+        val desde = if (tarjeta.isVisible) tarjeta.height else 0
+        val hasta = if (mostrar) altoCompleto else 0
         if (desde == hasta) return
+        val generacion = ++generacionBusqueda
         animacionBusqueda?.cancel()
-        if (mostrar) binding.campoBusqueda.visibility = View.VISIBLE
+        if (mostrar) {
+            tarjeta.visibility = View.VISIBLE
+            binding.campoBusqueda.visibility = View.VISIBLE
+        }
         animacionBusqueda = ValueAnimator.ofInt(desde, hasta).apply {
             duration = 180
             addUpdateListener {
@@ -88,9 +104,11 @@ class CajaActivity : AppCompatActivity() {
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) {
+                    if (generacion != generacionBusqueda) return
                     if (mostrar) {
                         tarjeta.layoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT
                     } else {
+                        tarjeta.visibility = View.GONE
                         binding.campoBusqueda.visibility = View.GONE
                     }
                     tarjeta.requestLayout()
