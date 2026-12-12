@@ -1,6 +1,9 @@
 package com.example.hotdog.feature.caja
 
+import android.animation.ValueAnimator
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
@@ -19,6 +22,9 @@ import com.example.hotdog.core.designsystem.R as DesignR
 class CajaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCajaBinding
+    private var busquedaVisible = true
+    private var alturaTarjetaBusqueda = 0
+    private var animacionBusqueda: ValueAnimator? = null
     private val viewModel: CajaViewModel by viewModels()
 
     private val adaptadorProductos = ProductoMenuAdapter { viewModel.agregar(it) }
@@ -35,6 +41,12 @@ class CajaActivity : AppCompatActivity() {
         binding.listaProductos.adapter = adaptadorProductos
         binding.listaCategorias.adapter = adaptadorCategorias
         binding.imagenUltimoProducto.setImageResource(DesignR.drawable.ic_hotdog_art)
+        binding.tarjetaBusqueda.post { alturaTarjetaBusqueda = binding.tarjetaBusqueda.height }
+        binding.zonaScroll.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
+            val dy = scrollY - oldScrollY
+            if (dy > 4 && busquedaVisible) mostrarBusqueda(false)
+            else if (dy < -4 && !busquedaVisible) mostrarBusqueda(true)
+        }
 
         binding.interruptorCategorias.setOnCheckedChangeListener { _, activo ->
             viewModel.cambiarModo(activo)
@@ -54,6 +66,37 @@ class CajaActivity : AppCompatActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.estado.collect { mostrar(it) }
             }
+        }
+    }
+
+    private fun mostrarBusqueda(mostrar: Boolean) {
+        busquedaVisible = mostrar
+        val tarjeta = binding.tarjetaBusqueda
+        val altoCompleto = alturaTarjetaBusqueda.takeIf { it > 0 } ?: tarjeta.height
+        if (altoCompleto <= 0) return
+        val altoMinimo = (24 * resources.displayMetrics.density).toInt()
+        val desde = tarjeta.layoutParams.height.takeIf { it > 0 } ?: altoCompleto
+        val hasta = if (mostrar) altoCompleto else altoMinimo
+        if (desde == hasta) return
+        animacionBusqueda?.cancel()
+        if (mostrar) binding.campoBusqueda.visibility = View.VISIBLE
+        animacionBusqueda = ValueAnimator.ofInt(desde, hasta).apply {
+            duration = 180
+            addUpdateListener {
+                tarjeta.layoutParams.height = it.animatedValue as Int
+                tarjeta.requestLayout()
+            }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: android.animation.Animator) {
+                    if (mostrar) {
+                        tarjeta.layoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT
+                    } else {
+                        binding.campoBusqueda.visibility = View.GONE
+                    }
+                    tarjeta.requestLayout()
+                }
+            })
+            start()
         }
     }
 
