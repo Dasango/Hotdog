@@ -2,7 +2,6 @@ package com.example.hotdog.feature.auth
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -78,11 +77,11 @@ class LoginActivity : AppCompatActivity() {
 
         formLogin.textoRegistrarse.setOnClickListener { abrirFormulario(animar = true, registro = true) }
         formLogin.textoOlvidePassword.setOnClickListener {
-            Toast.makeText(this, getString(R.string.login_olvide_password_toast), Toast.LENGTH_SHORT).show()
+            ToastConIcono.mostrar(this, R.string.login_olvide_password_toast, R.drawable.icon_hotdog_laughter)
         }
         formRegistro.textoVolver.setOnClickListener { abrirFormulario(animar = true, registro = false) }
         formRegistro.textoTerminosEnlace.setOnClickListener {
-            Toast.makeText(this, getString(R.string.registro_terminos_toast), Toast.LENGTH_SHORT).show()
+            ToastConIcono.mostrar(this, R.string.registro_terminos_toast, R.drawable.icon_hotdog_sad)
         }
         formRegistro.checkTerminos.setOnCheckedChangeListener { _, checked ->
             if (checked) formRegistro.checkTerminos.error = null

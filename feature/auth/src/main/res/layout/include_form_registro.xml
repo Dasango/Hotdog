@@ -119,7 +119,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/space_xs"
             android:text="@string/registro_terminos"
-            android:textColor="@color/brand_rust"
+            android:textColor="@color/text_primary"
             android:textSize="13sp" />
 
         <TextView

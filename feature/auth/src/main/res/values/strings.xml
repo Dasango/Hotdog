@@ -13,7 +13,7 @@
     <string name="login_iniciar_sesion">Iniciar sesión</string>
     <string name="login_registrarse">Registrarse</string>
     <string name="login_saludo">Hola,\nun gusto tenerte de vuelta</string>
-    <string name="login_hecho_con_amor">Hecho con &lt;3</string>
+    <string name="login_hecho_con_amor">Hecho con amor y kotlin</string>
     <string name="login_subtitulo">Ingresa para continuar</string>
     <string name="login_olvide_password">¿Olvidaste tu contraseña?</string>
     <string name="login_olvide_password_toast">lol jaja</string>
