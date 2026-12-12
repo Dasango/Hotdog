@@ -9,6 +9,7 @@ import com.example.hotdog.core.model.Categoria
 import com.example.hotdog.core.model.EstadoItem
 import com.example.hotdog.core.model.EstadoOrden
 import com.example.hotdog.core.model.Invitacion
+import com.example.hotdog.core.model.IngredienteProducto
 import com.example.hotdog.core.model.ItemStock
 import com.example.hotdog.core.model.Membresia
 import com.example.hotdog.core.model.Mesa
@@ -155,9 +156,22 @@ class DatosLocales(private val container: AppContainer) {
             }
         )
         db.metodoPagoDao().guardarTodos(
-            listOf("efectivo" to "Efectivo", "tarjeta" to "Tarjeta", "deuna" to "Deuna").map { (clave, nombre) ->
+            listOf("efectivo" to "Efectivo", "tarjeta" to "Tarjeta", "deuna" to "Deuna", "fiado" to "Fiado", "regalo" to "Regalo").map { (clave, nombre) ->
                 MetodoPago(id = id("metodo-$clave"), negocioId = NEGOCIO_ID, nombre = nombre).toEntity()
             }
+        )
+        db.ingredienteProductoDao().guardarTodos(
+            listOf(
+                "clasico" to "salchicha",
+                "especial" to "salchicha",
+                "queso" to "salchicha",
+                "jumbo" to "salchicha",
+                "papas-peq" to "papas",
+                "papas-gra" to "papas",
+                "salchipapa" to "papas",
+                "cola" to "cola",
+                "agua" to "agua",
+            ).flatMap { (clave, stock) -> ingredientes(clave, stock) }.map { it.toEntity() }
         )
     }
 
@@ -219,6 +233,13 @@ class DatosLocales(private val container: AppContainer) {
             precioExtraCentavos = precioExtra,
         )
 
+    private fun ingredientes(clave: String, stock: String?): List<IngredienteProducto> {
+        if (stock == null) return emptyList()
+        val principal = IngredienteProducto(NEGOCIO_ID, id("prod-$clave"), id("stock-$stock"), 1.0)
+        val pan = IngredienteProducto(NEGOCIO_ID, id("prod-$clave"), id("stock-pan"), 1.0)
+        return if (stock == "salchicha") listOf(principal, pan) else listOf(principal)
+    }
+
     private fun producto(
         clave: String,
         categoria: String,
@@ -229,7 +250,6 @@ class DatosLocales(private val container: AppContainer) {
     ) = Producto(
         id = id("prod-$clave"),
         categoriaId = id(categoria),
-        itemStockId = stock?.let { id("stock-$it") },
         nombre = nombre,
         precioCentavos = precio,
         visibleEnMenu = visible,

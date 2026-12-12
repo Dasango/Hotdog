@@ -1,9 +1,11 @@
 package com.example.hotdog.core.data.sync
 
 import com.example.hotdog.core.data.repository.CatalogoRepository
+import com.example.hotdog.core.data.repository.ClienteRepository
 import com.example.hotdog.core.data.repository.NegocioRepository
 import com.example.hotdog.core.data.repository.OrdenRepository
 import com.example.hotdog.core.data.repository.StockRepository
+import com.example.hotdog.core.data.session.SessionManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,6 +21,8 @@ class EscuchaEnVivo(
     private val catalogoRepository: CatalogoRepository,
     private val stockRepository: StockRepository,
     private val ordenRepository: OrdenRepository,
+    private val clienteRepository: ClienteRepository,
+    private val session: SessionManager,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var negocioActual: String? = null
@@ -54,6 +58,7 @@ class EscuchaEnVivo(
         val nuevas = listOf(
             stockRepository.escucharCambios(negocioId) { base.trySend(Unit) },
             catalogoRepository.escucharCambios(negocioId) { base.trySend(Unit) },
+            clienteRepository.escucharCambios(negocioId) { base.trySend(Unit) },
             negocioRepository.escucharCambios(negocioId) { equipo.trySend(Unit) },
             ordenRepository.escucharCambios(negocioId),
         )
@@ -70,13 +75,22 @@ class EscuchaEnVivo(
             base.consumeEach {
                 runCatching { stockRepository.sincronizar(negocioId) }
                 runCatching { catalogoRepository.sincronizar(negocioId) }
+                runCatching { clienteRepository.sincronizar(negocioId) }
             }
         }
         launch {
             equipo.consumeEach {
                 runCatching { negocioRepository.sincronizar(negocioId) }
+                runCatching { actualizarRol(negocioId) }
             }
         }
+    }
+
+    private suspend fun actualizarRol(negocioId: String) {
+        val usuarioId = session.usuarioId ?: return
+        if (session.negocioActivoId != negocioId) return
+        val membresia = negocioRepository.obtenerMembresia(usuarioId, negocioId) ?: return
+        if (membresia.activo) session.actualizarRol(membresia.rol) else session.salirDelNegocio()
     }
 
     companion object {

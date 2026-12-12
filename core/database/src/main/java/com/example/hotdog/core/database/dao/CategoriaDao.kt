@@ -11,11 +11,11 @@ interface CategoriaDao {
     @Upsert
     suspend fun guardar(categoria: CategoriaEntity)
 
-    @Query("SELECT * FROM categorias WHERE negocioId = :negocioId ORDER BY orden, nombre")
+    @Query("SELECT * FROM categorias WHERE negocioId = :negocioId AND activo = 1 ORDER BY orden, nombre")
     fun observarDeNegocio(negocioId: String): Flow<List<CategoriaEntity>>
 
-    @Query("DELETE FROM categorias WHERE id = :id")
-    suspend fun borrar(id: String)
+    @Query("UPDATE categorias SET activo = 0 WHERE id = :id")
+    suspend fun desactivar(id: String)
 
     @Upsert
     suspend fun guardarTodos(categorias: List<CategoriaEntity>)

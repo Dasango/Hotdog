@@ -23,4 +23,5 @@ data class CategoriaEntity(
     val negocioId: String,
     val nombre: String,
     val orden: Int = 0,
+    val activo: Boolean = true,
 )

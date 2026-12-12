@@ -4,5 +4,6 @@ import android.content.Context
 import android.content.Intent
 
 interface NegocioNavegacion {
-    fun intentInicio(contexto: Context): Intent
+    fun intentMenu(contexto: Context): Intent
+    fun intentLogin(contexto: Context): Intent
 }

@@ -2,4 +2,5 @@
 <resources>
     <string name="cocina_titulo">Cocina</string>
     <string name="cocina_en_construccion">Pantalla en construcción</string>
+    <string name="cocina_sin_negocio">No hay un negocio activo</string>
 </resources>

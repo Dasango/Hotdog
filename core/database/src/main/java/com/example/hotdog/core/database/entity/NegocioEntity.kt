@@ -10,4 +10,5 @@ data class NegocioEntity(
     val nombre: String,
     val logo: String? = null,
     val creadoEn: Long = System.currentTimeMillis(),
+    val activo: Boolean = true,
 )

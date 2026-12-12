@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stock_titulo">Inventario</string>
-    <string name="stock_en_construccion">Pantalla en construcción</string>
+    <string name="inventario_titulo">Inventario</string>
+    <string name="inventario_en_construccion">Pantalla en construcción</string>
+    <string name="inventario_sin_negocio">No hay un negocio activo</string>
 </resources>

@@ -32,6 +32,7 @@ import java.util.UUID
         Index(value = ["negocioId", "numero"], unique = true),
         Index("usuarioId"),
         Index("mesaId"),
+        Index("clienteId"),
         Index("creadaEn"),
     ],
 )
@@ -40,6 +41,7 @@ data class OrdenEntity(
     val negocioId: String,
     val usuarioId: String,
     val mesaId: String? = null,
+    val clienteId: String? = null,
     val numero: Int,
     val estado: String = "abierta",
     val descuentoCentavos: Long = 0,

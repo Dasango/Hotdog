@@ -7,8 +7,12 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.auth.databinding.ActivityLoginBinding
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
@@ -45,8 +49,12 @@ class LoginActivity : AppCompatActivity() {
             binding.raiz.doOnLayout { abrirFormulario(animar = false, registro = modoRegistro) }
         }
 
-        viewModel.estado.observe(this) { estado -> mostrarLogin(estado) }
-        registroViewModel.estado.observe(this) { estado -> mostrarRegistro(estado) }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { viewModel.estado.collect { mostrarLogin(it) } }
+                launch { registroViewModel.estado.collect { mostrarRegistro(it) } }
+            }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -91,14 +99,14 @@ class LoginActivity : AppCompatActivity() {
         modoRegistro = registro
         cerrarAlRetroceder.isEnabled = true
         actualizarModo()
-        actualizarBienvenida(viewModel.estado.value?.cargando == true)
+        actualizarBienvenida(viewModel.estado.value.cargando)
         animador.abrir(animar)
     }
 
     private fun cerrarFormulario() {
         formularioAbierto = false
         cerrarAlRetroceder.isEnabled = false
-        actualizarBienvenida(viewModel.estado.value?.cargando == true)
+        actualizarBienvenida(viewModel.estado.value.cargando)
         animador.cerrar(this)
     }
 
@@ -133,7 +141,7 @@ class LoginActivity : AppCompatActivity() {
             }
         }
         if (estado.listo) {
-            abrirSiguientePantalla(estado.tieneNegocios)
+            abrirSiguientePantalla()
         }
     }
 
@@ -151,7 +159,7 @@ class LoginActivity : AppCompatActivity() {
             registroViewModel.consumirError()
         }
         if (estado.listo) {
-            abrirSiguientePantalla(tieneNegocios = false)
+            abrirSiguientePantalla()
         }
     }
 
@@ -164,13 +172,8 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun abrirSiguientePantalla(tieneNegocios: Boolean) {
-        val navegacion = application as AuthNavegacion
-        val intent = if (tieneNegocios) {
-            navegacion.intentMenuPrincipal(this)
-        } else {
-            navegacion.intentQueHacer(this)
-        }
+    private fun abrirSiguientePantalla() {
+        val intent = (application as AuthNavegacion).intentInicio(this)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(intent)
         finish()

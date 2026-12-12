@@ -11,11 +11,11 @@ interface MesaDao {
     @Upsert
     suspend fun guardar(mesa: MesaEntity)
 
-    @Query("SELECT * FROM mesas WHERE negocioId = :negocioId ORDER BY nombre")
+    @Query("SELECT * FROM mesas WHERE negocioId = :negocioId AND activo = 1 ORDER BY nombre")
     fun observarDeNegocio(negocioId: String): Flow<List<MesaEntity>>
 
-    @Query("DELETE FROM mesas WHERE id = :id")
-    suspend fun borrar(id: String)
+    @Query("UPDATE mesas SET activo = 0 WHERE id = :id")
+    suspend fun desactivar(id: String)
 
     @Upsert
     suspend fun guardarTodos(mesas: List<MesaEntity>)

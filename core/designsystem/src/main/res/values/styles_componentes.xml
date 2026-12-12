@@ -18,6 +18,38 @@
         <item name="strokeWidth">@dimen/button_stroke</item>
     </style>
 
+    <style name="Widget.Hotdog.Button.Destructivo" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text_inverse</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">@color/brand_rust</item>
+        <item name="cornerRadius">@dimen/button_corner</item>
+    </style>
+
+    <style name="Widget.Hotdog.TarjetaContenido" parent="">
+        <item name="android:background">@drawable/bg_tarjeta_contenido</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">@dimen/space_base</item>
+    </style>
+
+    <style name="Widget.Hotdog.FilaOpcion" parent="">
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/fila_alto</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/space_base</item>
+        <item name="android:paddingEnd">@dimen/space_base</item>
+    </style>
+
+    <style name="Widget.Hotdog.Encabezado.Atras" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/encabezado_cd_atras</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:src">@drawable/ic_atras</item>
+    </style>
+
     <style name="Widget.Hotdog.Input" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/transparent</item>
         <item name="boxCornerRadiusBottomEnd">@dimen/radius_md</item>

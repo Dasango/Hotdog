@@ -5,24 +5,10 @@
     android:background="@color/brand_bg"
     android:fitsSystemWindows="true">
 
-    <LinearLayout
-        android:id="@+id/raiz"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="@dimen/space_xl">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/inicio_titulo"
-            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:text="@string/inicio_en_construccion"
-            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo" />
-    </LinearLayout>
+    <ProgressBar
+        android:id="@+id/cargando"
+        style="@style/Widget.Hotdog.Cargando"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
 </FrameLayout>

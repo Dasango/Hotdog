@@ -4,4 +4,13 @@
     <string name="burbuja_cd_carrito">Ver pedido</string>
     <string name="contador_menos">−</string>
     <string name="contador_mas">+</string>
+    <string name="proximamente">Próximamente</string>
+    <string name="encabezado_cd_atras">Volver</string>
+    <string name="pestana_menu">Menú</string>
+    <string name="pestana_caja">Caja</string>
+    <string name="pestana_cocina">Cocina</string>
+    <string name="pestana_ajustes">Ajustes</string>
+    <string name="pestana_productos">Productos</string>
+    <string name="pestana_inventario">Inventario</string>
+    <string name="pestana_ventas">Ventas y pagos</string>
 </resources>

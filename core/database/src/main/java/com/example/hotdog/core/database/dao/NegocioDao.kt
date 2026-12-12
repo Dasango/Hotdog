@@ -16,12 +16,12 @@ interface NegocioDao {
 
     @Query(
         "SELECT n.* FROM negocios n INNER JOIN membresias m ON m.negocioId = n.id " +
-            "WHERE m.usuarioId = :usuarioId ORDER BY n.nombre"
+            "WHERE m.usuarioId = :usuarioId AND m.activo = 1 AND n.activo = 1 ORDER BY n.nombre"
     )
     fun observarDeUsuario(usuarioId: String): Flow<List<NegocioEntity>>
 
-    @Query("DELETE FROM negocios WHERE id = :id")
-    suspend fun borrar(id: String)
+    @Query("UPDATE negocios SET activo = 0 WHERE id = :id")
+    suspend fun desactivar(id: String)
 
     @Upsert
     suspend fun guardarTodos(negocios: List<NegocioEntity>)

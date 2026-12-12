@@ -13,6 +13,7 @@ import com.example.hotdog.R
 import com.example.hotdog.core.model.Rol
 import com.google.android.material.materialswitch.MaterialSwitch
 import kotlinx.coroutines.launch
+import com.example.hotdog.core.designsystem.R as DesignR
 
 class MenuPruebasActivity : AppCompatActivity() {
 
@@ -52,14 +53,14 @@ class MenuPruebasActivity : AppCompatActivity() {
         }
 
         abrir(R.id.botonLogin) { app.intentLogin(this) }
-        abrir(R.id.botonQueHacer) { app.intentQueHacer(this) }
         abrir(R.id.botonInicio) { app.intentInicio(this) }
-        abrir(R.id.botonCatalogo) { app.intentCatalogo(this) }
-        abrir(R.id.botonCaja) { app.intentCaja(this) }
-        abrir(R.id.botonPagos) { app.intentPagos(this) }
-        abrir(R.id.botonCocina) { app.intentCocina(this) }
-        abrir(R.id.botonStock) { app.intentStock(this) }
-        abrir(R.id.botonMisNegocios) { app.intentMisNegocios(this) }
+        abrir(R.id.botonOnboarding) { app.intentOnboarding(this) }
+        abrirPestana(R.id.botonMenu, DesignR.id.pestana_menu)
+        abrirPestana(R.id.botonCaja, DesignR.id.pestana_caja)
+        abrirPestana(R.id.botonCocina, DesignR.id.pestana_cocina)
+        abrirPestana(R.id.botonProductos, DesignR.id.pestana_productos)
+        abrirPestana(R.id.botonInventario, DesignR.id.pestana_inventario)
+        abrirPestana(R.id.botonVentas, DesignR.id.pestana_ventas)
     }
 
     override fun onResume() {
@@ -73,6 +74,10 @@ class MenuPruebasActivity : AppCompatActivity() {
 
     private fun abrir(idBoton: Int, crearIntent: () -> Intent) {
         alTocar(idBoton) { startActivity(crearIntent()) }
+    }
+
+    private fun abrirPestana(idBoton: Int, pestana: Int) {
+        alTocar(idBoton) { app.intentPestana(this, pestana)?.let { startActivity(it) } }
     }
 
     private fun cargarDatos() {

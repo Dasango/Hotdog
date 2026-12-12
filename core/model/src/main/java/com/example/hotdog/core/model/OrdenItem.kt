@@ -9,5 +9,5 @@ data class OrdenItem(
     val cantidad: Int,
     val precioUnitarioCentavos: Long,
     val nota: String? = null,
-    val estado: String = "pendiente",
+    val estado: String = EstadoItem.PENDIENTE,
 )

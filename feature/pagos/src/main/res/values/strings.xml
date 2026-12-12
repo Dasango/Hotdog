@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="pagos_titulo">Pagos</string>
-    <string name="pagos_en_construccion">Pantalla en construcción</string>
+    <string name="ventas_titulo">Ventas y pagos</string>
+    <string name="ventas_en_construccion">Pantalla en construcción</string>
+    <string name="ventas_sin_negocio">No hay un negocio activo</string>
 </resources>

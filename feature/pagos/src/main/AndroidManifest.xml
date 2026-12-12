@@ -3,8 +3,8 @@
 
     <application android:theme="@style/Theme.Hotdog">
         <activity
-            android:name=".PagosActivity"
-            android:exported="false" />
+            android:name=".VentasActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Hotdog.Encabezado" />
     </application>
-
 </manifest>

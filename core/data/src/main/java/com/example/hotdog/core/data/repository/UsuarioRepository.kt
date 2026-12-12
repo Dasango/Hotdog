@@ -7,6 +7,6 @@ interface UsuarioRepository {
     suspend fun registrar(nombre: String, password: String): Usuario?
     suspend fun iniciarSesion(nombre: String, password: String): Usuario?
     suspend fun cambiarPassword(id: String, actual: String, nueva: String): Boolean
-    suspend fun actualizarNombre(id: String, nombre: String)
+    suspend fun actualizarNombre(id: String, nombre: String): Boolean
     suspend fun sincronizar(id: String)
 }

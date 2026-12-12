@@ -17,6 +17,12 @@ class SessionManager(context: Context) {
 
     val negocioActivo: StateFlow<String?> = negocioActivoEstado
 
+    private val rolEstado = MutableStateFlow(
+        if (prefs.getString(USUARIO_ID, null) != null) prefs.getString(ROL, null)?.let { Rol.normalizar(it) } else null
+    )
+
+    val rolActivo: StateFlow<String?> = rolEstado
+
     val usuarioId: String?
         get() = prefs.getString(USUARIO_ID, null)
 
@@ -24,7 +30,7 @@ class SessionManager(context: Context) {
         get() = prefs.getString(NEGOCIO_ACTIVO_ID, null)
 
     val rol: String?
-        get() = prefs.getString(ROL, null)?.let { Rol.normalizar(it) }
+        get() = rolEstado.value
 
     val ultimoNegocioId: String?
         get() = prefs.getString(ULTIMO_NEGOCIO_ID, null)
@@ -39,6 +45,7 @@ class SessionManager(context: Context) {
             .remove(ROL)
             .apply()
         negocioActivoEstado.value = null
+        rolEstado.value = null
     }
 
     fun cambiarNegocio(negocioId: String, rol: String) {
@@ -48,6 +55,21 @@ class SessionManager(context: Context) {
             .putString(ROL, Rol.normalizar(rol))
             .apply()
         negocioActivoEstado.value = negocioId
+        rolEstado.value = Rol.normalizar(rol)
+    }
+
+    fun actualizarRol(rol: String) {
+        prefs.edit().putString(ROL, Rol.normalizar(rol)).apply()
+        rolEstado.value = Rol.normalizar(rol)
+    }
+
+    fun salirDelNegocio() {
+        prefs.edit()
+            .remove(NEGOCIO_ACTIVO_ID)
+            .remove(ROL)
+            .apply()
+        negocioActivoEstado.value = null
+        rolEstado.value = null
     }
 
     fun cerrarSesion() {
@@ -57,6 +79,7 @@ class SessionManager(context: Context) {
             .remove(ROL)
             .apply()
         negocioActivoEstado.value = null
+        rolEstado.value = null
     }
 
     private companion object {

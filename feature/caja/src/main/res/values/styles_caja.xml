@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.Hotdog.Caja" parent="Theme.Hotdog" tools:targetApi="35">
-        <item name="android:statusBarColor">@color/brand_mustard</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
-    </style>
-</resources>

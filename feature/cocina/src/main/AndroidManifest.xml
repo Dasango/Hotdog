@@ -4,7 +4,7 @@
     <application android:theme="@style/Theme.Hotdog">
         <activity
             android:name=".CocinaActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Hotdog.Encabezado" />
     </application>
-
 </manifest>

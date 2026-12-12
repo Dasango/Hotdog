@@ -49,4 +49,5 @@
     <dimen name="estado_vacio_imagen">120dp</dimen>
     <dimen name="categoria_imagen">56dp</dimen>
     <dimen name="asa_ancho">40dp</dimen>
+    <dimen name="fila_alto">56dp</dimen>
 </resources>

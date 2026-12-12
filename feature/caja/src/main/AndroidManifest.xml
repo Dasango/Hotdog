@@ -3,9 +3,12 @@
 
     <application android:theme="@style/Theme.Hotdog">
         <activity
+            android:name=".MenuActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Hotdog.Encabezado" />
+        <activity
             android:name=".CajaActivity"
             android:exported="false"
-            android:theme="@style/Theme.Hotdog.Caja" />
+            android:theme="@style/Theme.Hotdog.Encabezado" />
     </application>
-
 </manifest>

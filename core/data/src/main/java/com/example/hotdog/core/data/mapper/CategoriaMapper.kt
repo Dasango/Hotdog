@@ -10,6 +10,7 @@ fun CategoriaEntity.toModel(): Categoria =
         negocioId = negocioId,
         nombre = nombre,
         orden = orden,
+        activo = activo,
     )
 
 fun Categoria.toEntity(): CategoriaEntity =
@@ -18,6 +19,7 @@ fun Categoria.toEntity(): CategoriaEntity =
         negocioId = negocioId,
         nombre = nombre,
         orden = orden,
+        activo = activo,
     )
 
 fun Categoria.toMap(): Map<String, Any?> =
@@ -26,6 +28,7 @@ fun Categoria.toMap(): Map<String, Any?> =
         "negocioId" to negocioId,
         "nombre" to nombre,
         "orden" to orden,
+        "activo" to activo,
     )
 
 fun DocumentSnapshot.toCategoria(): Categoria =
@@ -34,4 +37,5 @@ fun DocumentSnapshot.toCategoria(): Categoria =
         negocioId = getString("negocioId") ?: "",
         nombre = getString("nombre") ?: "",
         orden = (getLong("orden") ?: 0L).toInt(),
+        activo = getBoolean("activo") ?: true,
     )

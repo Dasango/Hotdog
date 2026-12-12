@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Keep brand light theme consistent until a dedicated dark palette is defined -->
     <style name="Base.Theme.Hotdog" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/brand_mustard</item>
         <item name="colorOnPrimary">@color/text_inverse</item>

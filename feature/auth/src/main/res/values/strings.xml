@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Iniciar sesión -->
     <string name="login_titulo">Iniciar sesión</string>
     <string name="login_nombre">Nombre de usuario</string>
     <string name="login_password">Contraseña</string>
@@ -19,7 +18,6 @@
     <string name="login_sin_cuenta">¿No tienes cuenta?</string>
     <string name="login_registrate">Regístrate aquí</string>
 
-    <!-- Registro -->
     <string name="registro_titulo">Crear cuenta</string>
     <string name="registro_nombre">Nombre de usuario</string>
     <string name="registro_password">Contraseña</string>
@@ -38,4 +36,5 @@
     <string name="registro_nombre_vacio">Ingresa un nombre de usuario</string>
     <string name="registro_password_vacio">Ingresa una contraseña</string>
     <string name="registro_confirmar_vacio">Confirma tu contraseña</string>
+    <string name="registro_password_corta">La contraseña debe tener al menos 6 caracteres</string>
 </resources>

@@ -138,16 +138,6 @@
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
                 android:text="@string/pruebas_login" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonQueHacer"
-                style="@style/Widget.Hotdog.Pruebas.Boton"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/pruebas_boton_alto"
-                android:layout_columnWeight="1"
-                android:layout_margin="@dimen/space_2xs"
-                android:text="@string/pruebas_que_hacer" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/botonInicio"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
@@ -156,16 +146,22 @@
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
                 android:text="@string/pruebas_inicio" />
-
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonCatalogo"
+                android:id="@+id/botonOnboarding"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/pruebas_boton_alto"
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
-                android:text="@string/pruebas_catalogo" />
-
+                android:text="@string/pruebas_onboarding" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonMenu"
+                style="@style/Widget.Hotdog.Pruebas.Boton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/pruebas_boton_alto"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/space_2xs"
+                android:text="@string/pruebas_menu" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/botonCaja"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
@@ -174,16 +170,6 @@
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
                 android:text="@string/pruebas_caja" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonPagos"
-                style="@style/Widget.Hotdog.Pruebas.Boton"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/pruebas_boton_alto"
-                android:layout_columnWeight="1"
-                android:layout_margin="@dimen/space_2xs"
-                android:text="@string/pruebas_pagos" />
-
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/botonCocina"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
@@ -192,24 +178,30 @@
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
                 android:text="@string/pruebas_cocina" />
-
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonStock"
+                android:id="@+id/botonProductos"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/pruebas_boton_alto"
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
-                android:text="@string/pruebas_stock" />
-
+                android:text="@string/pruebas_productos" />
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonMisNegocios"
+                android:id="@+id/botonInventario"
                 style="@style/Widget.Hotdog.Pruebas.Boton"
                 android:layout_width="0dp"
                 android:layout_height="@dimen/pruebas_boton_alto"
                 android:layout_columnWeight="1"
                 android:layout_margin="@dimen/space_2xs"
-                android:text="@string/pruebas_mis_negocios" />
+                android:text="@string/pruebas_inventario" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonVentas"
+                style="@style/Widget.Hotdog.Pruebas.Boton"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/pruebas_boton_alto"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/space_2xs"
+                android:text="@string/pruebas_ventas" />
         </GridLayout>
     </LinearLayout>
 </ScrollView>

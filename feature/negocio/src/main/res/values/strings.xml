@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="que_hacer_titulo">¿Qué quieres hacer?</string>
-    <string name="que_hacer_crear_negocio">Crear negocio</string>
-    <string name="que_hacer_unirse_con_codigo">Unirse con código</string>
+    <string name="onboarding_titulo">Mis negocios</string>
+    <string name="onboarding_en_construccion">Pantalla en construcción</string>
+    <string name="onboarding_sin_negocio">Pantalla en construcción</string>
 </resources>

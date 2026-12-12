@@ -6,4 +6,8 @@ data class Pago(
     val metodoPagoId: String,
     val montoCentavos: Long,
     val pagadoEn: Long,
+    val usuarioId: String = "",
+    val clienteId: String? = null,
+    val saldadoEn: Long? = null,
+    val saldadoMetodoPagoId: String? = null,
 )
