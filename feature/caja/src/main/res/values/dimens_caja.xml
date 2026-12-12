@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="caja_imagen_radio">20dp</dimen>
+    <dimen name="caja_burbuja_imagen">44dp</dimen>
+    <dimen name="caja_burbuja_insignia">22dp</dimen>
+    <dimen name="caja_categoria_imagen">56dp</dimen>
+    <dimen name="caja_linea_imagen">56dp</dimen>
+    <dimen name="caja_lista_espacio_inferior">104dp</dimen>
+    <dimen name="caja_asa_ancho">40dp</dimen>
+    <dimen name="caja_estado_vacio_imagen">120dp</dimen>
+</resources>

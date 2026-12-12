@@ -1,28 +1,254 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/brand_bg"
     android:fitsSystemWindows="true">
 
     <LinearLayout
-        android:id="@+id/raiz"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:id="@+id/encabezado"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/space_xl">
+        android:paddingStart="@dimen/space_xl"
+        android:paddingTop="@dimen/space_xl"
+        android:paddingEnd="@dimen/space_xl"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
+            android:id="@+id/textoTitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/caja_titulo"
-            android:textAppearance="@style/TextAppearance.Hotdog.SectionTitle" />
+            android:text="@string/caja_menu_titulo"
+            android:textAppearance="@style/TextAppearance.Hotdog.Titulo"
+            android:textSize="@dimen/text_greeting" />
 
         <TextView
+            android:id="@+id/textoSubtitulo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/space_md"
-            android:text="@string/caja_en_construccion"
-            android:textAppearance="@style/TextAppearance.Hotdog.Body" />
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/caja_menu_subtitulo"
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+            android:textColor="@color/text_secondary" />
     </LinearLayout>
-</FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/filaModo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/space_xl"
+        android:paddingTop="@dimen/space_md"
+        android:paddingEnd="@dimen/space_xl"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/caja_categorias"
+            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+            android:textStyle="bold" />
+
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/interruptorCategorias"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:thumbTint="@color/text_inverse"
+            app:trackTint="@color/surface_border" />
+    </LinearLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoBusqueda"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xl"
+        android:layout_marginTop="@dimen/space_sm"
+        android:layout_marginEnd="@dimen/space_xl"
+        app:boxBackgroundColor="@color/surface_search"
+        app:boxCornerRadiusBottomEnd="@dimen/radius_xl"
+        app:boxCornerRadiusBottomStart="@dimen/radius_xl"
+        app:boxCornerRadiusTopEnd="@dimen/radius_xl"
+        app:boxCornerRadiusTopStart="@dimen/radius_xl"
+        app:boxStrokeColor="@color/brand_mustard"
+        app:boxStrokeWidth="0dp"
+        app:boxStrokeWidthFocused="@dimen/stroke_hairline"
+        app:endIconMode="clear_text"
+        app:hintEnabled="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filaModo"
+        app:startIconDrawable="@drawable/ic_search"
+        app:startIconTint="@color/text_muted">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/inputBusqueda"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/caja_buscar"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingTop="@dimen/space_md"
+            android:paddingBottom="@dimen/space_md"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted"
+            android:textSize="@dimen/text_base" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/zonaScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_sm"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/caja_lista_espacio_inferior"
+        android:scrollbars="none"
+        app:layout_constraintBottom_toTopOf="@id/navegacionInferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/campoBusqueda">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaProductos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingStart="@dimen/space_base"
+                android:paddingEnd="@dimen/space_base"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:itemCount="6"
+                tools:listitem="@layout/item_producto_menu" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaCategorias"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_categoria_menu" />
+
+            <LinearLayout
+                android:id="@+id/vistaVacia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/space_2xl"
+                android:paddingTop="@dimen/space_2xl"
+                android:paddingEnd="@dimen/space_2xl"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="@dimen/caja_estado_vacio_imagen"
+                    android:layout_height="@dimen/caja_estado_vacio_imagen"
+                    android:contentDescription="@null"
+                    android:src="@drawable/icon_hotdog_sad" />
+
+                <TextView
+                    android:id="@+id/textoVacio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_base"
+                    android:gravity="center"
+                    android:text="@string/caja_sin_productos"
+                    android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo" />
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/burbujaCarrito"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_base"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/surface_page"
+        app:cardCornerRadius="@dimen/radius_pill"
+        app:cardElevation="12dp"
+        app:layout_constraintBottom_toTopOf="@id/navegacionInferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/surface_border"
+        app:strokeWidth="@dimen/stroke_hairline">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/space_sm">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imagenUltimoProducto"
+                android:layout_width="@dimen/caja_burbuja_imagen"
+                android:layout_height="@dimen/caja_burbuja_imagen"
+                android:background="@color/surface_search"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.Caja.Circulo"
+                tools:src="@drawable/ic_hotdog_art" />
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_md"
+                android:layout_marginEnd="@dimen/space_sm">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_margin="@dimen/space_sm"
+                    android:contentDescription="@string/caja_cd_carrito"
+                    android:src="@drawable/ic_caja_carrito" />
+
+                <TextView
+                    android:id="@+id/textoCantidadCarrito"
+                    android:layout_width="@dimen/caja_burbuja_insignia"
+                    android:layout_height="@dimen/caja_burbuja_insignia"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/bg_caja_insignia"
+                    android:gravity="center"
+                    android:textColor="@color/text_inverse"
+                    android:textSize="@dimen/text_sm"
+                    android:textStyle="bold"
+                    tools:text="3" />
+            </FrameLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navegacionInferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_white_95"
+        app:elevation="8dp"
+        app:itemActiveIndicatorStyle="@style/Widget.Hotdog.BottomNavIndicator"
+        app:itemIconTint="@color/bottom_nav_selector"
+        app:itemTextColor="@color/bottom_nav_selector"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/nav_caja" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
