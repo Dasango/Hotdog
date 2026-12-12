@@ -49,18 +49,11 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
         local.update { it.copy(busqueda = texto) }
     }
 
-    fun cambiarModo(categorias: Boolean) {
-        local.update { it.copy(modoCategorias = categorias) }
-    }
-
     fun alternarCategoria(categoriaId: String) {
         local.update { actual ->
-            val abiertas = if (categoriaId in actual.abiertas) {
-                actual.abiertas - categoriaId
-            } else {
-                actual.abiertas + categoriaId
-            }
-            actual.copy(abiertas = abiertas)
+            actual.copy(
+                categoriaSeleccionadaId = if (actual.categoriaSeleccionadaId == categoriaId) null else categoriaId,
+            )
         }
     }
 
@@ -97,8 +90,7 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
             } else {
                 CategoriaMenu(
                     categoria = categoria,
-                    productos = lista,
-                    abierta = texto.isNotEmpty() || categoria.id in estadoLocal.abiertas,
+                    seleccionada = categoria.id == estadoLocal.categoriaSeleccionadaId,
                 )
             }
         }
@@ -108,8 +100,10 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
         return CajaEstado(
             hayNegocio = hayNegocio,
             busqueda = estadoLocal.busqueda,
-            modoCategorias = estadoLocal.modoCategorias,
-            productos = menu.filter(coincide),
+            productos = menu.filter(coincide).filter { producto ->
+                estadoLocal.categoriaSeleccionadaId == null ||
+                    producto.categoriaId == estadoLocal.categoriaSeleccionadaId
+            },
             categorias = categoriasMenu,
             lineas = lineas,
             ultimoProducto = estadoLocal.ultimoProductoId?.let { porId[it] },

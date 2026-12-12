@@ -96,34 +96,19 @@
         </LinearLayout>
     </FrameLayout>
 
-    <LinearLayout
-        android:id="@+id/filaModo"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/listaCategorias"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/space_xl"
-        android:paddingTop="@dimen/space_md"
-        android:paddingEnd="@dimen/space_xl"
+        android:layout_marginTop="@dimen/space_sm"
+        android:background="@color/brand_bg"
+        android:clipToPadding="false"
+        android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tarjetaBusqueda">
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/caja_categorias"
-            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
-            android:textStyle="bold" />
-
-        <com.google.android.material.materialswitch.MaterialSwitch
-            android:id="@+id/interruptorCategorias"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:thumbTint="@color/text_inverse"
-            app:trackTint="@color/surface_border" />
-    </LinearLayout>
+        app:layout_constraintTop_toBottomOf="@id/tarjetaBusqueda"
+        tools:itemCount="4"
+        tools:listitem="@layout/item_categoria_menu" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/zonaScroll"
@@ -136,7 +121,7 @@
         app:layout_constraintBottom_toTopOf="@id/navegacionInferior"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/filaModo">
+        app:layout_constraintTop_toBottomOf="@id/listaCategorias">
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -154,16 +139,6 @@
                 app:spanCount="2"
                 tools:itemCount="6"
                 tools:listitem="@layout/item_producto_menu" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/listaCategorias"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:nestedScrollingEnabled="false"
-                android:visibility="gone"
-                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                tools:itemCount="3"
-                tools:listitem="@layout/item_categoria_menu" />
 
             <LinearLayout
                 android:id="@+id/vistaVacia"

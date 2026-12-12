@@ -14,6 +14,8 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.caja.databinding.ActivityCajaBinding
 import com.example.hotdog.feature.caja.databinding.SheetCarritoBinding
@@ -32,10 +34,7 @@ class CajaActivity : AppCompatActivity() {
     private val viewModel: CajaViewModel by viewModels()
 
     private val adaptadorProductos = ProductoMenuAdapter { viewModel.agregar(it) }
-    private val adaptadorCategorias = CategoriaMenuAdapter(
-        alTocarCabecera = { viewModel.alternarCategoria(it) },
-        alTocarProducto = { viewModel.agregar(it) },
-    )
+    private val adaptadorCategorias = CategoriaMenuAdapter { viewModel.alternarCategoria(it.categoria.id) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,6 +44,7 @@ class CajaActivity : AppCompatActivity() {
 
         binding.listaProductos.adapter = adaptadorProductos
         binding.listaCategorias.adapter = adaptadorCategorias
+        binding.listaCategorias.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
         binding.imagenUltimoProducto.setImageResource(DesignR.drawable.ic_hotdog_art)
         binding.tarjetaBusqueda.post { alturaTarjetaBusqueda = binding.tarjetaBusqueda.height }
         binding.zonaScroll.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
@@ -53,9 +53,6 @@ class CajaActivity : AppCompatActivity() {
             else if (dy < -4 && !busquedaVisible) mostrarBusqueda(true)
         }
 
-        binding.interruptorCategorias.setOnCheckedChangeListener { _, activo ->
-            viewModel.cambiarModo(activo)
-        }
         binding.inputBusqueda.doAfterTextChanged { viewModel.buscar(it?.toString().orEmpty()) }
         binding.campoBusqueda.setOnClickListener { abrirTeclado() }
         binding.botonLupa.setOnClickListener { abrirTeclado() }
@@ -119,15 +116,11 @@ class CajaActivity : AppCompatActivity() {
     }
 
     private fun mostrar(estado: CajaEstado) {
-        if (binding.interruptorCategorias.isChecked != estado.modoCategorias) {
-            binding.interruptorCategorias.isChecked = estado.modoCategorias
-        }
         adaptadorProductos.submitList(estado.productos)
         adaptadorCategorias.submitList(estado.categorias)
 
-        val sinContenido = if (estado.modoCategorias) estado.categorias.isEmpty() else estado.productos.isEmpty()
-        binding.listaProductos.isVisible = !estado.modoCategorias
-        binding.listaCategorias.isVisible = estado.modoCategorias
+        val sinContenido = estado.productos.isEmpty()
+        binding.listaProductos.isVisible = !sinContenido
         binding.vistaVacia.isVisible = sinContenido
         binding.textoVacio.setText(
             when {
