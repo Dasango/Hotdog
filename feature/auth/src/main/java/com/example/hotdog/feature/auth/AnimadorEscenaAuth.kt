@@ -1,9 +1,7 @@
 package com.example.hotdog.feature.auth
 
-import android.app.Activity
 import android.view.animation.OvershootInterpolator
 import android.view.animation.PathInterpolator
-import android.view.inputmethod.InputMethodManager
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isInvisible
@@ -34,7 +32,6 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
     fun abrir(animar: Boolean, desdeArrastre: Boolean = false) {
         val desplazamientoInicial = if (desdeArrastre) tarjeta.translationY else tarjeta.height.toFloat()
         cancelarAnimaciones()
-        binding.fondoCerrar.isVisible = true
         if (!animar) {
             bienvenida.alpha = 0f
             bienvenida.isInvisible = true
@@ -81,10 +78,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setInterpolator(OvershootInterpolator(1.2f))
     }
 
-    fun cerrar(activity: Activity) {
+    fun cerrar() {
         cancelarAnimaciones()
-        ocultarTeclado(activity)
-        binding.fondoCerrar.isVisible = false
         tarjeta.animate()
             .translationY(tarjeta.height.toFloat())
             .setStartDelay(0)
@@ -111,25 +106,9 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .withEndAction(null)
     }
 
-    fun iniciarArrastre(activity: Activity) {
+    fun progreso(avance: Float) {
         cancelarAnimaciones()
-        ocultarTeclado(activity)
-        binding.fondoCerrar.isVisible = true
         bienvenida.isVisible = true
-        tarjeta.isVisible = true
-        seguirArrastre(tarjeta.translationY)
-    }
-
-    fun prepararArrastreDesdeBienvenida() {
-        if (tarjeta.isVisible && tarjeta.translationY == 0f) return
-        tarjeta.translationY = tarjeta.height.toFloat()
-    }
-
-    fun seguirArrastre(desplazamiento: Float) {
-        val alto = altoTarjeta()
-        val y = desplazamiento.coerceIn(0f, alto)
-        val avance = 1f - y / alto
-        tarjeta.translationY = y
         bienvenida.alpha = 1f - avance
         binding.textoSaludo.alpha = avance
         binding.textoSaludo.translationY = -dp(24) * (1f - avance)
@@ -138,17 +117,6 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
         binding.imgHotdog.scaleX = escala
         binding.imgHotdog.scaleY = escala
     }
-
-    fun ocultarTeclado(activity: Activity) {
-        activity.getSystemService(InputMethodManager::class.java)
-            ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
-        activity.currentFocus?.clearFocus()
-    }
-
-    val desplazamientoTarjeta: Float
-        get() = tarjeta.translationY
-
-    fun altoTarjeta(): Float = tarjeta.height.toFloat().coerceAtLeast(1f)
 
     private fun cancelarAnimaciones() {
         bienvenida.animate().cancel()

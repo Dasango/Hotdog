@@ -10,6 +10,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.hotdog.core.designsystem.ArrastreTarjeta
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.auth.databinding.ActivityLoginBinding
 import kotlinx.coroutines.launch
@@ -18,6 +19,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private lateinit var animador: AnimadorEscenaAuth
+    private lateinit var arrastre: ArrastreTarjeta
     private val viewModel: LoginViewModel by viewModels()
     private val registroViewModel: RegistroViewModel by viewModels()
 
@@ -40,15 +42,18 @@ class LoginActivity : AppCompatActivity() {
 
         animador = AnimadorEscenaAuth(binding)
         animador.ajustarInsets()
-        ArrastreTarjetaAuth(
+        arrastre = ArrastreTarjeta(
             activity = this,
-            binding = binding,
-            animador = animador,
-            estaAbierto = { formularioAbierto },
+            tarjeta = tarjeta.root,
+            asa = tarjeta.asa.root,
+            fondo = binding.fondoCerrar.root,
+            zonaApertura = bienvenida.root,
             puedeAbrir = { bienvenida.botonAbrir.isEnabled },
             alEmpezarApertura = { marcarAbierto(registro = false) },
+            alProgreso = { animador.progreso(it) },
+            alAbrir = { animador.abrir(animar = true, desdeArrastre = true) },
             alCerrar = { cerrarFormulario() },
-        ).configurar()
+        )
         onBackPressedDispatcher.addCallback(this, cerrarAlRetroceder)
 
         configurarBotones()
@@ -75,7 +80,6 @@ class LoginActivity : AppCompatActivity() {
     private fun configurarBotones() {
         bienvenida.botonAbrir.setOnClickListener { abrirFormulario(registro = false) }
         bienvenida.botonRegistrarse.setOnClickListener { abrirFormulario(registro = true) }
-        binding.fondoCerrar.setOnClickListener { cerrarFormulario() }
 
         formLogin.botonEntrar.setOnClickListener {
             viewModel.entrar(
@@ -112,6 +116,7 @@ class LoginActivity : AppCompatActivity() {
         formularioAbierto = true
         modoRegistro = registro
         cerrarAlRetroceder.isEnabled = true
+        arrastre.marcarAbierta()
         actualizarModo()
         actualizarBienvenida(viewModel.estado.value.cargando)
     }
@@ -119,8 +124,9 @@ class LoginActivity : AppCompatActivity() {
     private fun cerrarFormulario() {
         formularioAbierto = false
         cerrarAlRetroceder.isEnabled = false
+        arrastre.marcarCerrada()
         actualizarBienvenida(viewModel.estado.value.cargando)
-        animador.cerrar(this)
+        animador.cerrar()
     }
 
     private fun actualizarModo() {
