@@ -171,66 +171,46 @@
         </FrameLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <com.google.android.material.card.MaterialCardView
+    <FrameLayout
         android:id="@+id/burbujaCarrito"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_marginEnd="@dimen/space_base"
         android:layout_marginBottom="@dimen/space_base"
         android:clickable="true"
         android:focusable="true"
-        app:cardBackgroundColor="@color/surface_page"
-        app:cardCornerRadius="@dimen/radius_pill"
-        app:cardElevation="12dp"
         app:layout_constraintBottom_toTopOf="@id/navegacionInferior"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:strokeColor="@color/surface_border"
-        app:strokeWidth="@dimen/stroke_hairline">
+        app:layout_constraintEnd_toEndOf="parent">
 
-        <LinearLayout
+        <FrameLayout
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="bottom|start"
+            android:background="@drawable/bg_caja_carrito_circulo">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/caja_cd_carrito"
+                android:src="@drawable/ic_caja_carrito"
+                app:tint="@color/text_inverse" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/textoCantidadCarrito"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="@dimen/space_sm">
-
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/imagenUltimoProducto"
-                android:layout_width="@dimen/caja_burbuja_imagen"
-                android:layout_height="@dimen/caja_burbuja_imagen"
-                android:background="@color/surface_search"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/ShapeAppearance.Caja.Circulo"
-                tools:src="@drawable/ic_hotdog_art" />
-
-            <FrameLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/space_md"
-                android:layout_marginEnd="@dimen/space_sm">
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_margin="@dimen/space_sm"
-                    android:contentDescription="@string/caja_cd_carrito"
-                    android:src="@drawable/ic_caja_carrito" />
-
-                <TextView
-                    android:id="@+id/textoCantidadCarrito"
-                    android:layout_width="@dimen/caja_burbuja_insignia"
-                    android:layout_height="@dimen/caja_burbuja_insignia"
-                    android:layout_gravity="top|end"
-                    android:background="@drawable/bg_caja_insignia"
-                    android:gravity="center"
-                    android:textColor="@color/text_inverse"
-                    android:textSize="@dimen/text_sm"
-                    android:textStyle="bold"
-                    tools:text="3" />
-            </FrameLayout>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+            android:layout_gravity="top|end"
+            android:background="@drawable/bg_caja_carrito_insignia"
+            android:gravity="center"
+            android:minWidth="28dp"
+            android:minHeight="28dp"
+            android:textColor="@color/brand_mustard"
+            android:textSize="@dimen/text_sm"
+            android:textStyle="bold"
+            tools:text="3" />
+    </FrameLayout>
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/navegacionInferior"

@@ -48,7 +48,6 @@ class CajaActivity : AppCompatActivity() {
         binding.listaProductos.adapter = adaptadorProductos
         binding.listaCategorias.adapter = adaptadorCategorias
         binding.listaCategorias.layoutManager = LinearLayoutManager(this, RecyclerView.HORIZONTAL, false)
-        binding.imagenUltimoProducto.setImageResource(DesignR.drawable.ic_hotdog_art)
         binding.tarjetaBusqueda.post { alturaTarjetaBusqueda = binding.tarjetaBusqueda.height }
         binding.zonaScroll.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
             val dy = scrollY - oldScrollY
