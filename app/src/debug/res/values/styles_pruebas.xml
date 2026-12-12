@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="pruebas_boton_alto">40dp</dimen>
+
+    <style name="Widget.Hotdog.Pruebas.Boton" parent="Widget.Hotdog.Button.Primario">
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">@dimen/space_xs</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+    </style>
+</resources>

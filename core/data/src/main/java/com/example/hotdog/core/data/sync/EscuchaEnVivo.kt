@@ -30,7 +30,7 @@ class EscuchaEnVivo(
         if (negocioId == negocioActual) return
         detener()
         negocioActual = negocioId
-        if (negocioId != null) {
+        if (negocioId != null && !negocioId.startsWith(PREFIJO_LOCAL)) {
             tarea = scope.launch { iniciar(negocioId) }
         }
     }
@@ -77,5 +77,9 @@ class EscuchaEnVivo(
                 runCatching { negocioRepository.sincronizar(negocioId) }
             }
         }
+    }
+
+    companion object {
+        const val PREFIJO_LOCAL = "local-"
     }
 }
