@@ -22,37 +22,35 @@
     <LinearLayout
         android:id="@+id/contenedorCantidad"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/space_2xl"
         android:layout_marginEnd="@dimen/space_xs"
         android:layout_marginBottom="@dimen/space_xs"
         android:background="@drawable/bg_caja_stepper"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="@id/imagenProducto"
         app:layout_constraintEnd_toEndOf="@id/imagenProducto">
 
         <TextView
             android:id="@+id/textoMenos"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/space_2xl"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:paddingStart="@dimen/space_sm"
-            android:paddingTop="@dimen/space_xs"
-            android:paddingEnd="@dimen/space_xs"
-            android:paddingBottom="@dimen/space_xs"
+            android:includeFontPadding="false"
             android:text="−"
             android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_base"
+            android:textSize="@dimen/text_modal_title"
             android:textStyle="bold"
             android:visibility="gone"
-            tools:text="−"
             tools:visibility="visible" />
 
         <TextView
             android:id="@+id/textoCantidadProducto"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:gravity="center"
+            android:includeFontPadding="false"
+            android:minWidth="@dimen/space_lg"
             android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
             android:textColor="@color/text_primary"
             android:textStyle="bold"
@@ -62,16 +60,13 @@
 
         <TextView
             android:id="@+id/textoMas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/space_2xl"
+            android:layout_height="match_parent"
             android:gravity="center"
-            android:paddingStart="@dimen/space_xs"
-            android:paddingTop="@dimen/space_xs"
-            android:paddingEnd="@dimen/space_sm"
-            android:paddingBottom="@dimen/space_xs"
+            android:includeFontPadding="false"
             android:text="+"
             android:textColor="@color/text_primary"
-            android:textSize="@dimen/text_base"
+            android:textSize="@dimen/text_modal_title"
             android:textStyle="bold" />
     </LinearLayout>
 
