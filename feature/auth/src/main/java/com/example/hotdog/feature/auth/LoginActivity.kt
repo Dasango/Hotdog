@@ -71,7 +71,14 @@ class LoginActivity : AppCompatActivity() {
                 formRegistro.inputNombreRegistro.text.toString(),
                 formRegistro.inputPasswordRegistro.text.toString(),
                 formRegistro.inputConfirmarRegistro.text.toString(),
+                formRegistro.checkTerminos.isChecked,
             )
+        }
+
+        formLogin.textoRegistrarse.setOnClickListener { abrirFormulario(animar = true, registro = true) }
+        formRegistro.textoVolver.setOnClickListener { abrirFormulario(animar = true, registro = false) }
+        formRegistro.checkTerminos.setOnCheckedChangeListener { _, checked ->
+            if (checked) formRegistro.checkTerminos.error = null
         }
     }
 
@@ -125,6 +132,7 @@ class LoginActivity : AppCompatActivity() {
         formRegistro.campoNombreRegistro.error = estado.errorNombre?.let { getString(it) }
         formRegistro.campoPasswordRegistro.error = estado.errorPassword?.let { getString(it) }
         formRegistro.campoConfirmarRegistro.error = estado.errorConfirmar?.let { getString(it) }
+        formRegistro.checkTerminos.error = estado.errorTerminos?.let { getString(it) }
         if (estado.listo) {
             abrirSiguientePantalla(tieneNegocios = false)
         }

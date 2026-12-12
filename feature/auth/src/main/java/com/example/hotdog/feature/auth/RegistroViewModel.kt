@@ -14,7 +14,11 @@ class RegistroViewModel(application: Application) : AndroidViewModel(application
     private val _estado = MutableLiveData(RegistroEstado())
     val estado: LiveData<RegistroEstado> = _estado
 
-    fun registrar(nombre: String, password: String, confirmar: String) {
+    fun registrar(nombre: String, password: String, confirmar: String, aceptaTerminos: Boolean) {
+        if (!aceptaTerminos) {
+            _estado.value = RegistroEstado(errorTerminos = R.string.registro_terminos_requerido)
+            return
+        }
         val nombreLimpio = nombre.trim()
         if (nombreLimpio.isEmpty() || password.isEmpty() || confirmar.isEmpty()) {
             _estado.value = RegistroEstado(

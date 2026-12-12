@@ -5,38 +5,85 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/campoNombre"
-        style="@style/Widget.Hotdog.Auth.TextInputLayout"
+    <!-- Frase de entrada -->
+    <TextView
+        android:id="@+id/textoSubtitulo"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/login_nombre">
+        android:gravity="start"
+        android:text="@string/login_subtitulo"
+        android:textColor="@color/text_primary"
+        android:textSize="15sp" />
+
+    <!-- Nombre: placeholder dentro del contorno, sin crecer -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoNombre"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_base"
+        app:boxBackgroundColor="@android:color/transparent"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="#9E9E9E"
+        app:boxStrokeWidth="1dp"
+        app:boxStrokeWidthFocused="1dp"
+        app:hintEnabled="false">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputNombre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/login_nombre"
             android:inputType="text"
             android:maxLines="1"
-            android:textColor="@color/text_primary" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="#9E9E9E" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <!-- Contraseña: placeholder dentro del contorno, sin crecer -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/campoPassword"
-        style="@style/Widget.Hotdog.Auth.TextInputLayout.Password"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/space_md"
-        android:hint="@string/login_password">
+        app:boxBackgroundColor="@android:color/transparent"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:boxStrokeColor="#9E9E9E"
+        app:boxStrokeWidth="1dp"
+        app:boxStrokeWidthFocused="1dp"
+        app:endIconMode="password_toggle"
+        app:hintEnabled="false">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/inputPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:hint="@string/login_password"
             android:inputType="textPassword"
             android:maxLines="1"
-            android:textColor="@color/text_primary" />
+            android:textColor="@color/text_primary"
+            android:textColorHint="#9E9E9E" />
     </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- ¿Olvidaste tu contraseña? -->
+    <TextView
+        android:id="@+id/textoOlvidePassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:gravity="end"
+        android:padding="6dp"
+        android:text="@string/login_olvide_password"
+        android:textColor="@color/brand_mustard"
+        android:textSize="13sp"
+        android:textStyle="bold" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/botonEntrar"
@@ -49,4 +96,31 @@
         android:textStyle="bold"
         app:backgroundTint="@color/brand_mustard"
         app:cornerRadius="27dp" />
+
+    <!-- ¿No tienes cuenta? Regístrate aquí -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/login_sin_cuenta"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/textoRegistrarse"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:padding="6dp"
+            android:text="@string/login_registrate"
+            android:textColor="@color/brand_mustard"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 </LinearLayout>
