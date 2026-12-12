@@ -4,7 +4,8 @@
     <application android:theme="@style/Theme.Hotdog">
         <activity
             android:name=".CajaActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.Hotdog.Caja" />
     </application>
 
 </manifest>
