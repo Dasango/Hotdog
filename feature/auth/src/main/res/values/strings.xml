@@ -16,6 +16,7 @@
     <string name="login_hecho_con_amor">Hecho con &lt;3</string>
     <string name="login_subtitulo">Ingresa para continuar</string>
     <string name="login_olvide_password">¿Olvidaste tu contraseña?</string>
+    <string name="login_olvide_password_toast">lol jaja</string>
     <string name="login_sin_cuenta">¿No tienes cuenta?</string>
     <string name="login_registrate">Regístrate aquí</string>
 
@@ -27,9 +28,10 @@
     <string name="registro_registrar">Registrarme</string>
     <string name="registro_saludo">Hola,\nun gusto conocerte</string>
     <string name="registro_subtitulo">Regístrate para continuar</string>
-    <string name="registro_terminos">Ya he leído los términos y condiciones</string>
+    <string name="registro_terminos">No hay jaja</string>
     <string name="registro_terminos_requerido">Debes aceptar los términos y condiciones</string>
-    <string name="registro_volver">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="registro_volver_link">Inicia sesión</string>
+    <string name="registro_sin_cuenta">¿Ya tienes cuenta?</string>
     <string name="registro_nombre_ocupado">Ese nombre ya está registrado</string>
     <string name="registro_no_coinciden">Las contraseñas no coinciden</string>
 </resources>
