@@ -28,7 +28,9 @@
     <string name="registro_registrar">Registrarme</string>
     <string name="registro_saludo">Hola,\nun gusto conocerte</string>
     <string name="registro_subtitulo">Regístrate para continuar</string>
-    <string name="registro_terminos">No hay jaja</string>
+    <string name="registro_terminos">Ya he leído los</string>
+    <string name="registro_terminos_enlace"><u>Términos y condiciones</u></string>
+    <string name="registro_terminos_toast">No hay jaja</string>
     <string name="registro_terminos_requerido">Debes aceptar los términos y condiciones</string>
     <string name="registro_volver_link">Inicia sesión</string>
     <string name="registro_sin_cuenta">¿Ya tienes cuenta?</string>

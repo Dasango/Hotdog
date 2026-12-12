@@ -81,6 +81,9 @@ class LoginActivity : AppCompatActivity() {
             Toast.makeText(this, getString(R.string.login_olvide_password_toast), Toast.LENGTH_SHORT).show()
         }
         formRegistro.textoVolver.setOnClickListener { abrirFormulario(animar = true, registro = false) }
+        formRegistro.textoTerminosEnlace.setOnClickListener {
+            Toast.makeText(this, getString(R.string.registro_terminos_toast), Toast.LENGTH_SHORT).show()
+        }
         formRegistro.checkTerminos.setOnCheckedChangeListener { _, checked ->
             if (checked) formRegistro.checkTerminos.error = null
         }

@@ -120,8 +120,18 @@
             android:layout_marginStart="@dimen/space_xs"
             android:text="@string/registro_terminos"
             android:textColor="@color/brand_rust"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/textoTerminosEnlace"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:background="?attr/selectableItemBackground"
+            android:text="@string/registro_terminos_enlace"
+            android:textColor="@color/brand_rust"
             android:textSize="13sp"
-            app:textDecoration="underline" />
+            android:textStyle="bold" />
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
