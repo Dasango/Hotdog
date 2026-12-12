@@ -31,7 +31,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
         }
     }
 
-    fun abrir(animar: Boolean) {
+    fun abrir(animar: Boolean, desdeArrastre: Boolean = false) {
+        val desplazamientoInicial = if (desdeArrastre) tarjeta.translationY else tarjeta.height.toFloat()
         cancelarAnimaciones()
         binding.fondoCerrar.isVisible = true
         if (!animar) {
@@ -53,7 +54,7 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setDuration(DURACION / 3)
             .withEndAction { bienvenida.isInvisible = true }
 
-        tarjeta.translationY = tarjeta.height.toFloat()
+        tarjeta.translationY = desplazamientoInicial
         tarjeta.isVisible = true
         tarjeta.animate()
             .translationY(0f)
@@ -62,7 +63,9 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setInterpolator(PathInterpolator(0.05f, 0.7f, 0.1f, 1f))
             .withEndAction(null)
 
-        binding.textoSaludo.translationY = -dp(24)
+        if (!desdeArrastre) {
+            binding.textoSaludo.translationY = -dp(24)
+        }
         binding.textoSaludo.animate()
             .alpha(1f)
             .translationY(0f)
@@ -80,11 +83,8 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
 
     fun cerrar(activity: Activity) {
         cancelarAnimaciones()
+        ocultarTeclado(activity)
         binding.fondoCerrar.isVisible = false
-        activity.getSystemService(InputMethodManager::class.java)
-            ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
-        activity.currentFocus?.clearFocus()
-
         tarjeta.animate()
             .translationY(tarjeta.height.toFloat())
             .setStartDelay(0)
@@ -110,6 +110,45 @@ class AnimadorEscenaAuth(private val binding: ActivityLoginBinding) {
             .setDuration(DURACION / 2)
             .withEndAction(null)
     }
+
+    fun iniciarArrastre(activity: Activity) {
+        cancelarAnimaciones()
+        ocultarTeclado(activity)
+        binding.fondoCerrar.isVisible = true
+        bienvenida.isVisible = true
+        tarjeta.isVisible = true
+        seguirArrastre(tarjeta.translationY)
+    }
+
+    fun prepararArrastreDesdeBienvenida() {
+        if (tarjeta.isVisible && tarjeta.translationY == 0f) return
+        tarjeta.translationY = tarjeta.height.toFloat()
+    }
+
+    fun seguirArrastre(desplazamiento: Float) {
+        val alto = altoTarjeta()
+        val y = desplazamiento.coerceIn(0f, alto)
+        val avance = 1f - y / alto
+        tarjeta.translationY = y
+        bienvenida.alpha = 1f - avance
+        binding.textoSaludo.alpha = avance
+        binding.textoSaludo.translationY = -dp(24) * (1f - avance)
+        binding.imgHotdog.translationY = dp(DESPLAZAMIENTO_HOTDOG_DP) * avance
+        val escala = 1f + (ESCALA_GRANDE - 1f) * avance
+        binding.imgHotdog.scaleX = escala
+        binding.imgHotdog.scaleY = escala
+    }
+
+    fun ocultarTeclado(activity: Activity) {
+        activity.getSystemService(InputMethodManager::class.java)
+            ?.hideSoftInputFromWindow(binding.raiz.windowToken, 0)
+        activity.currentFocus?.clearFocus()
+    }
+
+    val desplazamientoTarjeta: Float
+        get() = tarjeta.translationY
+
+    fun altoTarjeta(): Float = tarjeta.height.toFloat().coerceAtLeast(1f)
 
     private fun cancelarAnimaciones() {
         bienvenida.animate().cancel()

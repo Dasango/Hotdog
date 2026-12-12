@@ -10,12 +10,9 @@
     android:paddingEnd="@dimen/space_xl"
     android:paddingBottom="@dimen/space_xl">
 
-    <View
+    <include
         android:id="@+id/asa"
-        android:layout_width="@dimen/asa_ancho"
-        android:layout_height="@dimen/space_xs"
-        android:layout_gravity="center_horizontal"
-        android:background="@drawable/bg_asa" />
+        layout="@layout/include_asa" />
 
     <TextView
         android:id="@+id/tituloTarjeta"

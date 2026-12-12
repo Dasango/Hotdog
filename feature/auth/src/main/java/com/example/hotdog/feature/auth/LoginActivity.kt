@@ -40,6 +40,15 @@ class LoginActivity : AppCompatActivity() {
 
         animador = AnimadorEscenaAuth(binding)
         animador.ajustarInsets()
+        ArrastreTarjetaAuth(
+            activity = this,
+            binding = binding,
+            animador = animador,
+            estaAbierto = { formularioAbierto },
+            puedeAbrir = { bienvenida.botonAbrir.isEnabled },
+            alEmpezarApertura = { marcarAbierto(registro = false) },
+            alCerrar = { cerrarFormulario() },
+        ).configurar()
         onBackPressedDispatcher.addCallback(this, cerrarAlRetroceder)
 
         configurarBotones()
@@ -95,12 +104,16 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun abrirFormulario(animar: Boolean = true, registro: Boolean = modoRegistro) {
+        marcarAbierto(registro)
+        animador.abrir(animar)
+    }
+
+    private fun marcarAbierto(registro: Boolean) {
         formularioAbierto = true
         modoRegistro = registro
         cerrarAlRetroceder.isEnabled = true
         actualizarModo()
         actualizarBienvenida(viewModel.estado.value.cargando)
-        animador.abrir(animar)
     }
 
     private fun cerrarFormulario() {

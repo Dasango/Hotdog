@@ -189,7 +189,7 @@ contenido.botonGuardar.setOnClickListener { tarjeta.dismiss() }
 tarjeta.show()
 ```
 
-Regla del asa: **toda tarjeta que se puede arrastrar para cerrar (`TarjetaInferior`) lleva asa**, ya viene puesta. La tarjeta de Login y Registro no lleva porque es parte de la pantalla y no se arrastra.
+Regla del asa: **toda tarjeta que se puede arrastrar lleva asa**, ya viene puesta. La asa es un include reutilizable, `@layout/include_asa`, que usan `TarjetaInferior` y la tarjeta de Login y Registro (`include_tarjeta_auth`). En Login y Registro, arrastrar la tarjeta hacia abajo la cierra y vuelve a la bienvenida, y arrastrar hacia arriba desde la bienvenida abre el login siguiendo la animación de `AnimadorEscenaAuth`.
 
 **Fila de opción** (opción tocable de una lista, con flecha):
 
