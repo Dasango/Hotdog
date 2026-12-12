@@ -71,6 +71,25 @@ class CajaViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun restar(producto: Producto) {
+        local.update { actual ->
+            val lineas = actual.lineas.mapNotNull { linea ->
+                if (linea.productoId == producto.id) {
+                    val nuevaCantidad = linea.cantidad - 1
+                    if (nuevaCantidad > 0) linea.copy(cantidad = nuevaCantidad) else null
+                } else {
+                    linea
+                }
+            }
+            val ultimo = if (lineas.any { it.productoId == producto.id }) {
+                producto.id
+            } else {
+                lineas.lastOrNull()?.productoId ?: actual.ultimoProductoId
+            }
+            actual.copy(lineas = lineas, ultimoProductoId = ultimo)
+        }
+    }
+
     private fun construir(
         menu: List<Producto>,
         categorias: List<Categoria>,

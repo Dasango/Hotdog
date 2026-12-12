@@ -33,7 +33,10 @@ class CajaActivity : AppCompatActivity() {
     private var generacionBusqueda = 0
     private val viewModel: CajaViewModel by viewModels()
 
-    private val adaptadorProductos = ProductoMenuAdapter { viewModel.agregar(it) }
+    private val adaptadorProductos = ProductoMenuAdapter(
+        alAgregar = { viewModel.agregar(it) },
+        alQuitar = { viewModel.restar(it) },
+    )
     private val adaptadorCategorias = CategoriaMenuAdapter { viewModel.alternarCategoria(it.categoria.id) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -116,7 +119,8 @@ class CajaActivity : AppCompatActivity() {
     }
 
     private fun mostrar(estado: CajaEstado) {
-        adaptadorProductos.submitList(estado.productos)
+        val cantidades = estado.lineas.associate { it.producto.id to it.cantidad }
+        adaptadorProductos.submitList(estado.productos.map { ProductoMenuUi(it, cantidades[it.id] ?: 0) })
         adaptadorCategorias.submitList(estado.categorias)
 
         val sinContenido = estado.productos.isEmpty()
