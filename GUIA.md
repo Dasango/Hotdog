@@ -126,7 +126,7 @@ También están `Compartir.pdf(contexto, nombre, titulo, lineas, imagenes)`, `Co
 
 ### La base de datos
 
-- **Nada se borra.** Negocios, miembros, productos, categorías, ítems de stock, clientes, mesas, métodos de pago, ingredientes y compras tienen `activo`; "borrar" en una pantalla es `desactivar...`. Los pedidos se anulan (`EstadoOrden.ANULADA`) y un producto quitado de un pedido queda `EstadoItem.ANULADO`.
+- **Nada se borra.** Negocios, miembros, productos, categorías, ítems de stock, clientes, mesas (solo queda en la base y en los datos de prueba; no hay pantallas de mesas), métodos de pago, ingredientes y compras tienen `activo`; "borrar" en una pantalla es `desactivar...`. Los pedidos se anulan (`EstadoOrden.ANULADA`) y un producto quitado de un pedido queda `EstadoItem.ANULADO`.
 - **Cliente**: nombre, teléfono opcional, `creadoPor` (usuario). Solo clientes regulares, para fiar o regalar. Repositorio: `clienteRepository`.
 - **Métodos de pago**: además de los del negocio existen `MetodoPagoEspecial.FIADO` y `REGALO`. Un fiado parcial se guarda como dos pagos (lo pagado con su método y el resto como Fiado). El fiado queda pendiente hasta que `ordenRepository.saldarFiado(pagoId, metodoPagoId)` lo marca con `saldadoEn`. Pago y pedido guardan `clienteId`, y el pago guarda qué `usuarioId` lo registró.
 - **Cobrar**: `cobrarOrden(ordenId, metodoPagoId, clienteId, montoFiadoCentavos)` registra los pagos y descuenta el stock. La venta nunca se bloquea por falta de stock: la cantidad puede quedar negativa.
@@ -141,7 +141,7 @@ Cuando corres la app desde Android Studio aparecen **dos íconos** en el teléfo
 
 Hotdog Pruebas tiene:
 
-1. **Cargar datos de prueba**: crea en Firebase el negocio "Hotdog de Prueba" con categorías, productos, inventario, mesas, métodos de pago y algunos pedidos. Se puede tocar varias veces: deja todo como al inicio.
+1. **Cargar datos de prueba**: crea en Firebase el negocio "Hotdog de Prueba" con categorías, productos, inventario, mesas (solo datos de prueba), métodos de pago y algunos pedidos. Se puede tocar varias veces: deja todo como al inicio.
 2. **Sesiones de prueba**: entras con un usuario de prueba directo en ese negocio.
 
    | Botón | Usuario | Contraseña | Rol |
@@ -150,7 +150,7 @@ Hotdog Pruebas tiene:
    | Sesión de prueba: trabajador | `trabajador_prueba` | `prueba123` | trabajador |
    | Sesión de prueba: trabajador 2 | `trabajador2_prueba` | `prueba123` | trabajador |
 
-   El **dueño** puede todo. El **trabajador** usa las pantallas de operación (productos, caja, pagos, cocina, inventario y mis negocios), pero solo el dueño edita productos y categorías, crea o ajusta el inventario, hace devoluciones, maneja el equipo y las invitaciones, y cambia los ajustes del negocio.
+   El **dueño** puede todo. El **trabajador** usa el *Modo trabajo* (Menú, Caja, Cocina y Ajustes) y Mis negocios. El *Modo gestión* (Productos, Inventario y Ventas y pagos) es exclusivo del dueño, igual que Equipo, las invitaciones, Clientes y el botón Gestión de Ajustes.
 3. **Crear código de invitación (trabajador)**: genera un código `HD-XXXX` del negocio de prueba, para probar "Unirse con código" con un usuario nuevo.
 4. **Crear pedido de prueba**: guarda un pedido nuevo con la sesión actual. Sirve para ver cómo aparece solo en otro teléfono.
 5. **Un botón por pantalla**: abre la pantalla directamente, sin pasar por el login ni por las pantallas de los demás.

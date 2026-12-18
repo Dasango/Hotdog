@@ -127,6 +127,7 @@ Zona administrativa exclusiva del dueño, con una barra de navegación propia y 
 | :--- | :--- | :--- | :--- |
 | **Auth** | Pantalla | Inicio de la app | `feature/auth` (`LoginActivity`) |
 | **Login / Registro** | Tarjetas | Auth | `feature/auth` (tarjetas con asa y `ArrastreTarjeta` de `designsystem`) |
+| **Inicio** | Pantalla sin interfaz, solo decide | Después del login: abre Menú si hay un último negocio válido, si no abre Mis negocios | `feature/inicio` (`InicioActivity`) |
 | **Onboarding (Mis negocios)** | Pantalla dinámica | Sin negocio o Cambiar de negocio | `feature/onboarding` (`OnboardingActivity`) |
 | **Modo Trabajo** | Pantalla con 4 pestañas | Menú, Caja, Cocina y Ajustes | Sin contenedor. `feature/menu`, `feature/caja`, `feature/cocina` y `feature/ajustes` |
 | **Modo Gestión** | Pantalla con 4 pestañas | Productos, Inventario, Ventas y pagos y Ajustes | Sin contenedor. `feature/productos`, `feature/inventario`, `feature/ventas` y `feature/ajustes` |
@@ -332,7 +333,7 @@ Nueva tabla de clientes habituales.
 - Se permite dividir un pedido en varios pagos con diferentes métodos y montos.
 - Los regalos pueden tener un cliente asociado, pero no es obligatorio.
 
-> **Importante:** Revisar la tabla de pagos existente para confirmar que permite guardar varios pagos por orden, cada uno con su método y monto.
+> La tabla `pagos` ya permite varios pagos por orden, cada uno con su método y monto. Un fiado parcial se guarda como dos pagos.
 
 ### 9.3. Ingredientes por Producto
 Nueva relación entre productos e ítems de inventario.
