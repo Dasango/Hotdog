@@ -7,6 +7,7 @@ import com.example.hotdog.core.model.Rol
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -100,18 +101,20 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
                     cargando = true,
                 )
             )
-            val usuario = dependencias.sesion.usuarioId?.let {
+            val usuarioId = dependencias.sesion.usuarioId
+            val usuario = usuarioId?.let {
                 dependencias.usuarioRepository.obtener(it)
             }
-            val negocio = sesion.negocioId?.let {
-                dependencias.negocioRepository.obtenerNegocio(it)
-            }
+            val nombreNegocio: Flow<String?> = if (sesion.negocioId != null && usuarioId != null) {
+                dependencias.negocioRepository.observarNegociosDeUsuario(usuarioId)
+                    .map { negocios -> negocios.firstOrNull { it.id == sesion.negocioId }?.nombre }
+            } else flowOf(null)
             val alertas = sesion.negocioId?.let { id ->
                 dependencias.stockRepository.observarAlertas(id)
                     .map { lista -> lista.isNotEmpty() }
             } ?: flowOf(false)
             emitAll(
-                alertasState(alertas, usuario?.nombre, negocio?.nombre, sesion)
+                alertasState(alertas, usuario?.nombre, nombreNegocio, sesion)
             )
         }.catch {
             emit(
@@ -126,15 +129,15 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), AjustesEstado(cargando = true))
 
     private fun alertasState(
-        alertas: kotlinx.coroutines.flow.Flow<Boolean>,
+        alertas: Flow<Boolean>,
         nombreUsuario: String?,
-        nombreNegocio: String?,
+        nombreNegocio: Flow<String?>,
         sesion: AjustesSesion,
-    ): kotlinx.coroutines.flow.Flow<AjustesEstado> = alertas.map { hayAlertas ->
+    ): Flow<AjustesEstado> = combine(alertas, nombreNegocio) { hayAlertas, nombre ->
         AjustesEstado(
             hayNegocio = sesion.negocioId != null,
             nombreUsuario = nombreUsuario,
-            nombreNegocio = nombreNegocio,
+            nombreNegocio = nombre,
             rol = sesion.rol,
             modoGestion = sesion.modoGestion,
             hayAlertasInventario = hayAlertas,
