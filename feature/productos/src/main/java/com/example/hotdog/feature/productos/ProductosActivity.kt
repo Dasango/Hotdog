@@ -35,7 +35,11 @@ class ProductosActivity : AppCompatActivity() {
 
     private fun mostrar(estado: ProductosEstado) {
         binding.vistaVacia.textoVacio.setText(
-            if (estado.hayNegocio) R.string.productos_en_construccion else R.string.productos_sin_negocio
+            if (estado.acceso == AccesoProductos.LISTO) {
+                R.string.productos_en_construccion
+            } else {
+                R.string.productos_sin_negocio
+            },
         )
     }
 }
