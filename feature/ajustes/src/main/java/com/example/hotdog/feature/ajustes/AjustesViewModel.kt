@@ -35,6 +35,10 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
         modoGestion.value = esGestion
     }
 
+    fun cerrarSesion() {
+        dependencias.sesion.cerrarSesion()
+    }
+
     fun guardarNombre(nombre: String, resultado: (Int?) -> Unit) {
         val limpio = nombre.trim()
         val id = dependencias.sesion.usuarioId

@@ -16,6 +16,8 @@
     <string name="ajustes_editar_negocio">Editar nombre del negocio</string>
     <string name="ajustes_nombre">Nombre</string>
     <string name="ajustes_guardar">Guardar</string>
+    <string name="ajustes_cerrar_sesion">Cerrar sesión</string>
+    <string name="ajustes_confirmar_cierre">¿Quieres cerrar tu sesión?</string>
     <string name="ajustes_nombre_vacio">Escribe un nombre</string>
     <string name="ajustes_nombre_no_disponible">No se pudo guardar. El nombre puede estar ocupado.</string>
     <string name="ajustes_error_guardar">No se pudo guardar el cambio</string>

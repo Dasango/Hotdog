@@ -14,6 +14,7 @@ import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -46,6 +47,21 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun configurarOpciones(modoGestion: Boolean) {
         val navegacion = application as AjustesNavegacion
+        binding.botonCerrarSesion.setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.ajustes_cerrar_sesion)
+                .setMessage(R.string.ajustes_confirmar_cierre)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.ajustes_cerrar_sesion) { _, _ ->
+                    viewModel.cerrarSesion()
+                    startActivity(
+                        navegacion.intentLogin(this)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    )
+                    finish()
+                }
+                .show()
+        }
         opcion(binding.opcionEditarNombre, R.string.ajustes_editar_nombre) {
             EditarNombreTarjeta(
                 this, R.string.ajustes_editar_nombre, estadoActual.nombreUsuario.orEmpty(),
@@ -77,6 +93,11 @@ class AjustesActivity : AppCompatActivity() {
         } else {
             opcion(binding.opcionModo, R.string.ajustes_gestion) { abrir(navegacion.intentGestion(this)) }
         }
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        viewModel.recargar()
     }
 
     private fun opcion(fila: IncludeFilaOpcionBinding, @StringRes texto: Int, accion: () -> Unit) {
