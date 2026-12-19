@@ -31,4 +31,7 @@ object FormatoPrecioProductos {
         val valor = limpio.replace(',', '.').toDoubleOrNull() ?: return null
         return valor.takeIf { it.isFinite() }
     }
+
+    fun formatearCantidad(valor: Double): String =
+        if (valor % 1.0 == 0.0) valor.toLong().toString() else valor.toString().replace('.', ',')
 }

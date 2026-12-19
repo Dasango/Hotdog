@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Hotdog.TarjetaContenido"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/productos_item_espacio">
+
+    <TextView
+        android:id="@+id/textoNombreCategoria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+        android:textStyle="bold"
+        tools:text="Hot dogs" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonEditarCategoria"
+            style="@style/Widget.Hotdog.Productos.BotonCompacto.Secundario"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/productos_boton_compacto_alto"
+            android:layout_weight="1"
+            android:text="@string/productos_editar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonDesactivarCategoria"
+            style="@style/Widget.Hotdog.Productos.BotonCompacto.Destructivo"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/productos_boton_compacto_alto"
+            android:layout_marginStart="@dimen/space_sm"
+            android:layout_weight="1"
+            android:text="@string/productos_desactivar" />
+    </LinearLayout>
+</LinearLayout>

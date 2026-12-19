@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -15,46 +16,245 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <ScrollView
+    <LinearLayout
+        android:id="@+id/bloqueAcceso"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/barraInferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado"
+        app:layout_constraintVertical_bias="0.4">
+
+        <include
+            android:id="@+id/vistaAcceso"
+            layout="@layout/include_estado_vacio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonAcceso"
+            style="@style/Widget.Hotdog.Button.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginStart="@dimen/space_xl"
+            android:layout_marginEnd="@dimen/space_xl"
+            tools:text="@string/productos_ir_onboarding" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/cargando"
+        style="@style/Widget.Hotdog.Cargando"
+        android:layout_width="@dimen/productos_cargando"
+        android:layout_height="@dimen/productos_cargando"
+        android:indeterminate="true"
+        app:layout_constraintBottom_toTopOf="@id/barraInferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/encabezado" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contenidoGestion"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@id/barraInferior"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/encabezado">
 
-        <LinearLayout
-            android:id="@+id/contenido"
-            android:layout_width="match_parent"
+        <include
+            android:id="@+id/buscador"
+            layout="@layout/include_buscador"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="@dimen/space_xl"
-            android:paddingEnd="@dimen/space_xl"
-            android:paddingBottom="@dimen/space_xl">
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/selectorVista"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_xl"
+            android:layout_marginEnd="@dimen/space_xl"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/buscador">
+
+            <TextView
+                android:id="@+id/botonVistaProductos"
+                style="@style/Widget.Hotdog.Productos.Vista"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/productos_chip_alto"
+                android:layout_marginEnd="@dimen/space_sm"
+                android:layout_weight="1"
+                android:text="@string/productos_vista_productos" />
+
+            <TextView
+                android:id="@+id/botonVistaCategorias"
+                style="@style/Widget.Hotdog.Productos.Vista"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/productos_chip_alto"
+                android:layout_weight="1"
+                android:text="@string/productos_vista_categorias" />
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bloqueProductos"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/selectorVista">
+
+            <HorizontalScrollView
+                android:id="@+id/scrollChips"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/space_xl"
+                android:paddingEnd="@dimen/space_xl"
+                android:scrollbars="none"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/chipsCategorias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaProductos"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/space_md"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/space_xl"
+                android:paddingEnd="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_sm"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toTopOf="@id/botonNuevoProducto"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/scrollChips"
+                tools:itemCount="4"
+                tools:listitem="@layout/item_producto_admin" />
 
             <include
-                android:id="@+id/vistaVacia"
+                android:id="@+id/vistaVaciaProductos"
                 layout="@layout/include_estado_vacio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/scrollChips" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonProducto"
-                style="@style/Widget.Hotdog.Button.Secundario"
-                android:layout_width="match_parent"
+                android:id="@+id/botonVacioProductos"
+                style="@style/Widget.Hotdog.Button.Primario"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/space_md"
-                android:text="@string/productos_formulario_producto_titulo" />
+                android:layout_marginStart="@dimen/space_xl"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginEnd="@dimen/space_xl"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/vistaVaciaProductos"
+                tools:text="@string/productos_nueva_categoria" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonCategoria"
-                style="@style/Widget.Hotdog.Button.Secundario"
-                android:layout_width="match_parent"
+                android:id="@+id/botonNuevoProducto"
+                style="@style/Widget.Hotdog.Button.Primario"
+                android:layout_width="0dp"
                 android:layout_height="@dimen/button_height"
+                android:layout_marginStart="@dimen/space_xl"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginEnd="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="@string/productos_nuevo_producto"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/bloqueCategorias"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/selectorVista">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaCategorias"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
                 android:layout_marginTop="@dimen/space_md"
-                android:text="@string/productos_formulario_categoria_titulo" />
-        </LinearLayout>
-    </ScrollView>
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/space_xl"
+                android:paddingEnd="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_sm"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintBottom_toTopOf="@id/botonNuevaCategoria"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:itemCount="3"
+                tools:listitem="@layout/item_categoria_admin" />
+
+            <include
+                android:id="@+id/vistaVaciaCategorias"
+                layout="@layout/include_estado_vacio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonVacioCategorias"
+                style="@style/Widget.Hotdog.Button.Primario"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginStart="@dimen/space_xl"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginEnd="@dimen/space_xl"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/vistaVaciaCategorias"
+                tools:text="@string/productos_nueva_categoria" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonNuevaCategoria"
+                style="@style/Widget.Hotdog.Button.Primario"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginStart="@dimen/space_xl"
+                android:layout_marginTop="@dimen/space_sm"
+                android:layout_marginEnd="@dimen/space_xl"
+                android:layout_marginBottom="@dimen/space_md"
+                android:text="@string/productos_nueva_categoria"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include
         android:id="@+id/barraInferior"

@@ -22,8 +22,10 @@
     <string name="productos_vacio_sin_categorias">1. Crea tu primera categoría para organizar el menú</string>
     <string name="productos_vacio_sin_productos">2. ¡Listo! Ahora crea tu primer producto</string>
     <string name="productos_vacio_sin_resultados">Sin resultados para estos filtros</string>
+    <string name="productos_vacio_categorias">Aún no tienes categorías</string>
     <string name="productos_vacio_categorias_sin_resultados">Sin categorías para esta búsqueda</string>
     <string name="productos_sin_ingredientes">Sin ingredientes</string>
+    <string name="productos_sin_categoria">Sin categoría</string>
     <string name="productos_item_no_disponible">Ítem no disponible</string>
     <string name="productos_ingrediente_resumen">%1$s × %2$s</string>
 

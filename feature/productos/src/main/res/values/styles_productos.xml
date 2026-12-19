@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Hotdog.Productos.Accion" parent="">
+        <item name="android:minHeight">@dimen/productos_chip_alto</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/space_base</item>
+        <item name="android:paddingEnd">@dimen/space_base</item>
+        <item name="android:background">@drawable/bg_chip_filtro</item>
+        <item name="android:textColor">@color/selector_texto_chip</item>
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Widget.Hotdog.Productos.Chip" parent="Widget.Hotdog.Productos.Accion">
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <style name="Widget.Hotdog.Productos.Vista" parent="Widget.Hotdog.Productos.Accion" />
+
+    <style name="Widget.Hotdog.Productos.BotonCompacto.Secundario" parent="Widget.Hotdog.Button.Secundario">
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:insetTop">@dimen/productos_boton_inset</item>
+        <item name="android:insetBottom">@dimen/productos_boton_inset</item>
+    </style>
+
+    <style name="Widget.Hotdog.Productos.BotonCompacto.Destructivo" parent="Widget.Hotdog.Button.Destructivo">
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:insetTop">@dimen/productos_boton_inset</item>
+        <item name="android:insetBottom">@dimen/productos_boton_inset</item>
+    </style>
+</resources>

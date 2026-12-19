@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.Hotdog.TarjetaContenido"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/productos_item_espacio">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/textoNombreProducto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+            android:textStyle="bold"
+            tools:text="Hotdog clásico" />
+
+        <TextView
+            android:id="@+id/textoPrecioProducto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+            android:textStyle="bold"
+            tools:text="$2.50" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/textoCategoriaProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_2xs"
+        android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+        android:textColor="@color/text_muted"
+        tools:text="Hot dogs" />
+
+    <TextView
+        android:id="@+id/textoIngredientesProducto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_sm"
+        android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+        tools:text="Pan × 1, Salchicha × 1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_md"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonEditar"
+            style="@style/Widget.Hotdog.Productos.BotonCompacto.Secundario"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/productos_boton_compacto_alto"
+            android:layout_weight="1"
+            android:text="@string/productos_editar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonDesactivar"
+            style="@style/Widget.Hotdog.Productos.BotonCompacto.Destructivo"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/productos_boton_compacto_alto"
+            android:layout_marginStart="@dimen/space_sm"
+            android:layout_weight="1"
+            android:text="@string/productos_desactivar" />
+    </LinearLayout>
+</LinearLayout>

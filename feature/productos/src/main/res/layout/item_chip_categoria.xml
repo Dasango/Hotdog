@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/chipCategoria"
+    style="@style/Widget.Hotdog.Productos.Chip"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/productos_chip_alto"
+    android:layout_marginEnd="@dimen/space_sm"
+    tools:text="@string/productos_todas" />
