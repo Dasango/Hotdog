@@ -124,9 +124,10 @@ class AjustesActivity : AppCompatActivity() {
         estadoActual = estado
         binding.progresoCarga.visibility = if (estado.cargando) View.VISIBLE else View.GONE
         binding.botonReintentar.visibility = if (estado.mensajeError != null) View.VISIBLE else View.GONE
-        binding.nombreUsuario.text = estado.nombreUsuario ?: getString(R.string.ajustes_sin_nombre)
-        binding.nombreNegocio.text = estado.nombreNegocio ?: getString(R.string.ajustes_sin_negocio)
-        binding.rolUsuario.visibility = if (estado.rol != null) View.VISIBLE else View.GONE
+        binding.nombreUsuario.text = estado.nombreUsuario ?: if (estado.cargando) "" else getString(R.string.ajustes_sin_nombre)
+        binding.nombreNegocio.text = estado.nombreNegocio ?: if (estado.cargando || estado.hayNegocio) "" else getString(R.string.ajustes_sin_negocio)
+        binding.rolUsuario.visibility = if (estado.rol != null && !estado.cargando) View.VISIBLE else View.GONE
+        binding.opcionEditarNombre.root.isEnabled = !estado.cargando && estado.nombreUsuario != null
         binding.rolUsuario.text = when (estado.rol) {
             Rol.DUENO -> getString(R.string.ajustes_rol_dueno)
             Rol.TRABAJADOR -> getString(R.string.ajustes_rol_trabajador)
@@ -137,6 +138,7 @@ class AjustesActivity : AppCompatActivity() {
         binding.opcionEditarNegocio.root.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.separadorEditarNegocio.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
+        binding.separadorCambiarNegocio.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.opcionModo.textoValor.apply {

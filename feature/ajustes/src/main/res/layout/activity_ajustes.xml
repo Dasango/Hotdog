@@ -83,7 +83,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_md"
                 android:indeterminate="true"
-                android:visibility="gone"
+                android:visibility="visible"
                 app:indicatorColor="@color/brand_mustard" />
 
             <TextView
@@ -173,10 +173,12 @@
                         android:layout_height="wrap_content" />
 
                     <View
+                        android:id="@+id/separadorCambiarNegocio"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/stroke_hairline"
                         android:layout_marginHorizontal="@dimen/space_base"
-                        android:background="@color/surface_border" />
+                        android:background="@color/surface_border"
+                        android:visibility="gone" />
 
                     <include
                         android:id="@+id/opcionEditarNegocio"
@@ -197,7 +199,8 @@
                         android:id="@+id/opcionModo"
                         layout="@layout/include_fila_opcion"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+                        android:layout_height="wrap_content"
+                        android:visibility="gone" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -209,7 +212,8 @@
                 android:layout_marginTop="@dimen/space_xl"
                 android:layout_marginBottom="@dimen/space_sm"
                 android:text="@string/ajustes_administracion"
-                android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+                android:textAppearance="@style/TextAppearance.Hotdog.Titulo"
+                android:visibility="gone" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/seccionAdministracion"
@@ -218,7 +222,8 @@
                 app:cardBackgroundColor="@color/surface_page"
                 app:cardCornerRadius="@dimen/radius_xl"
                 app:strokeColor="@color/surface_border"
-                app:strokeWidth="@dimen/stroke_hairline">
+                app:strokeWidth="@dimen/stroke_hairline"
+                android:visibility="gone">
 
                 <LinearLayout
                     android:layout_width="match_parent"
