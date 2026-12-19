@@ -161,6 +161,21 @@
                         android:background="@color/surface_border" />
 
                     <include
+                        android:id="@+id/opcionEditarNegocio"
+                        layout="@layout/include_fila_opcion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone" />
+
+                    <View
+                        android:id="@+id/separadorEditarNegocio"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/stroke_hairline"
+                        android:layout_marginHorizontal="@dimen/space_base"
+                        android:background="@color/surface_border"
+                        android:visibility="gone" />
+
+                    <include
                         android:id="@+id/opcionModo"
                         layout="@layout/include_fila_opcion"
                         android:layout_width="match_parent"

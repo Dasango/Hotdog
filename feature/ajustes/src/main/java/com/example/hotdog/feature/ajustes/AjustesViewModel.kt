@@ -3,6 +3,8 @@ package com.example.hotdog.feature.ajustes
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.hotdog.core.model.Rol
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -16,6 +18,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AjustesViewModel(application: Application) : AndroidViewModel(application) {
@@ -30,6 +33,50 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
 
     fun establecerModoGestion(esGestion: Boolean) {
         modoGestion.value = esGestion
+    }
+
+    fun guardarNombre(nombre: String, resultado: (Int?) -> Unit) {
+        val limpio = nombre.trim()
+        val id = dependencias.sesion.usuarioId
+        if (limpio.isEmpty() || id == null) {
+            resultado(R.string.ajustes_error_guardar)
+            return
+        }
+        ejecutarGuardado(resultado) {
+            if (dependencias.usuarioRepository.actualizarNombre(id, limpio)) null
+            else R.string.ajustes_nombre_no_disponible
+        }
+    }
+
+    fun guardarNombreNegocio(nombre: String, resultado: (Int?) -> Unit) {
+        val limpio = nombre.trim()
+        val id = dependencias.sesion.negocioActivoId
+        if (limpio.isEmpty() || id == null || dependencias.sesion.rol != Rol.DUENO || !modoGestion.value) {
+            resultado(R.string.ajustes_error_guardar)
+            return
+        }
+        ejecutarGuardado(resultado) {
+            val negocio = dependencias.negocioRepository.obtenerNegocio(id)
+            if (negocio == null) R.string.ajustes_error_guardar
+            else {
+                dependencias.negocioRepository.actualizarNegocio(negocio.copy(nombre = limpio))
+                null
+            }
+        }
+    }
+
+    private fun ejecutarGuardado(resultado: (Int?) -> Unit, guardar: suspend () -> Int?) {
+        viewModelScope.launch {
+            val error = try {
+                guardar()
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (error: Exception) {
+                R.string.ajustes_error_guardar
+            }
+            if (error == null) recargar()
+            resultado(error)
+        }
     }
 
     val estado: StateFlow<AjustesEstado> = combine(

@@ -22,6 +22,7 @@ import com.example.hotdog.core.designsystem.R as DesignR
 class AjustesActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAjustesBinding
+    private var estadoActual = AjustesEstado()
 
     private val viewModel: AjustesViewModel by viewModels()
 
@@ -47,7 +48,18 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun configurarOpciones(modoGestion: Boolean) {
         val navegacion = application as AjustesNavegacion
-        opcion(binding.opcionEditarNombre, R.string.ajustes_editar_nombre) { EditarNombreTarjeta(this).show() }
+        opcion(binding.opcionEditarNombre, R.string.ajustes_editar_nombre) {
+            EditarNombreTarjeta(
+                this, R.string.ajustes_editar_nombre, estadoActual.nombreUsuario.orEmpty(),
+                viewModel::guardarNombre,
+            ).show()
+        }
+        opcion(binding.opcionEditarNegocio, R.string.ajustes_editar_negocio) {
+            EditarNombreTarjeta(
+                this, R.string.ajustes_editar_negocio, estadoActual.nombreNegocio.orEmpty(),
+                viewModel::guardarNombreNegocio,
+            ).show()
+        }
         opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) { CambiarPasswordTarjeta(this).show() }
         opcion(binding.opcionEquipo, R.string.ajustes_equipo) { EquipoTarjeta(this).show() }
         opcion(binding.opcionClientes, R.string.ajustes_clientes) { ClientesTarjeta(this).show() }
@@ -72,6 +84,7 @@ class AjustesActivity : AppCompatActivity() {
     }
 
     private fun mostrar(estado: AjustesEstado) {
+        estadoActual = estado
         binding.nombreUsuario.text = estado.nombreUsuario ?: getString(R.string.ajustes_sin_nombre)
         binding.nombreNegocio.text = estado.nombreNegocio ?: getString(R.string.ajustes_sin_negocio)
         binding.rolUsuario.visibility = if (estado.rol != null) View.VISIBLE else View.GONE
@@ -81,6 +94,9 @@ class AjustesActivity : AppCompatActivity() {
             else -> ""
         }
         val esDueno = estado.hayNegocio && estado.rol == Rol.DUENO && !estado.cargando
+        val editarNegocio = esDueno && estado.modoGestion
+        binding.opcionEditarNegocio.root.visibility = if (editarNegocio) View.VISIBLE else View.GONE
+        binding.separadorEditarNegocio.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
