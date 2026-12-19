@@ -133,8 +133,8 @@ class AjustesActivity : AppCompatActivity() {
             Rol.TRABAJADOR -> getString(R.string.ajustes_rol_trabajador)
             else -> ""
         }
-        val esDueno = estado.hayNegocio && estado.rol == Rol.DUENO && !estado.cargando
-        val editarNegocio = esDueno && estado.modoGestion
+        val esDueno = estado.mostrarAdministracion
+        val editarNegocio = estado.mostrarEditarNegocio
         binding.opcionEditarNegocio.root.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.separadorEditarNegocio.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
@@ -142,7 +142,7 @@ class AjustesActivity : AppCompatActivity() {
         binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.opcionModo.textoValor.apply {
-            visibility = if (esDueno && estado.hayAlertasInventario) View.VISIBLE else View.GONE
+            visibility = if (estado.mostrarIndicadorInventario) View.VISIBLE else View.GONE
             setText(R.string.ajustes_indicador_alerta)
             setTextColor(getColor(R.color.ajustes_alerta))
             contentDescription = getString(R.string.ajustes_alertas_inventario)
