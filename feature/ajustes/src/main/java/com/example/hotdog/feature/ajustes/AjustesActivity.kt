@@ -14,8 +14,6 @@ import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
-import com.example.hotdog.feature.clientes.ClientesTarjeta
-import com.example.hotdog.feature.equipo.EquipoTarjeta
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -61,8 +59,16 @@ class AjustesActivity : AppCompatActivity() {
             ).show()
         }
         opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) { CambiarPasswordTarjeta(this).show() }
-        opcion(binding.opcionEquipo, R.string.ajustes_equipo) { EquipoTarjeta(this).show() }
-        opcion(binding.opcionClientes, R.string.ajustes_clientes) { ClientesTarjeta(this).show() }
+        opcion(binding.opcionEquipo, R.string.ajustes_equipo) {
+            if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
+                abrirDestino(navegacion.intentEquipo(this))
+            }
+        }
+        opcion(binding.opcionClientes, R.string.ajustes_clientes) {
+            if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
+                abrirDestino(navegacion.intentClientes(this))
+            }
+        }
         opcion(binding.opcionCambiarNegocio, R.string.ajustes_cambiar_negocio) {
             startActivity(navegacion.intentOnboarding(this))
         }
@@ -81,6 +87,17 @@ class AjustesActivity : AppCompatActivity() {
     private fun abrir(intent: Intent) {
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         finish()
+    }
+
+    private fun abrirDestino(intent: Intent?) {
+        if (intent == null) {
+            binding.mensajeEstado.apply {
+                setText(R.string.ajustes_destino_no_disponible)
+                visibility = View.VISIBLE
+            }
+        } else {
+            startActivity(intent)
+        }
     }
 
     private fun mostrar(estado: AjustesEstado) {

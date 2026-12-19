@@ -19,6 +19,7 @@
     <string name="ajustes_nombre_vacio">Escribe un nombre</string>
     <string name="ajustes_nombre_no_disponible">No se pudo guardar. El nombre puede estar ocupado.</string>
     <string name="ajustes_error_guardar">No se pudo guardar el cambio</string>
+    <string name="ajustes_destino_no_disponible">Esta pantalla aún no está disponible</string>
     <string name="ajustes_cambiar_password">Cambiar contraseña</string>
     <string name="ajustes_equipo">Equipo</string>
     <string name="ajustes_clientes">Clientes</string>
