@@ -8,9 +8,9 @@ Abrir la aplicación desde Android Studio con un negocio de prueba. Usar cuentas
 
 - [ ] Sin negocio activo: aparece el aviso y siguen disponibles las opciones básicas del perfil y cerrar sesión.
 - [ ] Trabajador: se muestran usuario, negocio y rol. No aparecen Gestión, Equipo, Clientes ni edición del nombre del negocio.
-- [ ] Dueño en Trabajo: aparecen Gestión y Modo trabajo por separado. Modo trabajo indica «actual». También aparecen Equipo y Clientes.
-- [ ] Dueño en Gestión: aparece Editar nombre del negocio y se puede volver a Trabajo.
-- [ ] Con alertas de inventario aparece el punto rojo en la opción de modo. Sin alertas desaparece.
+- [ ] Dueño en Trabajo: aparece Gestión y al tocarlo entra directamente a Gestión. También aparecen Equipo y Clientes.
+- [ ] Dueño en Gestión: la opción aparece como Modo Trabajo y al tocarla regresa directamente a Trabajo; Editar nombre del negocio sigue visible.
+- [ ] Con alertas de inventario aparece el punto rojo junto a Gestión en Trabajo. Sin alertas desaparece; en Gestión la opción Modo Trabajo no muestra el punto.
 - [ ] Al cambiar de negocio se actualizan nombre, rol y opciones.
 - [ ] Equipo y Clientes abren sus destinos cuando la aplicación los integra. Mientras tanto, se abren las tarjetas existentes de esos módulos.
 

@@ -44,9 +44,5 @@
     <string name="ajustes_clientes">Clientes</string>
     <string name="ajustes_cambiar_negocio">Cambiar de negocio</string>
     <string name="ajustes_gestion">Gestión</string>
-    <string name="ajustes_modo_trabajo">Modo trabajo</string>
-    <string name="ajustes_modo_actual">%1$s (actual)</string>
-    <string name="ajustes_selector_modo">Modo</string>
-    <string name="ajustes_abrir">Abrir</string>
-    <string name="ajustes_modo_con_alerta">%1$s · 🔴</string>
+    <string name="ajustes_modo_trabajo">Modo Trabajo</string>
 </resources>

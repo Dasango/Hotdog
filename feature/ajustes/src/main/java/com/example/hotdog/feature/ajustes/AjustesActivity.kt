@@ -2,9 +2,6 @@ package com.example.hotdog.feature.ajustes
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.SpannableString
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
 import android.view.View
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
@@ -17,7 +14,6 @@ import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
-import com.example.hotdog.feature.ajustes.databinding.TarjetaSelectorModoBinding
 import com.example.hotdog.feature.clientes.ClientesTarjeta
 import com.example.hotdog.feature.equipo.EquipoTarjeta
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -112,9 +108,13 @@ class AjustesActivity : AppCompatActivity() {
         opcion(binding.opcionCambiarNegocio, R.string.ajustes_cambiar_negocio) {
             startActivity(navegacion.intentOnboarding(this))
         }
-        opcion(binding.opcionModo, R.string.ajustes_selector_modo) {
+        opcion(binding.opcionModo, R.string.ajustes_gestion) {
             if (estadoActual.mostrarAdministracion) {
-                seleccionarModo(navegacion)
+                if (estadoActual.modoGestion) {
+                    abrir(navegacion.intentModoTrabajo(this), modoGestion = false)
+                } else {
+                    abrir(navegacion.intentGestion(this), modoGestion = true)
+                }
             }
         }
     }
@@ -153,34 +153,6 @@ class AjustesActivity : AppCompatActivity() {
         finish()
     }
 
-    private fun seleccionarModo(navegacion: AjustesNavegacion) {
-        val tarjeta = TarjetaSelectorModoBinding.inflate(layoutInflater)
-        tarjeta.grupoModos.check(
-            if (estadoActual.modoGestion) R.id.radioGestion else R.id.radioTrabajo
-        )
-        val gestion = if (estadoActual.hayAlertasInventario) {
-            val nombre = getString(R.string.ajustes_gestion)
-            SpannableString("$nombre ●").apply {
-                setSpan(
-                    ForegroundColorSpan(getColor(R.color.ajustes_alerta)),
-                    length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
-                )
-            }
-        } else getString(R.string.ajustes_gestion)
-        tarjeta.radioGestion.text = gestion
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.ajustes_selector_modo)
-            .setView(tarjeta.root)
-            .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.ajustes_abrir) { _, _ ->
-                if (estadoActual.mostrarAdministracion) {
-                    if (tarjeta.radioGestion.isChecked) abrir(navegacion.intentGestion(this), modoGestion = true)
-                    else abrir(navegacion.intentModoTrabajo(this), modoGestion = false)
-                }
-            }
-            .show()
-    }
-
     private fun abrirDestino(intent: Intent?, abrirTarjeta: () -> Unit) {
         if (intent == null) {
             abrirTarjeta()
@@ -208,19 +180,20 @@ class AjustesActivity : AppCompatActivity() {
         binding.opcionEditarNegocio.root.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.separadorEditarNegocio.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
-        binding.opcionModo.textoOpcion.text = getString(R.string.ajustes_selector_modo)
+        binding.opcionModo.root.isEnabled = esDueno
+        binding.opcionModo.textoOpcion.setText(
+            if (estado.modoGestion) R.string.ajustes_modo_trabajo else R.string.ajustes_gestion
+        )
         binding.opcionModo.textoValor.apply {
-            visibility = View.VISIBLE
-            text = getString(if (estado.modoGestion) R.string.ajustes_gestion else R.string.ajustes_modo_trabajo)
-            setTextColor(getColor(DesignR.color.text_muted))
+            visibility = if (estado.mostrarIndicadorInventario && !estado.modoGestion) View.VISIBLE else View.GONE
+            text = getString(R.string.ajustes_indicador_alerta)
+            setTextColor(getColor(R.color.ajustes_alerta))
             contentDescription = null
         }
         binding.separadorCambiarNegocio.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
-        if (estado.mostrarIndicadorInventario) {
-            val modo = getString(if (estado.modoGestion) R.string.ajustes_gestion else R.string.ajustes_modo_trabajo)
-            binding.opcionModo.textoValor.text = getString(R.string.ajustes_modo_con_alerta, modo)
+        if (estado.mostrarIndicadorInventario && !estado.modoGestion) {
             binding.opcionModo.textoValor.contentDescription = getString(R.string.ajustes_alertas_inventario)
         }
         binding.avisoSinNegocio.visibility =
