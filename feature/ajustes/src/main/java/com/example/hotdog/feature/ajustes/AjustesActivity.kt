@@ -92,14 +92,12 @@ class AjustesActivity : AppCompatActivity() {
             ).show()
         }
         opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) {
-            CambiarPasswordTarjeta(
-                this,
-                viewModel::cambiarPassword,
-            ) {
-                Snackbar.make(binding.raiz, R.string.ajustes_password_actualizada, Snackbar.LENGTH_SHORT)
-                    .setAnchorView(binding.barraInferior)
-                    .show()
-            }.show()
+            val tarjeta = CambiarPasswordTarjeta(
+                context = this,
+                cambiarPassword = viewModel::cambiarPassword,
+                alCompletar = ::mostrarPasswordActualizada,
+            )
+            tarjeta.show()
         }
         opcion(binding.opcionEquipo, R.string.ajustes_equipo) {
             if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
@@ -137,6 +135,16 @@ class AjustesActivity : AppCompatActivity() {
             .setMessage(contenido)
             .setPositiveButton(android.R.string.ok, null)
             .show()
+    }
+
+    private fun mostrarPasswordActualizada() {
+        val snackbar = Snackbar.make(
+            binding.raiz,
+            R.string.ajustes_password_actualizada,
+            Snackbar.LENGTH_SHORT,
+        )
+        snackbar.setAnchorView(binding.barraInferior.root)
+        snackbar.show()
     }
 
     private fun abrir(intent: Intent, modoGestion: Boolean) {

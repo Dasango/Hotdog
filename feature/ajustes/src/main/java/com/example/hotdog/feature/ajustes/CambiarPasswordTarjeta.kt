@@ -2,22 +2,24 @@ package com.example.hotdog.feature.ajustes
 
 import android.content.Context
 import android.view.View
+import android.view.WindowManager
 import androidx.core.widget.doAfterTextChanged
-import com.example.hotdog.core.designsystem.TarjetaInferior
 import com.example.hotdog.core.model.ReglasUsuario
 import com.example.hotdog.feature.ajustes.databinding.TarjetaCambiarPasswordBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class CambiarPasswordTarjeta(
-    context: Context,
+    private val context: Context,
     private val cambiarPassword: (actual: String, nueva: String, resultado: (Int?) -> Unit) -> Unit,
     private val alCompletar: () -> Unit,
-) : TarjetaInferior(context) {
+) {
 
-    private val formulario = TarjetaCambiarPasswordBinding.inflate(layoutInflater)
+    private val dialogo = MaterialAlertDialogBuilder(context).create()
+    private val formulario = TarjetaCambiarPasswordBinding.inflate(dialogo.layoutInflater)
 
     init {
-        ponerTitulo(R.string.ajustes_cambiar_password)
-        ponerContenido(formulario.root)
+        dialogo.setTitle(R.string.ajustes_cambiar_password)
+        dialogo.setView(formulario.root)
 
         formulario.inputPasswordActual.doAfterTextChanged {
             formulario.campoPasswordActual.error = null
@@ -62,11 +64,11 @@ class CambiarPasswordTarjeta(
 
         establecerCargando(true)
         cambiarPassword(actual, nueva) { error ->
-            if (!isShowing) return@cambiarPassword
+            if (!dialogo.isShowing) return@cambiarPassword
             establecerCargando(false)
             when (error) {
                 null -> {
-                    dismiss()
+                    dialogo.dismiss()
                     alCompletar()
                 }
                 R.string.ajustes_password_incorrecta,
@@ -100,7 +102,12 @@ class CambiarPasswordTarjeta(
         formulario.inputPasswordNueva.isEnabled = !cargando
         formulario.inputPasswordConfirmar.isEnabled = !cargando
         formulario.botonGuardar.isEnabled = !cargando
-        setCancelable(!cargando)
-        setCanceledOnTouchOutside(!cargando)
+        dialogo.setCancelable(!cargando)
+        dialogo.setCanceledOnTouchOutside(!cargando)
+    }
+
+    fun show() {
+        dialogo.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        dialogo.show()
     }
 }
