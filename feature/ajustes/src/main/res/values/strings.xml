@@ -4,6 +4,7 @@
     <string name="ajustes_en_construccion">Pantalla en construcción</string>
     <string name="ajustes_sin_negocio">No hay un negocio activo</string>
     <string name="ajustes_error_carga">No se pudieron cargar los ajustes</string>
+    <string name="ajustes_reintentar">Reintentar</string>
     <string name="ajustes_sin_nombre">Usuario</string>
     <string name="ajustes_rol_dueno">Rol: Dueño</string>
     <string name="ajustes_rol_trabajador">Rol: Trabajador</string>

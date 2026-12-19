@@ -15,6 +15,7 @@ import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -47,6 +48,7 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun configurarOpciones(modoGestion: Boolean) {
         val navegacion = application as AjustesNavegacion
+        binding.botonReintentar.setOnClickListener { viewModel.recargar() }
         binding.botonCerrarSesion.setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.ajustes_cerrar_sesion)
@@ -112,10 +114,7 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun abrirDestino(intent: Intent?) {
         if (intent == null) {
-            binding.mensajeEstado.apply {
-                setText(R.string.ajustes_destino_no_disponible)
-                visibility = View.VISIBLE
-            }
+            Snackbar.make(binding.raiz, R.string.ajustes_destino_no_disponible, Snackbar.LENGTH_SHORT).show()
         } else {
             startActivity(intent)
         }
@@ -123,6 +122,8 @@ class AjustesActivity : AppCompatActivity() {
 
     private fun mostrar(estado: AjustesEstado) {
         estadoActual = estado
+        binding.progresoCarga.visibility = if (estado.cargando) View.VISIBLE else View.GONE
+        binding.botonReintentar.visibility = if (estado.mensajeError != null) View.VISIBLE else View.GONE
         binding.nombreUsuario.text = estado.nombreUsuario ?: getString(R.string.ajustes_sin_nombre)
         binding.nombreNegocio.text = estado.nombreNegocio ?: getString(R.string.ajustes_sin_negocio)
         binding.rolUsuario.visibility = if (estado.rol != null) View.VISIBLE else View.GONE

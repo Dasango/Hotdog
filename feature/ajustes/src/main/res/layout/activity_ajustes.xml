@@ -77,12 +77,30 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progresoCarga"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:indeterminate="true"
+                android:visibility="gone"
+                app:indicatorColor="@color/brand_mustard" />
+
             <TextView
                 android:id="@+id/mensajeEstado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_md"
                 android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonReintentar"
+                style="@style/Widget.Hotdog.Button.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/ajustes_reintentar"
                 android:visibility="gone" />
 
             <TextView
