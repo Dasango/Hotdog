@@ -16,6 +16,7 @@
     <string name="productos_limpiar_filtros">Limpiar filtros</string>
     <string name="productos_nuevo_producto">Nuevo producto</string>
     <string name="productos_nueva_categoria">Nueva categoría</string>
+    <string name="productos_crear_categoria">Crear categoría</string>
     <string name="productos_editar">Editar</string>
     <string name="productos_desactivar">Desactivar</string>
 
@@ -52,6 +53,7 @@
     <string name="productos_agregar_ingrediente">Agregar ingrediente</string>
     <string name="productos_quitar">Quitar</string>
     <string name="productos_disponibles">Disponibles</string>
+    <string name="productos_sin_items_disponibles">No hay ítems de inventario disponibles</string>
     <string name="productos_crear_item_stock">Crear nuevo ítem de inventario</string>
     <string name="productos_item_stock_nombre">Nombre del ítem</string>
     <string name="productos_item_stock_unidad">Unidad</string>

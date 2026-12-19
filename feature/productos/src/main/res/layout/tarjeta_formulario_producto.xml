@@ -1,8 +1,308 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/textoTitulo"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="@string/productos_formulario_producto_nuevo"
-    android:textAlignment="viewStart"
-    android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoNombre"
+            style="@style/Widget.Hotdog.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputNombre"
+                style="@style/Widget.Hotdog.Input.Texto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/productos_campo_nombre"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/campoPrecio"
+            style="@style/Widget.Hotdog.Input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_base">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/inputPrecio"
+                style="@style/Widget.Hotdog.Input.Texto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/productos_campo_precio"
+                android:imeOptions="actionDone"
+                android:digits="0123456789.,-"
+                android:inputType="numberDecimal"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_base"
+            android:text="@string/productos_campo_categoria"
+            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:id="@+id/scrollCategorias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/contenedorCategorias"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/bloqueSinCategorias"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/productos_sin_categoria_formulario"
+                android:textAppearance="@style/TextAppearance.Hotdog.Pequeno" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonCrearCategoriaFormulario"
+                style="@style/Widget.Hotdog.Productos.BotonCompacto.Secundario"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/productos_boton_compacto_alto"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/productos_crear_categoria" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/productos_seccion_ingredientes"
+            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:text="@string/productos_ingredientes_ayuda"
+            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+            android:textColor="@color/text_muted" />
+
+        <LinearLayout
+            android:id="@+id/contenedorIngredientes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonAgregarIngrediente"
+            style="@style/Widget.Hotdog.Productos.BotonCompacto.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/productos_boton_compacto_alto"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/productos_agregar_ingrediente" />
+
+        <LinearLayout
+            android:id="@+id/bloqueDisponibles"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/productos_disponibles"
+                android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/contenedorDisponibles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/textoSinDisponibles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/productos_sin_items_disponibles"
+                android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                android:textColor="@color/text_muted"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/botonCrearItemStock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="@dimen/link_padding"
+            android:text="@string/productos_crear_item_stock"
+            android:textAppearance="@style/TextAppearance.Hotdog.Enlace.Pequeno" />
+
+        <LinearLayout
+            android:id="@+id/bloqueNuevoItem"
+            style="@style/Widget.Hotdog.TarjetaContenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoNombreItem"
+                style="@style/Widget.Hotdog.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputNombreItem"
+                    style="@style/Widget.Hotdog.Input.Texto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/productos_item_stock_nombre"
+                    android:imeOptions="actionNext"
+                    android:inputType="textCapSentences"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoUnidadItem"
+                style="@style/Widget.Hotdog.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputUnidadItem"
+                    style="@style/Widget.Hotdog.Input.Texto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/productos_item_stock_unidad_hint"
+                    android:imeOptions="actionNext"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/campoAlertaMinima"
+                style="@style/Widget.Hotdog.Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/inputAlertaMinima"
+                    style="@style/Widget.Hotdog.Input.Texto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/productos_item_stock_alerta"
+                    android:imeOptions="actionDone"
+                    android:digits="0123456789.,-"
+                    android:inputType="numberDecimal"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <CheckBox
+                android:id="@+id/casillaVendibleExtra"
+                style="@style/Widget.Hotdog.Casilla"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:text="@string/productos_item_stock_extra" />
+
+            <LinearLayout
+                android:id="@+id/bloquePrecioExtra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/campoPrecioExtra"
+                    style="@style/Widget.Hotdog.Input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/inputPrecioExtra"
+                        style="@style/Widget.Hotdog.Input.Texto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/productos_item_stock_precio_extra"
+                        android:imeOptions="actionDone"
+                        android:digits="0123456789.,-"
+                        android:inputType="numberDecimal"
+                        android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botonCancelarItem"
+                    style="@style/Widget.Hotdog.Productos.BotonCompacto.Secundario"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/productos_boton_compacto_alto"
+                    android:layout_weight="1"
+                    android:text="@string/productos_cancelar" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botonCrearItem"
+                    style="@style/Widget.Hotdog.Productos.BotonCompacto.Primario"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/productos_boton_compacto_alto"
+                    android:layout_marginStart="@dimen/space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/productos_item_stock_crear" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonGuardar"
+            style="@style/Widget.Hotdog.Button.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/productos_guardar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonDesactivarProducto"
+            style="@style/Widget.Hotdog.Button.Destructivo"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_sm"
+            android:text="@string/productos_desactivar_producto"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </LinearLayout>
+</ScrollView>

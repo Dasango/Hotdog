@@ -31,7 +31,7 @@ class ProductosActivity : AppCompatActivity() {
     private val viewModel: ProductosViewModel by viewModels()
 
     private val adaptadorProductos = ProductoAdminAdapter(
-        alEditar = { abrirFormularioProducto() },
+        alEditar = { producto -> abrirFormularioProducto(producto) },
         alDesactivar = { producto -> confirmarDesactivarProducto(producto.producto.id) },
     )
 
@@ -41,6 +41,7 @@ class ProductosActivity : AppCompatActivity() {
     )
 
     private var tarjetaCategoria: FormularioCategoriaTarjeta? = null
+    private var tarjetaProducto: FormularioProductoTarjeta? = null
     private var chipsMostrados: List<ChipUi> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -89,6 +90,7 @@ class ProductosActivity : AppCompatActivity() {
         }
         if (estado.acceso == AccesoProductos.LISTO) {
             mostrarGestion(estado)
+            tarjetaProducto?.actualizarEstado(estado)
         }
         estado.evento?.let { evento ->
             manejarEvento(evento)
@@ -217,8 +219,19 @@ class ProductosActivity : AppCompatActivity() {
         }
     }
 
-    private fun abrirFormularioProducto() {
-        FormularioProductoTarjeta(this).show()
+    private fun abrirFormularioProducto(producto: ProductoUi? = null) {
+        val tarjeta = FormularioProductoTarjeta(
+            context = this,
+            viewModel = viewModel,
+            producto = producto,
+            alCrearCategoria = { abrirFormularioCategoria() },
+            alDesactivar = { id -> confirmarDesactivarProducto(id) },
+        )
+        tarjetaProducto = tarjeta
+        tarjeta.setOnDismissListener {
+            if (tarjetaProducto === tarjeta) tarjetaProducto = null
+        }
+        tarjeta.show()
     }
 
     private fun abrirFormularioCategoria(categoria: Categoria? = null) {
@@ -259,16 +272,23 @@ class ProductosActivity : AppCompatActivity() {
     private fun manejarEvento(evento: ProductosEvento) {
         when (evento) {
             is ProductosEvento.Error -> ToastConIcono.triste(this, evento.mensaje)
-            ProductosEvento.CategoriaGuardada -> {
+            is ProductosEvento.CategoriaGuardada -> {
                 ToastConIcono.feliz(this, R.string.productos_categoria_guardada)
                 tarjetaCategoria?.dismiss()
+                tarjetaProducto?.onCategoriaCreada(evento.categoria)
             }
-            ProductosEvento.ProductoGuardado ->
+            ProductosEvento.ProductoGuardado -> {
                 ToastConIcono.feliz(this, R.string.productos_producto_guardado)
-            is ProductosEvento.ItemStockCreado ->
+                tarjetaProducto?.dismiss()
+            }
+            is ProductosEvento.ItemStockCreado -> {
                 ToastConIcono.feliz(this, R.string.productos_item_creado)
-            ProductosEvento.ProductoDesactivado ->
+                tarjetaProducto?.agregarItemCreado(evento.item)
+            }
+            ProductosEvento.ProductoDesactivado -> {
                 ToastConIcono.feliz(this, R.string.productos_producto_desactivado)
+                tarjetaProducto?.dismiss()
+            }
             ProductosEvento.CategoriaDesactivada ->
                 ToastConIcono.feliz(this, R.string.productos_categoria_desactivada)
         }

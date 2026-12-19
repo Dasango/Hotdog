@@ -20,6 +20,12 @@
 
     <style name="Widget.Hotdog.Productos.Vista" parent="Widget.Hotdog.Productos.Accion" />
 
+    <style name="Widget.Hotdog.Productos.BotonCompacto.Primario" parent="Widget.Hotdog.Button.Primario">
+        <item name="android:textSize">@dimen/text_base</item>
+        <item name="android:insetTop">@dimen/productos_boton_inset</item>
+        <item name="android:insetBottom">@dimen/productos_boton_inset</item>
+    </style>
+
     <style name="Widget.Hotdog.Productos.BotonCompacto.Secundario" parent="Widget.Hotdog.Button.Secundario">
         <item name="android:textSize">@dimen/text_base</item>
         <item name="android:insetTop">@dimen/productos_boton_inset</item>

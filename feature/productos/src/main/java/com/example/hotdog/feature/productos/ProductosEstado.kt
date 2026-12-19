@@ -54,7 +54,7 @@ data class ProductosEstado(
 
 sealed interface ProductosEvento {
     data class Error(@StringRes val mensaje: Int) : ProductosEvento
-    data object CategoriaGuardada : ProductosEvento
+    data class CategoriaGuardada(val categoria: Categoria) : ProductosEvento
     data object ProductoGuardado : ProductosEvento
     data class ItemStockCreado(val item: ItemStock) : ProductosEvento
     data object ProductoDesactivado : ProductosEvento

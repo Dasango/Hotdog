@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_sm"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <CheckBox
+        android:id="@+id/casillaIngrediente"
+        style="@style/Widget.Hotdog.Casilla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/textoNombreDisponible"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_xs"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+        tools:text="Pan" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoCantidadDisponible"
+        style="@style/Widget.Hotdog.Input"
+        android:layout_width="@dimen/productos_ingrediente_cantidad_ancho"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_sm">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/inputCantidadDisponible"
+            style="@style/Widget.Hotdog.Input.Texto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/productos_campo_cantidad"
+            android:imeOptions="actionDone"
+            android:digits="0123456789.,-"
+            android:inputType="numberDecimal"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

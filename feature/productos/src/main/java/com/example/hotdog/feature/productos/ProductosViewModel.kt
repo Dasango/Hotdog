@@ -116,7 +116,7 @@ class ProductosViewModel(application: Application) : AndroidViewModel(applicatio
             runCatching {
                 dependencias.catalogoRepository.guardarCategoria(categoria)
             }.onSuccess {
-                emitir(ProductosEvento.CategoriaGuardada)
+                emitir(ProductosEvento.CategoriaGuardada(categoria))
             }.onFailure {
                 emitir(ProductosEvento.Error(R.string.productos_error_generico))
             }
