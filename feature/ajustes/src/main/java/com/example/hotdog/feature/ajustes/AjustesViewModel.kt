@@ -3,6 +3,7 @@ package com.example.hotdog.feature.ajustes
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.hotdog.core.model.ReglasUsuario
 import com.example.hotdog.core.model.Rol
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -50,6 +51,33 @@ class AjustesViewModel(application: Application) : AndroidViewModel(application)
         ejecutarGuardado(resultado) {
             if (dependencias.usuarioRepository.actualizarNombre(id, limpio)) null
             else R.string.ajustes_nombre_no_disponible
+        }
+    }
+
+    fun cambiarPassword(actual: String, nueva: String, resultado: (Int?) -> Unit) {
+        val id = dependencias.sesion.usuarioId
+        if (id == null) {
+            resultado(R.string.ajustes_password_sin_sesion)
+            return
+        }
+        if (actual.isEmpty()) {
+            resultado(R.string.ajustes_password_actual_vacia)
+            return
+        }
+        if (!ReglasUsuario.passwordValida(nueva)) {
+            resultado(R.string.ajustes_password_corta)
+            return
+        }
+        viewModelScope.launch {
+            val error = try {
+                if (dependencias.usuarioRepository.cambiarPassword(id, actual, nueva)) null
+                else R.string.ajustes_password_incorrecta
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                R.string.ajustes_password_error
+            }
+            resultado(error)
         }
     }
 

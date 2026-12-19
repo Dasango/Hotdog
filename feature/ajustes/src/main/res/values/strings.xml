@@ -30,6 +30,16 @@
     <string name="ajustes_nombre_no_disponible">No se pudo guardar. El nombre puede estar ocupado.</string>
     <string name="ajustes_error_guardar">No se pudo guardar el cambio</string>
     <string name="ajustes_cambiar_password">Cambiar contraseña</string>
+    <string name="ajustes_password_actual">Contraseña actual</string>
+    <string name="ajustes_password_nueva">Nueva contraseña</string>
+    <string name="ajustes_password_confirmar">Confirmar nueva contraseña</string>
+    <string name="ajustes_password_actual_vacia">Escribe tu contraseña actual</string>
+    <string name="ajustes_password_corta">La nueva contraseña debe tener al menos %1$d caracteres</string>
+    <string name="ajustes_password_no_coincide">Las contraseñas no coinciden</string>
+    <string name="ajustes_password_incorrecta">La contraseña actual no es correcta</string>
+    <string name="ajustes_password_actualizada">Contraseña actualizada correctamente</string>
+    <string name="ajustes_password_error">No se pudo cambiar la contraseña</string>
+    <string name="ajustes_password_sin_sesion">No hay una sesión activa</string>
     <string name="ajustes_equipo">Equipo</string>
     <string name="ajustes_clientes">Clientes</string>
     <string name="ajustes_cambiar_negocio">Cambiar de negocio</string>

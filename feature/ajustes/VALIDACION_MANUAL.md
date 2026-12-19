@@ -20,11 +20,14 @@ Abrir la aplicación desde Android Studio con un negocio de prueba. Usar cuentas
 - [ ] Intentar guardar un nombre vacío o ya utilizado y comprobar que el formulario permanece abierto con un mensaje.
 - [ ] Editar el nombre del negocio desde Gestión y comprobar el cambio.
 - [ ] Abrir el teclado en ambos formularios y comprobar que el campo y Guardar son visibles.
+- [ ] En Cambiar contraseña, comprobar que no permite enviar campos vacíos, una contraseña nueva demasiado corta ni una confirmación distinta.
+- [ ] Cambiar la contraseña con la actual incorrecta y comprobar que muestra un error sin cerrar el formulario.
+- [ ] Cambiarla con datos válidos y comprobar el mensaje de éxito; cerrar sesión, iniciar con la nueva contraseña y confirmar que la anterior ya no funciona.
+- [ ] Repetir el flujo con dueño en Trabajo y Gestión, trabajador y usuario sin negocio activo.
 - [ ] Cancelar el cierre de sesión y comprobar que se conserva la pantalla.
 - [ ] Confirmar el cierre y comprobar que vuelve al acceso.
 
 ## Pendientes
 
-- El formulario de cambio de contraseña sigue pendiente.
 - Los destinos de Equipo y Clientes requieren integración en la aplicación.
 - La compilación y los casos anteriores requieren verificación en Android Studio o un dispositivo.

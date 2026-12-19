@@ -21,6 +21,7 @@ import com.example.hotdog.feature.ajustes.databinding.TarjetaSelectorModoBinding
 import com.example.hotdog.feature.clientes.ClientesTarjeta
 import com.example.hotdog.feature.equipo.EquipoTarjeta
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -90,7 +91,16 @@ class AjustesActivity : AppCompatActivity() {
                 viewModel::guardarNombreNegocio,
             ).show()
         }
-        opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) { CambiarPasswordTarjeta(this).show() }
+        opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) {
+            CambiarPasswordTarjeta(
+                this,
+                viewModel::cambiarPassword,
+            ) {
+                Snackbar.make(binding.raiz, R.string.ajustes_password_actualizada, Snackbar.LENGTH_SHORT)
+                    .setAnchorView(binding.barraInferior)
+                    .show()
+            }.show()
+        }
         opcion(binding.opcionEquipo, R.string.ajustes_equipo) {
             if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
                 abrirDestino(navegacion.intentEquipo(this)) { EquipoTarjeta(this).show() }
@@ -179,6 +189,7 @@ class AjustesActivity : AppCompatActivity() {
         binding.nombreNegocio.text = estado.nombreNegocio ?: if (estado.cargando || estado.hayNegocio) "" else getString(R.string.ajustes_sin_negocio)
         binding.rolUsuario.visibility = if (estado.rol != null && !estado.cargando) View.VISIBLE else View.GONE
         binding.opcionEditarNombre.root.isEnabled = !estado.cargando && estado.nombreUsuario != null
+        binding.opcionCambiarPassword.root.isEnabled = !estado.cargando && estado.nombreUsuario != null
         binding.rolUsuario.text = when (estado.rol) {
             Rol.DUENO -> getString(R.string.ajustes_rol_dueno)
             Rol.TRABAJADOR -> getString(R.string.ajustes_rol_trabajador)
