@@ -2,6 +2,9 @@ package com.example.hotdog.feature.ajustes
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.view.View
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
@@ -14,8 +17,10 @@ import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
+import com.example.hotdog.feature.ajustes.databinding.TarjetaSelectorModoBinding
+import com.example.hotdog.feature.clientes.ClientesTarjeta
+import com.example.hotdog.feature.equipo.EquipoTarjeta
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -38,7 +43,7 @@ class AjustesActivity : AppCompatActivity() {
         } else {
             BarraInferior.trabajo(this, binding.barraInferior, DesignR.id.pestana_ajustes)
         }
-        configurarOpciones(modoGestion)
+        configurarOpciones()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.estado.collect { mostrar(it) }
@@ -46,9 +51,18 @@ class AjustesActivity : AppCompatActivity() {
         }
     }
 
-    private fun configurarOpciones(modoGestion: Boolean) {
+    private fun configurarOpciones() {
         val navegacion = application as AjustesNavegacion
+        binding.botonSeleccionarNegocio.setOnClickListener {
+            startActivity(navegacion.intentOnboarding(this))
+        }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
+        opcion(binding.opcionGuia, R.string.ajustes_guia) {
+            mostrarInformacion(R.string.ajustes_guia, R.string.ajustes_guia_texto)
+        }
+        opcion(binding.opcionTerminos, R.string.ajustes_terminos) {
+            mostrarInformacion(R.string.ajustes_terminos, R.string.ajustes_terminos_pendientes)
+        }
         binding.botonCerrarSesion.setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.ajustes_cerrar_sesion)
@@ -79,21 +93,21 @@ class AjustesActivity : AppCompatActivity() {
         opcion(binding.opcionCambiarPassword, R.string.ajustes_cambiar_password) { CambiarPasswordTarjeta(this).show() }
         opcion(binding.opcionEquipo, R.string.ajustes_equipo) {
             if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
-                abrirDestino(navegacion.intentEquipo(this))
+                abrirDestino(navegacion.intentEquipo(this)) { EquipoTarjeta(this).show() }
             }
         }
         opcion(binding.opcionClientes, R.string.ajustes_clientes) {
             if (estadoActual.rol == Rol.DUENO && estadoActual.hayNegocio) {
-                abrirDestino(navegacion.intentClientes(this))
+                abrirDestino(navegacion.intentClientes(this)) { ClientesTarjeta(this).show() }
             }
         }
         opcion(binding.opcionCambiarNegocio, R.string.ajustes_cambiar_negocio) {
             startActivity(navegacion.intentOnboarding(this))
         }
-        if (modoGestion) {
-            opcion(binding.opcionModo, R.string.ajustes_modo_trabajo) { abrir(navegacion.intentModoTrabajo(this)) }
-        } else {
-            opcion(binding.opcionModo, R.string.ajustes_gestion) { abrir(navegacion.intentGestion(this)) }
+        opcion(binding.opcionModo, R.string.ajustes_selector_modo) {
+            if (estadoActual.mostrarAdministracion) {
+                seleccionarModo(navegacion)
+            }
         }
     }
 
@@ -107,14 +121,51 @@ class AjustesActivity : AppCompatActivity() {
         fila.root.setOnClickListener { accion() }
     }
 
-    private fun abrir(intent: Intent) {
+    private fun mostrarInformacion(@StringRes titulo: Int, @StringRes contenido: Int) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(titulo)
+            .setMessage(contenido)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+    }
+
+    private fun abrir(intent: Intent, modoGestion: Boolean) {
+        intent.putExtra(BarraInferior.EXTRA_MODO_GESTION, modoGestion)
         startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
         finish()
     }
 
-    private fun abrirDestino(intent: Intent?) {
+    private fun seleccionarModo(navegacion: AjustesNavegacion) {
+        val tarjeta = TarjetaSelectorModoBinding.inflate(layoutInflater)
+        tarjeta.grupoModos.check(
+            if (estadoActual.modoGestion) R.id.radioGestion else R.id.radioTrabajo
+        )
+        val gestion = if (estadoActual.hayAlertasInventario) {
+            val nombre = getString(R.string.ajustes_gestion)
+            SpannableString("$nombre ●").apply {
+                setSpan(
+                    ForegroundColorSpan(getColor(R.color.ajustes_alerta)),
+                    length - 1, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE,
+                )
+            }
+        } else getString(R.string.ajustes_gestion)
+        tarjeta.radioGestion.text = gestion
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.ajustes_selector_modo)
+            .setView(tarjeta.root)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.ajustes_abrir) { _, _ ->
+                if (estadoActual.mostrarAdministracion) {
+                    if (tarjeta.radioGestion.isChecked) abrir(navegacion.intentGestion(this), modoGestion = true)
+                    else abrir(navegacion.intentModoTrabajo(this), modoGestion = false)
+                }
+            }
+            .show()
+    }
+
+    private fun abrirDestino(intent: Intent?, abrirTarjeta: () -> Unit) {
         if (intent == null) {
-            Snackbar.make(binding.raiz, R.string.ajustes_destino_no_disponible, Snackbar.LENGTH_SHORT).show()
+            abrirTarjeta()
         } else {
             startActivity(intent)
         }
@@ -138,21 +189,28 @@ class AjustesActivity : AppCompatActivity() {
         binding.opcionEditarNegocio.root.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.separadorEditarNegocio.visibility = if (editarNegocio) View.VISIBLE else View.GONE
         binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
+        binding.opcionModo.textoOpcion.text = getString(R.string.ajustes_selector_modo)
+        binding.opcionModo.textoValor.apply {
+            visibility = View.VISIBLE
+            text = getString(if (estado.modoGestion) R.string.ajustes_gestion else R.string.ajustes_modo_trabajo)
+            setTextColor(getColor(DesignR.color.text_muted))
+            contentDescription = null
+        }
         binding.separadorCambiarNegocio.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
         binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
-        binding.opcionModo.textoValor.apply {
-            visibility = if (estado.mostrarIndicadorInventario) View.VISIBLE else View.GONE
-            setText(R.string.ajustes_indicador_alerta)
-            setTextColor(getColor(R.color.ajustes_alerta))
-            contentDescription = getString(R.string.ajustes_alertas_inventario)
+        if (estado.mostrarIndicadorInventario) {
+            val modo = getString(if (estado.modoGestion) R.string.ajustes_gestion else R.string.ajustes_modo_trabajo)
+            binding.opcionModo.textoValor.text = getString(R.string.ajustes_modo_con_alerta, modo)
+            binding.opcionModo.textoValor.contentDescription = getString(R.string.ajustes_alertas_inventario)
         }
-        val mensaje = estado.mensajeError ?: if (!estado.hayNegocio && !estado.cargando) {
-            getString(R.string.ajustes_sin_negocio)
-        } else null
+        binding.avisoSinNegocio.visibility =
+            if (!estado.hayNegocio && !estado.cargando) View.VISIBLE else View.GONE
+        val mensaje = estado.mensajeError
         binding.mensajeEstado.apply {
             text = mensaje
             visibility = if (mensaje != null) View.VISIBLE else View.GONE
         }
     }
+
 }

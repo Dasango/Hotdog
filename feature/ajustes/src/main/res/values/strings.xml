@@ -3,6 +3,7 @@
     <string name="ajustes_titulo">Ajustes</string>
     <string name="ajustes_en_construccion">Pantalla en construcción</string>
     <string name="ajustes_sin_negocio">No hay un negocio activo</string>
+    <string name="ajustes_seleccionar_negocio">Seleccionar negocio</string>
     <string name="ajustes_error_carga">No se pudieron cargar los ajustes</string>
     <string name="ajustes_reintentar">Reintentar</string>
     <string name="ajustes_sin_nombre">Usuario</string>
@@ -11,6 +12,12 @@
     <string name="ajustes_cuenta">Cuenta</string>
     <string name="ajustes_negocio">Negocio</string>
     <string name="ajustes_administracion">Administración</string>
+    <string name="ajustes_ayuda">Ayuda</string>
+    <string name="ajustes_legal">Legal</string>
+    <string name="ajustes_guia">Guía rápida</string>
+    <string name="ajustes_guia_texto">En Cuenta puedes editar tu perfil. En Negocio puedes seleccionar otro negocio. Si eres dueño, puedes alternar entre Trabajo y Gestión y consultar Equipo y Clientes.</string>
+    <string name="ajustes_terminos">Términos y condiciones</string>
+    <string name="ajustes_terminos_pendientes">Los términos y condiciones aún no están disponibles en la aplicación.</string>
     <string name="ajustes_indicador_alerta">●</string>
     <string name="ajustes_alertas_inventario">Hay alertas de inventario</string>
     <string name="ajustes_editar_nombre">Editar nombre</string>
@@ -22,11 +29,14 @@
     <string name="ajustes_nombre_vacio">Escribe un nombre</string>
     <string name="ajustes_nombre_no_disponible">No se pudo guardar. El nombre puede estar ocupado.</string>
     <string name="ajustes_error_guardar">No se pudo guardar el cambio</string>
-    <string name="ajustes_destino_no_disponible">Esta pantalla aún no está disponible</string>
     <string name="ajustes_cambiar_password">Cambiar contraseña</string>
     <string name="ajustes_equipo">Equipo</string>
     <string name="ajustes_clientes">Clientes</string>
     <string name="ajustes_cambiar_negocio">Cambiar de negocio</string>
     <string name="ajustes_gestion">Gestión</string>
     <string name="ajustes_modo_trabajo">Modo trabajo</string>
+    <string name="ajustes_modo_actual">%1$s (actual)</string>
+    <string name="ajustes_selector_modo">Modo</string>
+    <string name="ajustes_abrir">Abrir</string>
+    <string name="ajustes_modo_con_alerta">%1$s · 🔴</string>
 </resources>
