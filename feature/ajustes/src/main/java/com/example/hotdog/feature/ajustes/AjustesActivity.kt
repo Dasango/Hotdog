@@ -29,6 +29,7 @@ class AjustesActivity : AppCompatActivity() {
         setContentView(binding.root)
         PantallaConEncabezado.aplicar(this, binding.raiz, binding.encabezado, R.string.ajustes_titulo)
         val modoGestion = BarraInferior.esModoGestion(this)
+        viewModel.establecerModoGestion(modoGestion)
         if (modoGestion) {
             BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_ajustes)
         } else {

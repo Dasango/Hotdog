@@ -3,6 +3,7 @@
     <string name="ajustes_titulo">Ajustes</string>
     <string name="ajustes_en_construccion">Pantalla en construcción</string>
     <string name="ajustes_sin_negocio">No hay un negocio activo</string>
+    <string name="ajustes_error_carga">No se pudieron cargar los ajustes</string>
     <string name="ajustes_editar_nombre">Editar nombre</string>
     <string name="ajustes_cambiar_password">Cambiar contraseña</string>
     <string name="ajustes_equipo">Equipo</string>
