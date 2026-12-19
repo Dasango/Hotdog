@@ -3,6 +3,80 @@
     <string name="productos_titulo">Productos</string>
     <string name="productos_en_construccion">Pantalla en construcción</string>
     <string name="productos_sin_negocio">No hay un negocio activo</string>
-    <string name="productos_formulario_producto_titulo">Producto</string>
-    <string name="productos_formulario_categoria_titulo">Categoría</string>
+    <string name="productos_ir_onboarding">Ir a Mis negocios</string>
+    <string name="productos_acceso_denegado">Esta sección es exclusiva del dueño</string>
+    <string name="productos_volver_trabajo">Volver a Modo Trabajo</string>
+    <string name="productos_navegacion_no_disponible">La navegación todavía no está disponible</string>
+
+    <string name="productos_vista_productos">Productos</string>
+    <string name="productos_vista_categorias">Categorías</string>
+    <string name="productos_buscar_productos">Buscar productos</string>
+    <string name="productos_buscar_categorias">Buscar categorías</string>
+    <string name="productos_todas">Todas</string>
+    <string name="productos_limpiar_filtros">Limpiar filtros</string>
+    <string name="productos_nuevo_producto">Nuevo producto</string>
+    <string name="productos_nueva_categoria">Nueva categoría</string>
+    <string name="productos_editar">Editar</string>
+    <string name="productos_desactivar">Desactivar</string>
+
+    <string name="productos_vacio_sin_categorias">1. Crea tu primera categoría para organizar el menú</string>
+    <string name="productos_vacio_sin_productos">2. ¡Listo! Ahora crea tu primer producto</string>
+    <string name="productos_vacio_sin_resultados">Sin resultados para estos filtros</string>
+    <string name="productos_vacio_categorias_sin_resultados">Sin categorías para esta búsqueda</string>
+    <string name="productos_sin_ingredientes">Sin ingredientes</string>
+    <string name="productos_item_no_disponible">Ítem no disponible</string>
+    <string name="productos_ingrediente_resumen">%1$s × %2$s</string>
+
+    <string name="productos_confirmar_desactivar_producto_titulo">Desactivar producto</string>
+    <string name="productos_confirmar_desactivar_producto_mensaje">El producto dejará de mostrarse en el menú y en la lista. Los pedidos anteriores no cambiarán.</string>
+    <string name="productos_confirmar_desactivar_categoria_titulo">Desactivar categoría</string>
+    <string name="productos_confirmar_desactivar_categoria_mensaje">Los productos de esta categoría dejarán de mostrarse en el menú.</string>
+    <string name="productos_confirmar">Desactivar</string>
+    <string name="productos_cancelar">Cancelar</string>
+    <string name="productos_cerrar">Cerrar</string>
+    <string name="productos_guardar">Guardar</string>
+
+    <string name="productos_formulario_categoria_nueva">Nueva categoría</string>
+    <string name="productos_formulario_categoria_editar">Editar categoría</string>
+    <string name="productos_campo_nombre">Nombre</string>
+    <string name="productos_formulario_producto_nuevo">Nuevo producto</string>
+    <string name="productos_formulario_producto_editar">Editar producto</string>
+    <string name="productos_campo_precio">Precio</string>
+    <string name="productos_campo_categoria">Categoría</string>
+    <string name="productos_sin_categoria_formulario">Primero crea una categoría para este producto</string>
+    <string name="productos_seccion_ingredientes">Ingredientes</string>
+    <string name="productos_ingredientes_ayuda">Opcionales. Si no agregas ingredientes, el producto no descuenta inventario.</string>
+    <string name="productos_campo_cantidad">Cantidad</string>
+    <string name="productos_agregar_ingrediente">Agregar ingrediente</string>
+    <string name="productos_quitar">Quitar</string>
+    <string name="productos_disponibles">Disponibles</string>
+    <string name="productos_crear_item_stock">Crear nuevo ítem de inventario</string>
+    <string name="productos_item_stock_nombre">Nombre del ítem</string>
+    <string name="productos_item_stock_unidad">Unidad</string>
+    <string name="productos_item_stock_unidad_hint">unidad, porción, g</string>
+    <string name="productos_item_stock_alerta">Alerta mínima</string>
+    <string name="productos_item_stock_extra">Vendible como extra</string>
+    <string name="productos_item_stock_precio_extra">Precio del extra</string>
+    <string name="productos_item_stock_crear">Crear ítem</string>
+    <string name="productos_desactivar_producto">Desactivar producto</string>
+
+    <string name="productos_error_generico">No se pudo guardar el cambio</string>
+    <string name="productos_error_categoria_nombre">Escribe el nombre de la categoría</string>
+    <string name="productos_error_categoria_duplicada">Ya existe una categoría con ese nombre</string>
+    <string name="productos_error_producto_nombre">Escribe el nombre del producto</string>
+    <string name="productos_error_producto_categoria">Selecciona una categoría</string>
+    <string name="productos_error_producto_precio">Escribe un precio válido</string>
+    <string name="productos_error_ingrediente_repetido">No repitas un ingrediente</string>
+    <string name="productos_error_ingrediente_no_disponible">Selecciona un ingrediente disponible</string>
+    <string name="productos_error_ingrediente_cantidad">La cantidad del ingrediente debe ser mayor a 0</string>
+    <string name="productos_error_item_nombre">Escribe el nombre del ítem de inventario</string>
+    <string name="productos_error_item_unidad">Escribe la unidad del ítem de inventario</string>
+    <string name="productos_error_item_alerta">Escribe una alerta mínima válida</string>
+    <string name="productos_error_item_extra">Escribe un precio de extra válido</string>
+
+    <string name="productos_categoria_guardada">Categoría guardada</string>
+    <string name="productos_producto_guardado">Producto guardado</string>
+    <string name="productos_item_creado">Ítem de inventario creado</string>
+    <string name="productos_producto_desactivado">Producto desactivado</string>
+    <string name="productos_categoria_desactivada">Categoría desactivada</string>
 </resources>

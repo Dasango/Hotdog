@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="productos_chip_alto">40dp</dimen>
+    <dimen name="productos_boton_compacto_alto">40dp</dimen>
+    <dimen name="productos_lista_espacio_inferior">96dp</dimen>
+    <dimen name="productos_ingrediente_cantidad_ancho">96dp</dimen>
+</resources>
