@@ -4,6 +4,14 @@
     <string name="ajustes_en_construccion">Pantalla en construcción</string>
     <string name="ajustes_sin_negocio">No hay un negocio activo</string>
     <string name="ajustes_error_carga">No se pudieron cargar los ajustes</string>
+    <string name="ajustes_sin_nombre">Usuario</string>
+    <string name="ajustes_rol_dueno">Rol: Dueño</string>
+    <string name="ajustes_rol_trabajador">Rol: Trabajador</string>
+    <string name="ajustes_cuenta">Cuenta</string>
+    <string name="ajustes_negocio">Negocio</string>
+    <string name="ajustes_administracion">Administración</string>
+    <string name="ajustes_indicador_alerta">●</string>
+    <string name="ajustes_alertas_inventario">Hay alertas de inventario</string>
     <string name="ajustes_editar_nombre">Editar nombre</string>
     <string name="ajustes_cambiar_password">Cambiar contraseña</string>
     <string name="ajustes_equipo">Equipo</string>

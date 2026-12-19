@@ -2,6 +2,7 @@ package com.example.hotdog.feature.ajustes
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.viewModels
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -10,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.hotdog.core.designsystem.BarraInferior
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
+import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.designsystem.databinding.IncludeFilaOpcionBinding
 import com.example.hotdog.feature.ajustes.databinding.ActivityAjustesBinding
 import com.example.hotdog.feature.clientes.ClientesTarjeta
@@ -70,8 +72,30 @@ class AjustesActivity : AppCompatActivity() {
     }
 
     private fun mostrar(estado: AjustesEstado) {
-        binding.vistaVacia.textoVacio.setText(
-            if (estado.hayNegocio) R.string.ajustes_en_construccion else R.string.ajustes_sin_negocio
-        )
+        binding.nombreUsuario.text = estado.nombreUsuario ?: getString(R.string.ajustes_sin_nombre)
+        binding.nombreNegocio.text = estado.nombreNegocio ?: getString(R.string.ajustes_sin_negocio)
+        binding.rolUsuario.visibility = if (estado.rol != null) View.VISIBLE else View.GONE
+        binding.rolUsuario.text = when (estado.rol) {
+            Rol.DUENO -> getString(R.string.ajustes_rol_dueno)
+            Rol.TRABAJADOR -> getString(R.string.ajustes_rol_trabajador)
+            else -> ""
+        }
+        val esDueno = estado.hayNegocio && estado.rol == Rol.DUENO && !estado.cargando
+        binding.opcionModo.root.visibility = if (esDueno) View.VISIBLE else View.GONE
+        binding.tituloAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
+        binding.seccionAdministracion.visibility = if (esDueno) View.VISIBLE else View.GONE
+        binding.opcionModo.textoValor.apply {
+            visibility = if (esDueno && estado.hayAlertasInventario) View.VISIBLE else View.GONE
+            setText(R.string.ajustes_indicador_alerta)
+            setTextColor(getColor(R.color.ajustes_alerta))
+            contentDescription = getString(R.string.ajustes_alertas_inventario)
+        }
+        val mensaje = estado.mensajeError ?: if (!estado.hayNegocio && !estado.cargando) {
+            getString(R.string.ajustes_sin_negocio)
+        } else null
+        binding.mensajeEstado.apply {
+            text = mensaje
+            visibility = if (mensaje != null) View.VISIBLE else View.GONE
+        }
     }
 }
