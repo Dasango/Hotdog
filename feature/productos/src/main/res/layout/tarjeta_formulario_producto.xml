@@ -3,6 +3,6 @@
     android:id="@+id/textoTitulo"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="@string/productos_formulario_producto_titulo"
+    android:text="@string/productos_formulario_producto_nuevo"
     android:textAlignment="viewStart"
     android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />

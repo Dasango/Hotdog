@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.hotdog.core.designsystem.BarraInferior
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.designsystem.ToastConIcono
+import com.example.hotdog.core.model.Categoria
 import com.example.hotdog.feature.productos.databinding.ActivityProductosBinding
 import com.example.hotdog.feature.productos.databinding.ItemChipCategoriaBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -35,10 +36,11 @@ class ProductosActivity : AppCompatActivity() {
     )
 
     private val adaptadorCategorias = CategoriaAdminAdapter(
-        alEditar = { abrirFormularioCategoria() },
+        alEditar = { categoria -> abrirFormularioCategoria(categoria) },
         alDesactivar = { categoria -> confirmarDesactivarCategoria(categoria.id) },
     )
 
+    private var tarjetaCategoria: FormularioCategoriaTarjeta? = null
     private var chipsMostrados: List<ChipUi> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -219,8 +221,13 @@ class ProductosActivity : AppCompatActivity() {
         FormularioProductoTarjeta(this).show()
     }
 
-    private fun abrirFormularioCategoria() {
-        FormularioCategoriaTarjeta(this).show()
+    private fun abrirFormularioCategoria(categoria: Categoria? = null) {
+        val tarjeta = FormularioCategoriaTarjeta(this, viewModel, categoria)
+        tarjetaCategoria = tarjeta
+        tarjeta.setOnDismissListener {
+            if (tarjetaCategoria === tarjeta) tarjetaCategoria = null
+        }
+        tarjeta.show()
     }
 
     private fun confirmarDesactivarProducto(id: String) {
@@ -252,8 +259,10 @@ class ProductosActivity : AppCompatActivity() {
     private fun manejarEvento(evento: ProductosEvento) {
         when (evento) {
             is ProductosEvento.Error -> ToastConIcono.triste(this, evento.mensaje)
-            ProductosEvento.CategoriaGuardada ->
+            ProductosEvento.CategoriaGuardada -> {
                 ToastConIcono.feliz(this, R.string.productos_categoria_guardada)
+                tarjetaCategoria?.dismiss()
+            }
             ProductosEvento.ProductoGuardado ->
                 ToastConIcono.feliz(this, R.string.productos_producto_guardado)
             is ProductosEvento.ItemStockCreado ->
