@@ -9,6 +9,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
+import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.feature.onboarding.databinding.ActivityOnboardingBinding
 import com.example.hotdog.feature.onboarding.databinding.ItemNegocioBinding
@@ -59,6 +60,7 @@ class OnboardingActivity : AppCompatActivity() {
         binding.textoSubtitulo.isVisible = estado.mostrarContenido
         binding.seccionNegocios.isVisible = estado.mostrarContenido && estado.hayNegocios
         binding.seccionAcciones.isVisible = estado.mostrarContenido
+        binding.progresoAccion.isVisible = estado.mostrarContenido && estado.cambiandoNegocio
 
         if (estado.mostrarContenido) {
             binding.textoSubtitulo.setText(
@@ -68,22 +70,36 @@ class OnboardingActivity : AppCompatActivity() {
             binding.textoTituloAcciones.isVisible = estado.hayNegocios
             mostrarNegocios(estado)
         }
+        val habilitado = !estado.cambiandoNegocio
+        binding.botonCrearNegocio.isEnabled = habilitado
+        binding.botonUnirse.isEnabled = habilitado
     }
 
     private fun mostrarNegocios(estado: OnboardingEstado) {
-        if (negociosPintados == estado.negocios) return
-        negociosPintados = estado.negocios
-        binding.listaNegocios.removeAllViews()
-        estado.negocios.forEach { negocio ->
-            val fila = ItemNegocioBinding.inflate(layoutInflater, binding.listaNegocios, false)
-            fila.nombreNegocio.text = negocio.nombre
-            fila.rolNegocio.text = getString(
-                if (negocio.rol == Rol.DUENO) R.string.onboarding_rol_dueno
-                else R.string.onboarding_rol_trabajador
-            )
-            fila.etiquetaUltimoUso.isVisible = negocio.esUltimoUsado
-            binding.listaNegocios.addView(fila.root)
+        if (negociosPintados != estado.negocios) {
+            negociosPintados = estado.negocios
+            binding.listaNegocios.removeAllViews()
+            estado.negocios.forEach { negocio ->
+                val fila = ItemNegocioBinding.inflate(layoutInflater, binding.listaNegocios, false)
+                fila.nombreNegocio.text = negocio.nombre
+                fila.rolNegocio.text = getString(
+                    if (negocio.rol == Rol.DUENO) R.string.onboarding_rol_dueno
+                    else R.string.onboarding_rol_trabajador
+                )
+                fila.etiquetaUltimoUso.isVisible = negocio.esUltimoUsado
+                fila.root.setOnClickListener {
+                    viewModel.entrar(negocio.id, ::alIntentarEntrar)
+                }
+                binding.listaNegocios.addView(fila.root)
+            }
         }
+        for (indice in 0 until binding.listaNegocios.childCount) {
+            binding.listaNegocios.getChildAt(indice).isEnabled = !estado.cambiandoNegocio
+        }
+    }
+
+    private fun alIntentarEntrar(error: Int?) {
+        if (error == null) abrirMenu() else ToastConIcono.triste(this, error)
     }
 
     private fun abrirMenu() {

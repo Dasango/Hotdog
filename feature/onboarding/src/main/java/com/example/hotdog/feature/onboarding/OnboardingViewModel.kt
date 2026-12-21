@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -24,6 +23,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
 
     private val dependencias = application as OnboardingDependencias
     private val revision = MutableStateFlow(0)
+    private val cambiandoNegocio = MutableStateFlow(false)
 
     private val datos: StateFlow<DatosOnboarding> = revision
         .flatMapLatest {
@@ -67,22 +67,42 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DatosOnboarding(cargando = true))
 
-    val estado: StateFlow<OnboardingEstado> = datos
-        .map { datos ->
-            val ultimoNegocioId = dependencias.sesion.ultimoNegocioId
-            OnboardingEstado(
-                cargando = datos.cargando,
-                nombreUsuario = datos.nombreUsuario,
-                negocios = datos.negocios.map { negocio ->
-                    negocio.copy(esUltimoUsado = negocio.id == ultimoNegocioId)
-                },
-                mensajeError = datos.mensajeError,
-            )
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), OnboardingEstado())
+    val estado: StateFlow<OnboardingEstado> = combine(
+        datos,
+        cambiandoNegocio,
+    ) { datos, cambiando ->
+        val ultimoNegocioId = dependencias.sesion.ultimoNegocioId
+        OnboardingEstado(
+            cargando = datos.cargando,
+            nombreUsuario = datos.nombreUsuario,
+            negocios = datos.negocios.map { negocio ->
+                negocio.copy(esUltimoUsado = negocio.id == ultimoNegocioId)
+            },
+            cambiandoNegocio = cambiando,
+            mensajeError = datos.mensajeError,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), OnboardingEstado())
 
     fun recargar() {
         revision.update { it + 1 }
+    }
+
+    fun entrar(negocioId: String, resultado: (Int?) -> Unit) {
+        if (cambiandoNegocio.value) return
+        cambiandoNegocio.value = true
+        viewModelScope.launch {
+            val error = try {
+                if (dependencias.cambiarNegocio(negocioId)) null
+                else R.string.onboarding_error_entrar
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                R.string.onboarding_error_entrar
+            } finally {
+                cambiandoNegocio.value = false
+            }
+            resultado(error)
+        }
     }
 
     fun crearNegocio(nombre: String, resultado: (Int?) -> Unit) {

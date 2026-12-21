@@ -4,6 +4,7 @@ data class OnboardingEstado(
     val cargando: Boolean = true,
     val nombreUsuario: String? = null,
     val negocios: List<NegocioOnboarding> = emptyList(),
+    val cambiandoNegocio: Boolean = false,
     val mensajeError: String? = null,
 ) {
     val hayNegocios: Boolean

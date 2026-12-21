@@ -23,6 +23,7 @@
     <string name="onboarding_codigo_invalido">El código no existe o ya expiró</string>
     <string name="onboarding_codigo_ya_miembro">Ya perteneces a este negocio</string>
     <string name="onboarding_error_unirse">No se pudo unir al negocio. Inténtalo de nuevo.</string>
+    <string name="onboarding_error_entrar">No se pudo entrar al negocio</string>
     <string name="onboarding_error_carga">No se pudieron cargar tus negocios</string>
     <string name="onboarding_reintentar">Reintentar</string>
     <string name="onboarding_rol_dueno">Dueño</string>
