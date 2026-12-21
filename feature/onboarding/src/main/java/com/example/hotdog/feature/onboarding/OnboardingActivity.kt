@@ -111,6 +111,13 @@ class OnboardingActivity : AppCompatActivity() {
                     else R.string.onboarding_rol_trabajador
                 )
                 fila.etiquetaUltimoUso.isVisible = negocio.esUltimoUsado
+                val esDueno = negocio.rol == Rol.DUENO
+                fila.botonCodigo.isVisible = esDueno
+                if (esDueno) {
+                    fila.botonCodigo.setOnClickListener {
+                        InvitarCodigoTarjeta(this, negocio.id).show()
+                    }
+                }
                 fila.root.setOnClickListener {
                     viewModel.entrar(negocio.id, ::alIntentarEntrar)
                 }
@@ -118,7 +125,10 @@ class OnboardingActivity : AppCompatActivity() {
             }
         }
         for (indice in 0 until binding.listaNegocios.childCount) {
-            binding.listaNegocios.getChildAt(indice).isEnabled = !estado.cambiandoNegocio
+            binding.listaNegocios.getChildAt(indice).apply {
+                isEnabled = !estado.cambiandoNegocio
+                findViewById<android.view.View>(R.id.botonCodigo)?.isEnabled = !estado.cambiandoNegocio
+            }
         }
     }
 

@@ -68,6 +68,19 @@
             </LinearLayout>
         </LinearLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCodigo"
+            style="@style/Widget.Hotdog.Button.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:minWidth="0dp"
+            android:minHeight="40dp"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:text="@string/onboarding_codigo"
+            android:visibility="gone" />
+
         <ImageView
             android:layout_width="@dimen/barra_icono"
             android:layout_height="@dimen/barra_icono"
