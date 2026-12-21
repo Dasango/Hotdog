@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="onboarding_titulo">Mis negocios</string>
-    <string name="onboarding_en_construccion">Pantalla en construcción</string>
-    <string name="onboarding_sin_negocio">Pantalla en construcción</string>
+    <string name="onboarding_saludo">Hola, %1$s</string>
+    <string name="onboarding_saludo_generico">Hola</string>
+    <string name="onboarding_subtitulo_negocios">Elige un negocio para entrar.</string>
+    <string name="onboarding_subtitulo_nuevo">Crea tu primer negocio o únete a uno con un código de invitación.</string>
+    <string name="onboarding_tus_negocios">Tus negocios</string>
+    <string name="onboarding_otro_negocio">Crea o únete a otro negocio</string>
     <string name="onboarding_crear_titulo">Crear negocio</string>
     <string name="onboarding_unirse_titulo">Unirse con código</string>
-    <string name="onboarding_invitar">Invitar con código</string>
+    <string name="onboarding_error_carga">No se pudieron cargar tus negocios</string>
+    <string name="onboarding_reintentar">Reintentar</string>
+    <string name="onboarding_rol_dueno">Dueño</string>
+    <string name="onboarding_rol_trabajador">Trabajador</string>
+    <string name="onboarding_ultimo_usado">Último usado</string>
 </resources>

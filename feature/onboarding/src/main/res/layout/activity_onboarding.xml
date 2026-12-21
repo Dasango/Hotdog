@@ -32,35 +32,105 @@
             android:paddingEnd="@dimen/space_xl"
             android:paddingBottom="@dimen/space_xl">
 
-            <include
-                android:id="@+id/vistaVacia"
-                layout="@layout/include_estado_vacio"
+            <TextView
+                android:id="@+id/textoSaludo"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+
+            <TextView
+                android:id="@+id/textoSubtitulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+                android:textColor="@color/text_muted"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/progresoCarga"
+                style="@style/Widget.Hotdog.Cargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/space_xl"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/textoError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+                android:textColor="@color/brand_rust"
+                android:visibility="gone" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonCrearNegocio"
+                android:id="@+id/botonReintentar"
                 style="@style/Widget.Hotdog.Button.Secundario"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/button_height"
                 android:layout_marginTop="@dimen/space_md"
-                android:text="@string/onboarding_crear_titulo" />
+                android:text="@string/onboarding_reintentar"
+                android:visibility="gone" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonUnirse"
-                style="@style/Widget.Hotdog.Button.Secundario"
+            <LinearLayout
+                android:id="@+id/seccionNegocios"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/space_md"
-                android:text="@string/onboarding_unirse_titulo" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonInvitar"
-                style="@style/Widget.Hotdog.Button.Secundario"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/onboarding_tus_negocios"
+                    android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/listaNegocios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/seccionAcciones"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/button_height"
-                android:layout_marginTop="@dimen/space_md"
-                android:text="@string/onboarding_invitar" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/textoTituloAcciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/onboarding_otro_negocio"
+                    android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botonCrearNegocio"
+                    style="@style/Widget.Hotdog.Button.Primario"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="@string/onboarding_crear_titulo" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botonUnirse"
+                    style="@style/Widget.Hotdog.Button.Secundario"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:text="@string/onboarding_unirse_titulo" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
