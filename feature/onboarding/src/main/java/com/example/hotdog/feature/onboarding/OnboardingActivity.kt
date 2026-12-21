@@ -11,6 +11,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.core.model.Rol
+import com.example.hotdog.feature.equipo.EquipoTarjeta
+import com.example.hotdog.feature.equipo.InvitarCodigoTarjeta
 import com.example.hotdog.feature.onboarding.databinding.ActivityOnboardingBinding
 import com.example.hotdog.feature.onboarding.databinding.ItemNegocioBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -42,6 +44,10 @@ class OnboardingActivity : AppCompatActivity() {
         binding.botonUnirse.setOnClickListener {
             UnirseNegocioTarjeta(this, viewModel::unirseConCodigo, ::abrirMenu).show()
         }
+        binding.opcionInvitar.textoOpcion.setText(R.string.onboarding_invitar)
+        binding.opcionInvitar.root.setOnClickListener { InvitarCodigoTarjeta(this).show() }
+        binding.opcionEquipo.textoOpcion.setText(R.string.onboarding_equipo)
+        binding.opcionEquipo.root.setOnClickListener { EquipoTarjeta(this).show() }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
         binding.botonCerrarSesion.setOnClickListener { confirmarCierre() }
     }
@@ -74,6 +80,7 @@ class OnboardingActivity : AppCompatActivity() {
         binding.textoSubtitulo.isVisible = estado.mostrarContenido
         binding.seccionNegocios.isVisible = estado.mostrarContenido && estado.hayNegocios
         binding.seccionAcciones.isVisible = estado.mostrarContenido
+        binding.seccionAdministracion.isVisible = estado.mostrarAdministracion
         binding.progresoAccion.isVisible = estado.mostrarContenido && estado.cambiandoNegocio
 
         if (estado.mostrarContenido) {
@@ -87,6 +94,8 @@ class OnboardingActivity : AppCompatActivity() {
         val habilitado = !estado.cambiandoNegocio
         binding.botonCrearNegocio.isEnabled = habilitado
         binding.botonUnirse.isEnabled = habilitado
+        binding.opcionInvitar.root.isEnabled = habilitado
+        binding.opcionEquipo.root.isEnabled = habilitado
         binding.botonCerrarSesion.isEnabled = habilitado
     }
 

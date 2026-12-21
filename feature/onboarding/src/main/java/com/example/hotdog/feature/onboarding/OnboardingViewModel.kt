@@ -69,8 +69,10 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
 
     val estado: StateFlow<OnboardingEstado> = combine(
         datos,
+        dependencias.sesion.negocioActivo,
+        dependencias.sesion.rolActivo,
         cambiandoNegocio,
-    ) { datos, cambiando ->
+    ) { datos, negocioActivoId, rolActivo, cambiando ->
         val ultimoNegocioId = dependencias.sesion.ultimoNegocioId
         OnboardingEstado(
             cargando = datos.cargando,
@@ -78,6 +80,8 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
             negocios = datos.negocios.map { negocio ->
                 negocio.copy(esUltimoUsado = negocio.id == ultimoNegocioId)
             },
+            negocioActivoId = negocioActivoId,
+            rolActivo = rolActivo,
             cambiandoNegocio = cambiando,
             mensajeError = datos.mensajeError,
         )
@@ -127,7 +131,8 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    fun unirseConCodigo(codigo: String, resultado: (Int?) -> Unit) {        val normalizado = codigo.trim().uppercase()
+    fun unirseConCodigo(codigo: String, resultado: (Int?) -> Unit) {
+        val normalizado = codigo.trim().uppercase()
         if (!FORMATO_CODIGO.matches(normalizado)) {
             resultado(R.string.onboarding_codigo_formato)
             return
