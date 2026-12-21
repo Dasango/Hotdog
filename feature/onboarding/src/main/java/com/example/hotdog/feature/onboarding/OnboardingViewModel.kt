@@ -127,8 +127,7 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
-    fun unirseConCodigo(codigo: String, resultado: (Int?) -> Unit) {
-        val normalizado = codigo.trim().uppercase()
+    fun unirseConCodigo(codigo: String, resultado: (Int?) -> Unit) {        val normalizado = codigo.trim().uppercase()
         if (!FORMATO_CODIGO.matches(normalizado)) {
             resultado(R.string.onboarding_codigo_formato)
             return
@@ -148,6 +147,10 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
             }
             resultado(error)
         }
+    }
+
+    fun cerrarSesion() {
+        dependencias.sesion.cerrarSesion()
     }
 
     private suspend fun unirse(usuarioId: String, codigo: String): Int? {

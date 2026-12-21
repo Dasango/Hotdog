@@ -13,6 +13,7 @@ import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.feature.onboarding.databinding.ActivityOnboardingBinding
 import com.example.hotdog.feature.onboarding.databinding.ItemNegocioBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class OnboardingActivity : AppCompatActivity() {
@@ -42,6 +43,19 @@ class OnboardingActivity : AppCompatActivity() {
             UnirseNegocioTarjeta(this, viewModel::unirseConCodigo, ::abrirMenu).show()
         }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
+        binding.botonCerrarSesion.setOnClickListener { confirmarCierre() }
+    }
+
+    private fun confirmarCierre() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.onboarding_cerrar_sesion)
+            .setMessage(R.string.onboarding_confirmar_cierre)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.onboarding_cerrar_sesion) { _, _ ->
+                viewModel.cerrarSesion()
+                abrirLogin()
+            }
+            .show()
     }
 
     private fun mostrar(estado: OnboardingEstado) {
@@ -73,6 +87,7 @@ class OnboardingActivity : AppCompatActivity() {
         val habilitado = !estado.cambiandoNegocio
         binding.botonCrearNegocio.isEnabled = habilitado
         binding.botonUnirse.isEnabled = habilitado
+        binding.botonCerrarSesion.isEnabled = habilitado
     }
 
     private fun mostrarNegocios(estado: OnboardingEstado) {
@@ -106,6 +121,15 @@ class OnboardingActivity : AppCompatActivity() {
         val navegacion = application as OnboardingNavegacion
         startActivity(
             navegacion.intentMenu(this)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        finish()
+    }
+
+    private fun abrirLogin() {
+        val navegacion = application as OnboardingNavegacion
+        startActivity(
+            navegacion.intentLogin(this)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         )
         finish()
