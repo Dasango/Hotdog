@@ -40,5 +40,17 @@
                 android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
                 android:textColor="@color/text_muted" />
         </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonQuitar"
+            style="@style/Widget.Hotdog.Button.Destructivo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_sm"
+            android:minHeight="40dp"
+            android:paddingStart="@dimen/space_md"
+            android:paddingEnd="@dimen/space_md"
+            android:text="@string/equipo_quitar"
+            android:visibility="gone" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

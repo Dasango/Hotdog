@@ -4,10 +4,12 @@ import android.content.Context
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import com.example.hotdog.core.designsystem.TarjetaInferior
+import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.core.model.Rol
 import com.example.hotdog.core.model.Usuario
 import com.example.hotdog.feature.equipo.databinding.ItemMiembroEquipoBinding
 import com.example.hotdog.feature.equipo.databinding.TarjetaEquipoBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 
 class EquipoTarjeta(context: Context) : TarjetaInferior(context) {
 
+    private val contexto = context
     private val dependencias = context.applicationContext as EquipoDependencias
     private val binding = TarjetaEquipoBinding.inflate(layoutInflater)
     private val alcance = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -53,7 +56,7 @@ class EquipoTarjeta(context: Context) : TarjetaInferior(context) {
                             ?.rol ?: Rol.TRABAJADOR
                         MiembroEquipo(usuario, rol)
                     }
-                    mostrarMiembros(miembros)
+                    mostrarMiembros(negocioId, usuarioId, miembros)
                 }
             } catch (cancelacion: CancellationException) {
                 throw cancelacion
@@ -78,7 +81,11 @@ class EquipoTarjeta(context: Context) : TarjetaInferior(context) {
         binding.botonReintentarEquipo.isVisible = true
     }
 
-    private fun mostrarMiembros(miembros: List<MiembroEquipo>) {
+    private fun mostrarMiembros(
+        negocioId: String,
+        usuarioId: String,
+        miembros: List<MiembroEquipo>,
+    ) {
         binding.progresoEquipo.isVisible = false
         binding.textoErrorEquipo.isVisible = false
         binding.botonReintentarEquipo.isVisible = false
@@ -100,7 +107,38 @@ class EquipoTarjeta(context: Context) : TarjetaInferior(context) {
                 if (miembro.rol == Rol.DUENO) R.string.equipo_rol_dueno
                 else R.string.equipo_rol_trabajador
             )
+            val puedeQuitar = miembro.usuario.id != usuarioId && miembro.rol != Rol.DUENO
+            fila.botonQuitar.isVisible = puedeQuitar
+            if (puedeQuitar) {
+                fila.botonQuitar.setOnClickListener {
+                    confirmarQuitar(negocioId, miembro.usuario)
+                }
+            }
             binding.listaMiembros.addView(fila.root)
+        }
+    }
+
+    private fun confirmarQuitar(negocioId: String, usuario: Usuario) {
+        MaterialAlertDialogBuilder(contexto)
+            .setTitle(R.string.equipo_quitar_titulo)
+            .setMessage(contexto.getString(R.string.equipo_quitar_mensaje, usuario.nombre))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.equipo_quitar_confirmar) { _, _ ->
+                quitarMiembro(negocioId, usuario)
+            }
+            .show()
+    }
+
+    private fun quitarMiembro(negocioId: String, usuario: Usuario) {
+        alcance.launch {
+            try {
+                dependencias.negocioRepository.desactivarMiembro(usuario.id, negocioId)
+                ToastConIcono.feliz(contexto, R.string.equipo_miembro_quitado)
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                ToastConIcono.triste(contexto, R.string.equipo_error_quitar)
+            }
         }
     }
 

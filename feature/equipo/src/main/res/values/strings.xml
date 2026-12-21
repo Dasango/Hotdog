@@ -5,7 +5,13 @@
     <string name="equipo_reintentar">Reintentar</string>
     <string name="equipo_rol_dueno">Dueño</string>
     <string name="equipo_rol_trabajador">Trabajador</string>
+    <string name="equipo_quitar">Quitar</string>
+    <string name="equipo_quitar_titulo">Quitar miembro</string>
+    <string name="equipo_quitar_mensaje">¿Quieres quitar a %1$s del equipo?</string>
+    <string name="equipo_quitar_confirmar">Quitar</string>
+    <string name="equipo_miembro_quitado">Miembro quitado del equipo</string>
     <string name="equipo_error_carga">No se pudo cargar el equipo</string>
+    <string name="equipo_error_quitar">No se pudo quitar al miembro</string>
     <string name="equipo_sin_negocio">No hay un negocio activo</string>
     <string name="equipo_solo_dueno">Solo el dueño puede administrar el equipo</string>
     <string name="equipo_vacio">Aún no hay empleados.\nComparte tu código de invitación para que se unan a tu negocio.</string>
