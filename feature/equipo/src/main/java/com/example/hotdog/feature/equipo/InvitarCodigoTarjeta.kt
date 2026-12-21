@@ -18,7 +18,10 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
-class InvitarCodigoTarjeta(context: Context) : TarjetaInferior(context) {
+class InvitarCodigoTarjeta(
+    context: Context,
+    private val negocioIdSolicitado: String? = null,
+) : TarjetaInferior(context) {
 
     private val contexto = context
     private val dependencias = context.applicationContext as EquipoDependencias
@@ -37,13 +40,10 @@ class InvitarCodigoTarjeta(context: Context) : TarjetaInferior(context) {
     }
 
     private fun generarCodigo() {
-        val negocioId = dependencias.sesion.negocioActivoId
-        if (negocioId == null) {
+        val negocioId = negocioIdSolicitado ?: dependencias.sesion.negocioActivoId
+        val usuarioId = dependencias.sesion.usuarioId
+        if (negocioId == null || usuarioId == null) {
             mostrarError(R.string.equipo_sin_negocio)
-            return
-        }
-        if (dependencias.sesion.rol != Rol.DUENO) {
-            mostrarError(R.string.equipo_solo_dueno)
             return
         }
         codigo = null
@@ -52,6 +52,17 @@ class InvitarCodigoTarjeta(context: Context) : TarjetaInferior(context) {
         binding.textoErrorCodigo.isVisible = false
         binding.botonReintentarCodigo.isVisible = false
         alcance.launch {
+            val membresia = try {
+                dependencias.negocioRepository.obtenerMembresia(usuarioId, negocioId)
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                null
+            }
+            if (membresia?.activo != true || membresia.rol != Rol.DUENO) {
+                mostrarError(R.string.equipo_solo_dueno)
+                return@launch
+            }
             val invitacion = try {
                 dependencias.negocioRepository.crearInvitacion(
                     negocioId = negocioId,
