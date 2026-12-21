@@ -1,8 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/textoTitulo"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="@string/equipo_invitar_titulo"
-    android:textAlignment="viewStart"
-    android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/textoDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/equipo_invitar_descripcion"
+        android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+        android:textColor="@color/text_muted" />
+
+    <ProgressBar
+        android:id="@+id/progresoCodigo"
+        style="@style/Widget.Hotdog.Cargando"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_base"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/textoErrorCodigo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_base"
+        android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+        android:textColor="@color/brand_rust"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonReintentarCodigo"
+        style="@style/Widget.Hotdog.Button.Secundario"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="@dimen/space_md"
+        android:text="@string/equipo_reintentar"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/contenidoCodigo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_base"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/textoCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_contador"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:padding="@dimen/space_base"
+            android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+
+        <TextView
+            android:id="@+id/textoVigencia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_sm"
+            android:gravity="center"
+            android:text="@string/equipo_vigencia"
+            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+            android:textColor="@color/text_muted" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCopiar"
+            style="@style/Widget.Hotdog.Button.Secundario"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_xl"
+            android:text="@string/equipo_copiar" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botonCompartir"
+            style="@style/Widget.Hotdog.Button.Primario"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginTop="@dimen/space_md"
+            android:text="@string/equipo_compartir" />
+    </LinearLayout>
+</LinearLayout>

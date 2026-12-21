@@ -15,4 +15,12 @@
     <string name="equipo_sin_negocio">No hay un negocio activo</string>
     <string name="equipo_solo_dueno">Solo el dueño puede administrar el equipo</string>
     <string name="equipo_vacio">Aún no hay empleados.\nComparte tu código de invitación para que se unan a tu negocio.</string>
+    <string name="equipo_invitar_descripcion">Comparte este código con un trabajador para que se una a tu negocio.</string>
+    <string name="equipo_vigencia">Válido por 24 horas</string>
+    <string name="equipo_copiar">Copiar código</string>
+    <string name="equipo_compartir">Compartir</string>
+    <string name="equipo_compartir_titulo">Compartir código</string>
+    <string name="equipo_compartir_mensaje">Únete a mi negocio en Hotdog con el código %1$s</string>
+    <string name="equipo_codigo_copiado">Código copiado</string>
+    <string name="equipo_error_generar_codigo">No se pudo generar el código</string>
 </resources>

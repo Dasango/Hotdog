@@ -30,6 +30,9 @@ class EquipoTarjeta(context: Context) : TarjetaInferior(context) {
         ponerTitulo(R.string.equipo_titulo)
         ponerContenido(binding.root)
         binding.botonReintentarEquipo.setOnClickListener { cargarEquipo() }
+        binding.botonInvitarEquipo.setOnClickListener {
+            InvitarCodigoTarjeta(contexto).show()
+        }
         setOnDismissListener { alcance.cancel() }
         cargarEquipo()
     }
