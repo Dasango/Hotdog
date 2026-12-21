@@ -35,7 +35,7 @@ class UnirseNegocioTarjeta(
 
     @Suppress("DEPRECATION")
     override fun show() {
-        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
         super.show()
     }
 
