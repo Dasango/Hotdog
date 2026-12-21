@@ -15,6 +15,14 @@
     <string name="onboarding_error_crear">No se pudo crear el negocio. Inténtalo de nuevo.</string>
     <string name="onboarding_sin_sesion">No hay una sesión activa</string>
     <string name="onboarding_unirse_titulo">Unirse con código</string>
+    <string name="onboarding_unirse_descripcion">Ingresa el código que te compartió el dueño del negocio.</string>
+    <string name="onboarding_unirse_codigo_hint">HD-XXXX</string>
+    <string name="onboarding_unirse_confirmar">Unirme</string>
+    <string name="onboarding_codigo_vacio">Ingresa el código de invitación</string>
+    <string name="onboarding_codigo_formato">El código debe tener el formato HD-XXXX</string>
+    <string name="onboarding_codigo_invalido">El código no existe o ya expiró</string>
+    <string name="onboarding_codigo_ya_miembro">Ya perteneces a este negocio</string>
+    <string name="onboarding_error_unirse">No se pudo unir al negocio. Inténtalo de nuevo.</string>
     <string name="onboarding_error_carga">No se pudieron cargar tus negocios</string>
     <string name="onboarding_reintentar">Reintentar</string>
     <string name="onboarding_rol_dueno">Dueño</string>

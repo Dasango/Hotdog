@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -106,10 +107,88 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
 
+    fun unirseConCodigo(codigo: String, resultado: (Int?) -> Unit) {
+        val normalizado = codigo.trim().uppercase()
+        if (!FORMATO_CODIGO.matches(normalizado)) {
+            resultado(R.string.onboarding_codigo_formato)
+            return
+        }
+        val usuarioId = dependencias.sesion.usuarioId
+        if (usuarioId == null) {
+            resultado(R.string.onboarding_sin_sesion)
+            return
+        }
+        viewModelScope.launch {
+            val error = try {
+                unirse(usuarioId, normalizado)
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                R.string.onboarding_error_unirse
+            }
+            resultado(error)
+        }
+    }
+
+    private suspend fun unirse(usuarioId: String, codigo: String): Int? {
+        sincronizarMembresias(usuarioId)
+        val membresiasPrevias = dependencias.negocioRepository
+            .observarMembresiasDeUsuario(usuarioId)
+            .first()
+        val negocioActivoPrevio = dependencias.sesion.negocioActivoId
+        val membresia = dependencias.unirseConCodigo(codigo)
+            ?: return R.string.onboarding_codigo_invalido
+        val membresiaPrevia = membresiasPrevias.firstOrNull { it.negocioId == membresia.negocioId }
+        if (membresiaPrevia == null) return null
+
+        try {
+            if (membresiaPrevia.rol != membresia.rol) {
+                dependencias.negocioRepository.cambiarRol(
+                    usuarioId = usuarioId,
+                    negocioId = membresia.negocioId,
+                    rol = membresiaPrevia.rol,
+                )
+            }
+        } catch (cancelacion: CancellationException) {
+            throw cancelacion
+        } catch (_: Exception) {
+        }
+        restaurarNegocioActivo(negocioActivoPrevio)
+        return R.string.onboarding_codigo_ya_miembro
+    }
+
+    private suspend fun sincronizarMembresias(usuarioId: String) {
+        try {
+            dependencias.negocioRepository.sincronizarMembresias(usuarioId)
+        } catch (cancelacion: CancellationException) {
+            throw cancelacion
+        } catch (_: Exception) {
+        }
+    }
+
+    private suspend fun restaurarNegocioActivo(negocioId: String?) {
+        val restaurado = if (negocioId != null) {
+            try {
+                dependencias.cambiarNegocio(negocioId)
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                false
+            }
+        } else {
+            false
+        }
+        if (!restaurado) dependencias.sesion.salirDelNegocio()
+    }
+
     private data class DatosOnboarding(
         val cargando: Boolean = false,
         val nombreUsuario: String? = null,
         val negocios: List<NegocioOnboarding> = emptyList(),
         val mensajeError: String? = null,
     )
+
+    private companion object {
+        val FORMATO_CODIGO = Regex("^HD-[A-Z0-9]{4}$")
+    }
 }

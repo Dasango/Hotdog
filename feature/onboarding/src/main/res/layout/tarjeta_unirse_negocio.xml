@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/textoTitulo"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:text="@string/onboarding_unirse_titulo"
-    android:textAlignment="viewStart"
-    android:textAppearance="@style/TextAppearance.Hotdog.Titulo" />
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/textoDescripcion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_unirse_descripcion"
+        android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+        android:textColor="@color/text_muted" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/campoCodigo"
+        style="@style/Widget.Hotdog.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_base">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/inputCodigo"
+            style="@style/Widget.Hotdog.Input.Texto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/onboarding_unirse_codigo_hint"
+            android:imeOptions="actionDone"
+            android:inputType="textCapCharacters"
+            android:maxLength="7"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <ProgressBar
+        android:id="@+id/progresoUnirse"
+        style="@style/Widget.Hotdog.Cargando"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_base"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonUnirse"
+        style="@style/Widget.Hotdog.Button.Primario"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/button_height"
+        android:layout_marginTop="@dimen/space_xl"
+        android:text="@string/onboarding_unirse_confirmar" />
+</LinearLayout>

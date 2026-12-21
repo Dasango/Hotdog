@@ -37,7 +37,9 @@ class OnboardingActivity : AppCompatActivity() {
         binding.botonCrearNegocio.setOnClickListener {
             CrearNegocioTarjeta(this, viewModel::crearNegocio, ::abrirMenu).show()
         }
-        binding.botonUnirse.setOnClickListener { UnirseNegocioTarjeta(this).show() }
+        binding.botonUnirse.setOnClickListener {
+            UnirseNegocioTarjeta(this, viewModel::unirseConCodigo, ::abrirMenu).show()
+        }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
     }
 
