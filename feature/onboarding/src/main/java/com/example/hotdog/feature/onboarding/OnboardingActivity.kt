@@ -44,8 +44,6 @@ class OnboardingActivity : AppCompatActivity() {
         binding.botonUnirse.setOnClickListener {
             UnirseNegocioTarjeta(this, viewModel::unirseConCodigo, ::abrirMenu).show()
         }
-        binding.opcionInvitar.textoOpcion.setText(R.string.onboarding_invitar)
-        binding.opcionInvitar.root.setOnClickListener { InvitarCodigoTarjeta(this).show() }
         binding.opcionEquipo.textoOpcion.setText(R.string.onboarding_equipo)
         binding.opcionEquipo.root.setOnClickListener { EquipoTarjeta(this).show() }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
@@ -94,7 +92,6 @@ class OnboardingActivity : AppCompatActivity() {
         val habilitado = !estado.cambiandoNegocio
         binding.botonCrearNegocio.isEnabled = habilitado
         binding.botonUnirse.isEnabled = habilitado
-        binding.opcionInvitar.root.isEnabled = habilitado
         binding.opcionEquipo.root.isEnabled = habilitado
         binding.botonCerrarSesion.isEnabled = habilitado
     }

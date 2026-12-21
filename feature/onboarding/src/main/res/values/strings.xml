@@ -31,7 +31,6 @@
     <string name="onboarding_rol_trabajador">Trabajador</string>
     <string name="onboarding_ultimo_usado">Último usado</string>
     <string name="onboarding_codigo">Código</string>
-    <string name="onboarding_invitar">Invitar con código</string>
     <string name="onboarding_equipo">Equipo</string>
     <string name="onboarding_cerrar_sesion">Cerrar sesión</string>
     <string name="onboarding_confirmar_cierre">¿Quieres cerrar tu sesión?</string>

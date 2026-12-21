@@ -171,18 +171,6 @@
                         android:orientation="vertical">
 
                         <include
-                            android:id="@+id/opcionInvitar"
-                            layout="@layout/include_fila_opcion"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
-
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="@dimen/stroke_hairline"
-                            android:layout_marginHorizontal="@dimen/space_base"
-                            android:background="@color/surface_border" />
-
-                        <include
                             android:id="@+id/opcionEquipo"
                             layout="@layout/include_fila_opcion"
                             android:layout_width="match_parent"
