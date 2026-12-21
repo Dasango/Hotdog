@@ -33,9 +33,8 @@ class UnirseNegocioTarjeta(
         formulario.botonUnirse.setOnClickListener { unirseAlNegocio() }
     }
 
-    @Suppress("DEPRECATION")
     override fun show() {
-        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING)
+        window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN)
         super.show()
     }
 
