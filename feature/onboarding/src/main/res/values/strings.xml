@@ -1,9 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="onboarding_titulo">Mis negocios</string>
-    <string name="onboarding_en_construccion">Pantalla en construcción</string>
-    <string name="onboarding_sin_negocio">Pantalla en construcción</string>
+    <string name="onboarding_saludo">Hola, %1$s</string>
+    <string name="onboarding_saludo_generico">Hola</string>
+    <string name="onboarding_subtitulo_negocios">Elige un negocio para entrar.</string>
+    <string name="onboarding_subtitulo_nuevo">Crea tu primer negocio o únete a uno con un código de invitación.</string>
+    <string name="onboarding_tus_negocios">Tus negocios</string>
+    <string name="onboarding_otro_negocio">Crea o únete a otro negocio</string>
+    <string name="onboarding_administracion">Administración</string>
     <string name="onboarding_crear_titulo">Crear negocio</string>
+    <string name="onboarding_crear_descripcion">Escribe el nombre de tu negocio para empezar.</string>
+    <string name="onboarding_crear_nombre">Nombre del negocio</string>
+    <string name="onboarding_crear_confirmar">Crear negocio</string>
+    <string name="onboarding_nombre_vacio">Escribe un nombre para el negocio</string>
+    <string name="onboarding_error_crear">No se pudo crear el negocio. Inténtalo de nuevo.</string>
     <string name="onboarding_unirse_titulo">Unirse con código</string>
-    <string name="onboarding_invitar">Invitar con código</string>
+    <string name="onboarding_unirse_descripcion">Ingresa el código que te compartió el dueño del negocio.</string>
+    <string name="onboarding_unirse_codigo_hint">HD-XXXX</string>
+    <string name="onboarding_unirse_confirmar">Unirme</string>
+    <string name="onboarding_codigo_vacio">Ingresa el código de invitación</string>
+    <string name="onboarding_codigo_formato">El código debe tener el formato HD-XXXX</string>
+    <string name="onboarding_codigo_invalido">El código no existe o ya expiró</string>
+    <string name="onboarding_codigo_ya_miembro">Ya perteneces a este negocio</string>
+    <string name="onboarding_error_unirse">No se pudo unir al negocio. Inténtalo de nuevo.</string>
+    <string name="onboarding_sin_sesion">No hay una sesión activa</string>
+    <string name="onboarding_error_entrar">No se pudo entrar al negocio</string>
+    <string name="onboarding_error_carga">No se pudieron cargar tus negocios</string>
+    <string name="onboarding_reintentar">Reintentar</string>
+    <string name="onboarding_rol_dueno">Dueño</string>
+    <string name="onboarding_rol_trabajador">Trabajador</string>
+    <string name="onboarding_ultimo_usado">Último usado</string>
+    <string name="onboarding_codigo">Código</string>
+    <string name="onboarding_equipo">Equipo</string>
+    <string name="onboarding_cerrar_sesion">Cerrar sesión</string>
+    <string name="onboarding_confirmar_cierre">¿Quieres cerrar tu sesión?</string>
 </resources>
