@@ -3,6 +3,7 @@ package com.example.hotdog.feature.onboarding
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class OnboardingViewModel(application: Application) : AndroidViewModel(application) {
@@ -80,6 +82,28 @@ class OnboardingViewModel(application: Application) : AndroidViewModel(applicati
 
     fun recargar() {
         revision.update { it + 1 }
+    }
+
+    fun crearNegocio(nombre: String, resultado: (Int?) -> Unit) {
+        val limpio = nombre.trim()
+        if (limpio.isEmpty()) {
+            resultado(R.string.onboarding_nombre_vacio)
+            return
+        }
+        if (dependencias.sesion.usuarioId == null) {
+            resultado(R.string.onboarding_sin_sesion)
+            return
+        }
+        viewModelScope.launch {
+            val error = try {
+                if (dependencias.crearNegocio(limpio) == null) R.string.onboarding_error_crear else null
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                R.string.onboarding_error_crear
+            }
+            resultado(error)
+        }
     }
 
     private data class DatosOnboarding(

@@ -8,6 +8,12 @@
     <string name="onboarding_tus_negocios">Tus negocios</string>
     <string name="onboarding_otro_negocio">Crea o únete a otro negocio</string>
     <string name="onboarding_crear_titulo">Crear negocio</string>
+    <string name="onboarding_crear_descripcion">Escribe el nombre de tu negocio para empezar.</string>
+    <string name="onboarding_crear_nombre">Nombre del negocio</string>
+    <string name="onboarding_crear_confirmar">Crear negocio</string>
+    <string name="onboarding_nombre_vacio">Escribe un nombre para el negocio</string>
+    <string name="onboarding_error_crear">No se pudo crear el negocio. Inténtalo de nuevo.</string>
+    <string name="onboarding_sin_sesion">No hay una sesión activa</string>
     <string name="onboarding_unirse_titulo">Unirse con código</string>
     <string name="onboarding_error_carga">No se pudieron cargar tus negocios</string>
     <string name="onboarding_reintentar">Reintentar</string>

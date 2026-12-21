@@ -1,5 +1,6 @@
 package com.example.hotdog.feature.onboarding
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -33,7 +34,9 @@ class OnboardingActivity : AppCompatActivity() {
     }
 
     private fun configurarAcciones() {
-        binding.botonCrearNegocio.setOnClickListener { CrearNegocioTarjeta(this).show() }
+        binding.botonCrearNegocio.setOnClickListener {
+            CrearNegocioTarjeta(this, viewModel::crearNegocio, ::abrirMenu).show()
+        }
         binding.botonUnirse.setOnClickListener { UnirseNegocioTarjeta(this).show() }
         binding.botonReintentar.setOnClickListener { viewModel.recargar() }
     }
@@ -79,5 +82,14 @@ class OnboardingActivity : AppCompatActivity() {
             fila.etiquetaUltimoUso.isVisible = negocio.esUltimoUsado
             binding.listaNegocios.addView(fila.root)
         }
+    }
+
+    private fun abrirMenu() {
+        val navegacion = application as OnboardingNavegacion
+        startActivity(
+            navegacion.intentMenu(this)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        )
+        finish()
     }
 }
