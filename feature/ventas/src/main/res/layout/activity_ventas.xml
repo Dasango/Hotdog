@@ -94,19 +94,209 @@
             android:id="@+id/contenidoHistorial"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:fillViewport="true">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_xl">
+                android:paddingStart="@dimen/space_xl"
+                android:paddingTop="@dimen/space_base"
+                android:paddingEnd="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_xl">
 
-                <TextView
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/ventas_historial_placeholder"
-                    android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo" />
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_filtros_titulo"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/botonFechaDesde"
+                                style="@style/Widget.Hotdog.Button.Secundario"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/space_xs"
+                                android:paddingEnd="@dimen/space_xs"
+                                android:text="@string/ventas_filtro_desde_todas"
+                                android:textSize="@dimen/text_sm" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/botonFechaHasta"
+                                style="@style/Widget.Hotdog.Button.Secundario"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/space_xs"
+                                android:paddingEnd="@dimen/space_xs"
+                                android:text="@string/ventas_filtro_hasta_todas"
+                                android:textSize="@dimen/text_sm" />
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoMetodo"
+                            style="@style/Widget.Ventas.Filtro"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:hint="@string/ventas_filtro_metodo">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/selectorMetodo"
+                                style="@style/Widget.Ventas.Filtro.Texto"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoTrabajador"
+                            style="@style/Widget.Ventas.Filtro"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:hint="@string/ventas_filtro_trabajador">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/selectorTrabajador"
+                                style="@style/Widget.Ventas.Filtro.Texto"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/botonLimpiarFiltros"
+                            style="@style/Widget.Hotdog.Button.Secundario"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_md"
+                            android:text="@string/ventas_filtros_limpiar" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/bloqueFiados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_fiados_titulo"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_fiados_detalle"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted" />
+
+                        <LinearLayout
+                            android:id="@+id/listaFiados"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/bloqueRegalos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_regalos_titulo"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_regalos_detalle"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted" />
+
+                        <LinearLayout
+                            android:id="@+id/listaRegalos"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <include
+                    android:id="@+id/vistaVaciaHistorial"
+                    layout="@layout/include_estado_vacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaOrdenes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:visibility="gone"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 

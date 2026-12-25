@@ -12,4 +12,47 @@
     <string name="ventas_error_carga">No se pudieron cargar las ventas</string>
     <string name="ventas_error_carga_detalle">Ocurrió un problema al consultar los datos del negocio.</string>
     <string name="ventas_sin_detalle">Sin información disponible.</string>
+
+    <string name="ventas_filtros_titulo">Filtros</string>
+    <string name="ventas_filtro_desde_todas">Desde: Todas</string>
+    <string name="ventas_filtro_hasta_todas">Hasta: Todas</string>
+    <string name="ventas_filtro_desde_fecha">Desde: %1$s</string>
+    <string name="ventas_filtro_hasta_fecha">Hasta: %1$s</string>
+    <string name="ventas_filtro_metodo">Método de pago</string>
+    <string name="ventas_filtro_trabajador">Trabajador</string>
+    <string name="ventas_filtro_todos_metodos">Todos los métodos</string>
+    <string name="ventas_filtro_todos_trabajadores">Todos los trabajadores</string>
+    <string name="ventas_filtros_limpiar">Limpiar filtros</string>
+    <string name="ventas_quitar_fecha">Quitar fecha</string>
+
+    <string name="ventas_fiados_titulo">Fiados pendientes</string>
+    <string name="ventas_fiados_detalle">Saldos pendientes agrupados por cliente.</string>
+    <string name="ventas_regalos_titulo">Regalos por destinatario</string>
+    <string name="ventas_regalos_detalle">Valor entregado como regalo; no es ingreso cobrado.</string>
+    <string name="ventas_grupo_cantidad">%1$s (%2$d pagos)</string>
+
+    <string name="ventas_historial_vacio">Aún no hay ventas registradas.</string>
+    <string name="ventas_historial_filtrado_vacio">No hay órdenes que coincidan con los filtros.</string>
+
+    <string name="ventas_pedido_numero">Pedido #%1$d</string>
+    <string name="ventas_pedido_autor">Autor: %1$s</string>
+    <string name="ventas_pedido_cliente">Cliente: %1$s</string>
+    <string name="ventas_pedido_pagos">Pagos: %1$s</string>
+    <string name="ventas_pedido_sin_pagos">Sin pagos registrados</string>
+    <string name="ventas_pedido_titulo">Pedido #%1$d</string>
+    <string name="ventas_detalle_estado">Estado: %1$s</string>
+    <string name="ventas_detalle_meta">%1$s · Autor: %2$s</string>
+    <string name="ventas_detalle_items">Ítems</string>
+    <string name="ventas_detalle_pagos">Pagos</string>
+    <string name="ventas_detalle_sin_items">Sin ítems registrados.</string>
+    <string name="ventas_detalle_item_cantidad">%1$d x %2$s</string>
+    <string name="ventas_detalle_nota">Nota: %1$s</string>
+    <string name="ventas_detalle_estado_item">Estado: %1$s</string>
+    <string name="ventas_detalle_pago_linea">%1$s · %2$s</string>
+    <string name="ventas_detalle_regalo">Regalo (no es ingreso)</string>
+    <string name="ventas_detalle_fiado_pendiente">Fiado pendiente</string>
+    <string name="ventas_detalle_fiado_saldado">Fiado saldado</string>
+    <string name="ventas_detalle_descuento">Descuento: %1$s</string>
+    <string name="ventas_detalle_total">Total: %1$s</string>
+    <string name="ventas_detalle_error">No se pudo cargar el detalle del pedido.</string>
 </resources>

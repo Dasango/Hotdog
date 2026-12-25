@@ -1,7 +1,11 @@
 package com.example.hotdog.feature.ventas
 
+import android.app.DatePickerDialog
+import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
+import android.widget.ArrayAdapter
+import android.widget.LinearLayout
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -10,16 +14,23 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.hotdog.core.designsystem.BarraInferior
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
+import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.ventas.databinding.ActivityVentasBinding
+import com.example.hotdog.feature.ventas.databinding.ItemResumenGrupoBinding
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
+import java.util.Calendar
 import com.example.hotdog.core.designsystem.R as DesignR
 
 class VentasActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityVentasBinding
+    private lateinit var historialAdapter: HistorialAdapter
     private var actualizandoPestanas = false
+    private var actualizandoFiltros = false
     private var estadoActual = VentasEstado()
+    private var opcionesMetodos: List<OpcionFiltro> = emptyList()
+    private var opcionesTrabajadores: List<OpcionFiltro> = emptyList()
 
     private val viewModel: VentasViewModel by viewModels()
 
@@ -30,6 +41,18 @@ class VentasActivity : AppCompatActivity() {
         PantallaConEncabezado.aplicar(this, binding.raiz, binding.encabezado, R.string.ventas_titulo)
         BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_ventas)
         configurarPestanas()
+        configurarFiltros()
+        historialAdapter = HistorialAdapter { fila ->
+            viewModel.cargarDetalle(fila.orden.id) { detalle ->
+                if (isFinishing || isDestroyed) return@cargarDetalle
+                if (detalle == null) {
+                    ToastConIcono.triste(this, R.string.ventas_detalle_error)
+                } else {
+                    DetallePedidoTarjeta(this, detalle).show()
+                }
+            }
+        }
+        binding.listaOrdenes.adapter = historialAdapter
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.estado.collect { mostrar(it) }
@@ -53,6 +76,55 @@ class VentasActivity : AppCompatActivity() {
         })
     }
 
+    private fun configurarFiltros() {
+        binding.botonFechaDesde.setOnClickListener { abrirSelectorFecha(esDesde = true) }
+        binding.botonFechaHasta.setOnClickListener { abrirSelectorFecha(esDesde = false) }
+        binding.botonLimpiarFiltros.setOnClickListener { viewModel.limpiarFiltros() }
+        binding.selectorMetodo.setOnItemClickListener { _, _, position, _ ->
+            if (actualizandoFiltros) return@setOnItemClickListener
+            val id = if (position == 0) null else opcionesMetodos.getOrNull(position - 1)?.id
+            viewModel.seleccionarMetodo(id)
+        }
+        binding.selectorTrabajador.setOnItemClickListener { _, _, position, _ ->
+            if (actualizandoFiltros) return@setOnItemClickListener
+            val id = if (position == 0) null else opcionesTrabajadores.getOrNull(position - 1)?.id
+            viewModel.seleccionarTrabajador(id)
+        }
+    }
+
+    private fun abrirSelectorFecha(esDesde: Boolean) {
+        val actual = if (esDesde) {
+            estadoActual.historial.filtro.desde
+        } else {
+            estadoActual.historial.filtro.hasta
+        }
+        val calendario = Calendar.getInstance().apply { timeInMillis = actual ?: FechasVentas.ahora() }
+        val dialogo = DatePickerDialog(
+            this,
+            { _, anio, mes, dia ->
+                val seleccion = Calendar.getInstance().apply {
+                    set(Calendar.YEAR, anio)
+                    set(Calendar.MONTH, mes)
+                    set(Calendar.DAY_OF_MONTH, dia)
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+                if (esDesde) viewModel.filtrarDesde(seleccion) else viewModel.filtrarHasta(seleccion)
+            },
+            calendario.get(Calendar.YEAR),
+            calendario.get(Calendar.MONTH),
+            calendario.get(Calendar.DAY_OF_MONTH),
+        )
+        if (actual != null) {
+            dialogo.setButton(DialogInterface.BUTTON_NEUTRAL, getString(R.string.ventas_quitar_fecha)) { _, _ ->
+                if (esDesde) viewModel.quitarFechaDesde() else viewModel.quitarFechaHasta()
+            }
+        }
+        dialogo.show()
+    }
+
     private fun mostrar(estado: VentasEstado) {
         estadoActual = estado
         val mostrarContenido = estado.mostrarContenido
@@ -70,6 +142,7 @@ class VentasActivity : AppCompatActivity() {
                 if (estado.pestana == VentasPestana.HISTORIAL) View.VISIBLE else View.GONE
             binding.contenidoReportes.visibility =
                 if (estado.pestana == VentasPestana.REPORTES) View.VISIBLE else View.GONE
+            mostrarHistorial(estado)
             return
         }
 
@@ -91,6 +164,96 @@ class VentasActivity : AppCompatActivity() {
         }
     }
 
+    private fun mostrarHistorial(estado: VentasEstado) {
+        val historial = estado.historial
+        mostrarFiltros(historial)
+        binding.botonFechaDesde.text = historial.filtro.desde?.let {
+            getString(R.string.ventas_filtro_desde_fecha, FechasVentas.fechaCorta(it))
+        } ?: getString(R.string.ventas_filtro_desde_todas)
+        binding.botonFechaHasta.text = historial.filtro.hasta?.let {
+            getString(R.string.ventas_filtro_hasta_fecha, FechasVentas.fechaCorta(it))
+        } ?: getString(R.string.ventas_filtro_hasta_todas)
+
+        mostrarGrupos(
+            binding.bloqueFiados,
+            binding.listaFiados,
+            historial.fiadosPendientes.map {
+                FilaResumen(it.clienteNombre, it.totalCentavos, it.cantidadPagos)
+            },
+        )
+        mostrarGrupos(
+            binding.bloqueRegalos,
+            binding.listaRegalos,
+            historial.regalos.map {
+                FilaResumen(it.clienteNombre, it.totalCentavos, it.cantidadPagos)
+            },
+        )
+
+        historialAdapter.submitList(historial.ordenes)
+        val vacia = historial.ordenes.isEmpty()
+        binding.listaOrdenes.visibility = if (vacia) View.GONE else View.VISIBLE
+        binding.vistaVaciaHistorial.root.visibility = if (vacia) View.VISIBLE else View.GONE
+        if (vacia) {
+            binding.vistaVaciaHistorial.textoVacio.setText(
+                if (historial.hayOrdenes) {
+                    R.string.ventas_historial_filtrado_vacio
+                } else {
+                    R.string.ventas_historial_vacio
+                },
+            )
+        }
+    }
+
+    private fun mostrarFiltros(historial: VentasHistorialEstado) {
+        actualizandoFiltros = true
+        opcionesMetodos = historial.metodosPago
+        opcionesTrabajadores = historial.trabajadores
+
+        val etiquetasMetodos = listOf(getString(R.string.ventas_filtro_todos_metodos)) +
+            opcionesMetodos.map { it.nombre }
+        binding.selectorMetodo.setAdapter(
+            ArrayAdapter(this, R.layout.item_desplegable, etiquetasMetodos)
+        )
+        val indiceMetodo = opcionesMetodos.indexOfFirst { it.id == historial.filtro.metodoPagoId }
+        binding.selectorMetodo.setText(
+            etiquetasMetodos[if (indiceMetodo >= 0) indiceMetodo + 1 else 0],
+            false,
+        )
+
+        val etiquetasTrabajadores = listOf(getString(R.string.ventas_filtro_todos_trabajadores)) +
+            opcionesTrabajadores.map { it.nombre }
+        binding.selectorTrabajador.setAdapter(
+            ArrayAdapter(this, R.layout.item_desplegable, etiquetasTrabajadores)
+        )
+        val indiceTrabajador = opcionesTrabajadores.indexOfFirst {
+            it.id == historial.filtro.trabajadorId
+        }
+        binding.selectorTrabajador.setText(
+            etiquetasTrabajadores[if (indiceTrabajador >= 0) indiceTrabajador + 1 else 0],
+            false,
+        )
+        actualizandoFiltros = false
+    }
+
+    private fun mostrarGrupos(
+        bloque: View,
+        contenedor: LinearLayout,
+        filas: List<FilaResumen>,
+    ) {
+        bloque.visibility = if (filas.isEmpty()) View.GONE else View.VISIBLE
+        contenedor.removeAllViews()
+        filas.forEach { fila ->
+            val item = ItemResumenGrupoBinding.inflate(layoutInflater, contenedor, false)
+            item.textoNombreGrupo.text = if (fila.cantidad > 1) {
+                getString(R.string.ventas_grupo_cantidad, fila.nombre, fila.cantidad)
+            } else {
+                fila.nombre
+            }
+            item.textoMontoGrupo.text = FormatoVentas.moneda(fila.totalCentavos)
+            contenedor.addView(item.root)
+        }
+    }
+
     private fun mostrarEstadoPantalla(
         titulo: Int?,
         detalle: Int?,
@@ -105,4 +268,10 @@ class VentasActivity : AppCompatActivity() {
             ContextCompat.getColor(this, color ?: android.R.color.black)
         )
     }
+
+    private data class FilaResumen(
+        val nombre: String,
+        val totalCentavos: Long,
+        val cantidad: Int,
+    )
 }
