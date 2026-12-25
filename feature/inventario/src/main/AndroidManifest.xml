@@ -5,6 +5,7 @@
         <activity
             android:name=".InventarioActivity"
             android:exported="false"
-            android:theme="@style/Theme.Hotdog.Encabezado" />
+            android:theme="@style/Theme.Hotdog.Encabezado"
+            android:windowSoftInputMode="adjustPan" />
     </application>
 </manifest>
