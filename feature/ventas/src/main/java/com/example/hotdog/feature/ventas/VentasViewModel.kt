@@ -5,6 +5,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.hotdog.core.model.Cliente
 import com.example.hotdog.core.model.Compra
+import com.example.hotdog.core.model.Devolucion
+import com.example.hotdog.core.model.EstadoOrden
 import com.example.hotdog.core.model.MetodoPago
 import com.example.hotdog.core.model.Orden
 import com.example.hotdog.core.model.Pago
@@ -32,6 +34,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
     private val dependencias = application as VentasDependencias
     private val pestanaSeleccionada = MutableStateFlow(VentasPestana.HISTORIAL)
     private val filtroHistorial = MutableStateFlow(FiltroHistorial())
+    private val periodoSeleccion = MutableStateFlow(PeriodoSeleccion())
 
     private val usuariosCache = mutableMapOf<String, String?>()
     private val metodosCache = mutableMapOf<String, String?>()
@@ -70,6 +73,41 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
         filtroHistorial.value = FiltroHistorial()
     }
 
+    fun seleccionarPeriodo(preset: PeriodoPreset) {
+        periodoSeleccion.update { actual ->
+            if (preset == PeriodoPreset.PERSONALIZADO &&
+                (actual.desdePersonalizado == null || actual.hastaPersonalizado == null)
+            ) {
+                val ahora = FechasVentas.ahora()
+                PeriodoSeleccion(
+                    preset = preset,
+                    desdePersonalizado = FechasVentas.inicioMes(ahora),
+                    hastaPersonalizado = FechasVentas.finMes(ahora),
+                )
+            } else {
+                actual.copy(preset = preset)
+            }
+        }
+    }
+
+    fun seleccionarReporteDesde(millis: Long) {
+        periodoSeleccion.update {
+            it.copy(
+                preset = PeriodoPreset.PERSONALIZADO,
+                desdePersonalizado = FechasVentas.inicioDia(millis),
+            )
+        }
+    }
+
+    fun seleccionarReporteHasta(millis: Long) {
+        periodoSeleccion.update {
+            it.copy(
+                preset = PeriodoPreset.PERSONALIZADO,
+                hastaPersonalizado = FechasVentas.finDia(millis),
+            )
+        }
+    }
+
     fun cargarDetalle(ordenId: String, alListo: (DetallePedido?) -> Unit) {
         val orden = estado.value.historial.ordenes.firstOrNull { it.orden.id == ordenId }
         if (orden == null) {
@@ -100,6 +138,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
                 else -> flow {
                     if (negocioConFiltros != negocioId) {
                         filtroHistorial.value = FiltroHistorial()
+                        periodoSeleccion.value = PeriodoSeleccion()
                         negocioConFiltros = negocioId
                     }
                     emit(ResultadoVentas(sesion, VentasAcceso.CARGANDO))
@@ -108,13 +147,15 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
                             observarDatos(negocioId),
                             filtroHistorial,
                             pestanaSeleccionada,
-                        ) { datos, filtro, pestana ->
+                            periodoSeleccion,
+                        ) { datos, filtro, pestana, periodo ->
                             ResultadoVentas(
                                 sesion = sesion,
                                 acceso = VentasAcceso.PERMITIDO,
                                 datos = datos,
                                 filtro = filtro,
                                 pestana = pestana,
+                                periodo = periodo,
                             )
                         },
                     )
@@ -126,12 +167,21 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
         }
         .map { resultado ->
             val aplicacion = getApplication<Application>()
-            val historial = if (
-                resultado.acceso == VentasAcceso.PERMITIDO && !resultado.error && resultado.datos != null
-            ) {
-                HistorialCalculo.calcular(resultado.datos, resultado.filtro)
+            val conDatos = resultado.acceso == VentasAcceso.PERMITIDO &&
+                !resultado.error &&
+                resultado.datos != null
+            val historial = if (conDatos) {
+                HistorialCalculo.calcular(resultado.datos!!, resultado.filtro)
             } else {
                 VentasHistorialEstado(filtro = resultado.filtro)
+            }
+            val reportes = if (conDatos) {
+                VentasReportesEstado(
+                    seleccion = resultado.periodo,
+                    reporte = ReportesCalculo.calcular(resultado.datos!!, resultado.periodo),
+                )
+            } else {
+                VentasReportesEstado(seleccion = resultado.periodo)
             }
             VentasEstado(
                 acceso = resultado.acceso,
@@ -145,6 +195,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
                     else -> null
                 },
                 historial = historial,
+                reportes = reportes,
             )
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), VentasEstado())
@@ -197,6 +248,26 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
             .distinct()
             .forEach { id -> resolverUsuario(id)?.let { nombresUsuarios[id] = it } }
 
+        val devolucionesPorPago = mutableMapOf<String, List<Devolucion>>()
+        val ordenesDevueltas = base.ordenes
+            .filter { it.estado == EstadoOrden.DEVUELTA_PARCIAL }
+            .map { it.id }
+            .toSet()
+        base.pagos
+            .filter { it.ordenId in ordenesDevueltas }
+            .forEach { pago ->
+                val devoluciones = try {
+                    dependencias.ordenRepository.obtenerDevoluciones(pago.id)
+                } catch (cancelacion: CancellationException) {
+                    throw cancelacion
+                } catch (_: Exception) {
+                    emptyList()
+                }
+                if (devoluciones.isNotEmpty()) {
+                    devolucionesPorPago[pago.id] = devoluciones
+                }
+            }
+
         return DatosVentas(
             ordenes = base.ordenes,
             pagos = base.pagos,
@@ -207,6 +278,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
             nombresMetodos = nombresMetodos,
             nombresClientes = nombresClientes,
             nombresUsuarios = nombresUsuarios,
+            devolucionesPorPago = devolucionesPorPago,
         )
     }
 
@@ -260,6 +332,7 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
         val datos: DatosVentas? = null,
         val filtro: FiltroHistorial = FiltroHistorial(),
         val pestana: VentasPestana = VentasPestana.HISTORIAL,
+        val periodo: PeriodoSeleccion = PeriodoSeleccion(),
         val error: Boolean = false,
     )
 

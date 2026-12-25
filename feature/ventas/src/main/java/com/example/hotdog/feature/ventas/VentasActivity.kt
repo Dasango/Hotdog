@@ -28,6 +28,7 @@ class VentasActivity : AppCompatActivity() {
     private lateinit var historialAdapter: HistorialAdapter
     private var actualizandoPestanas = false
     private var actualizandoFiltros = false
+    private var actualizandoPeriodo = false
     private var estadoActual = VentasEstado()
     private var opcionesMetodos: List<OpcionFiltro> = emptyList()
     private var opcionesTrabajadores: List<OpcionFiltro> = emptyList()
@@ -42,6 +43,7 @@ class VentasActivity : AppCompatActivity() {
         BarraInferior.gestion(this, binding.encabezado, binding.barraInferior, DesignR.id.pestana_ventas)
         configurarPestanas()
         configurarFiltros()
+        configurarReportes()
         historialAdapter = HistorialAdapter { fila ->
             viewModel.cargarDetalle(fila.orden.id) { detalle ->
                 if (isFinishing || isDestroyed) return@cargarDetalle
@@ -90,6 +92,68 @@ class VentasActivity : AppCompatActivity() {
             val id = if (position == 0) null else opcionesTrabajadores.getOrNull(position - 1)?.id
             viewModel.seleccionarTrabajador(id)
         }
+    }
+
+    private fun configurarReportes() {
+        binding.selectorPeriodo.setOnItemClickListener { _, _, position, _ ->
+            if (actualizandoPeriodo) return@setOnItemClickListener
+            val preset = presetsPeriodo().getOrNull(position) ?: return@setOnItemClickListener
+            viewModel.seleccionarPeriodo(preset)
+        }
+        binding.botonReporteDesde.setOnClickListener { abrirSelectorFechaReporte(esDesde = true) }
+        binding.botonReporteHasta.setOnClickListener { abrirSelectorFechaReporte(esDesde = false) }
+    }
+
+    private fun presetsPeriodo(): List<PeriodoPreset> = listOf(
+        PeriodoPreset.HOY,
+        PeriodoPreset.SIETE_DIAS,
+        PeriodoPreset.MES,
+        PeriodoPreset.TODO,
+        PeriodoPreset.PERSONALIZADO,
+    )
+
+    private fun etiquetaPreset(preset: PeriodoPreset): String = getString(
+        when (preset) {
+            PeriodoPreset.HOY -> R.string.ventas_reporte_preset_hoy
+            PeriodoPreset.SIETE_DIAS -> R.string.ventas_reporte_preset_siete
+            PeriodoPreset.MES -> R.string.ventas_reporte_preset_mes
+            PeriodoPreset.TODO -> R.string.ventas_reporte_preset_todo
+            PeriodoPreset.PERSONALIZADO -> R.string.ventas_reporte_preset_personalizado
+        }
+    )
+
+    private fun abrirSelectorFechaReporte(esDesde: Boolean) {
+        val seleccion = estadoActual.reportes.seleccion
+        val reporte = estadoActual.reportes.reporte
+        val actual = if (esDesde) {
+            seleccion.desdePersonalizado ?: reporte.desde
+        } else {
+            seleccion.hastaPersonalizado ?: reporte.hasta
+        }
+        val base = if (actual > 0L) actual else FechasVentas.ahora()
+        val calendario = Calendar.getInstance().apply { timeInMillis = base }
+        DatePickerDialog(
+            this,
+            { _, anio, mes, dia ->
+                val fecha = Calendar.getInstance().apply {
+                    set(Calendar.YEAR, anio)
+                    set(Calendar.MONTH, mes)
+                    set(Calendar.DAY_OF_MONTH, dia)
+                    set(Calendar.HOUR_OF_DAY, 0)
+                    set(Calendar.MINUTE, 0)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }.timeInMillis
+                if (esDesde) {
+                    viewModel.seleccionarReporteDesde(fecha)
+                } else {
+                    viewModel.seleccionarReporteHasta(fecha)
+                }
+            },
+            calendario.get(Calendar.YEAR),
+            calendario.get(Calendar.MONTH),
+            calendario.get(Calendar.DAY_OF_MONTH),
+        ).show()
     }
 
     private fun abrirSelectorFecha(esDesde: Boolean) {
@@ -143,6 +207,7 @@ class VentasActivity : AppCompatActivity() {
             binding.contenidoReportes.visibility =
                 if (estado.pestana == VentasPestana.REPORTES) View.VISIBLE else View.GONE
             mostrarHistorial(estado)
+            mostrarReportes(estado)
             return
         }
 
@@ -252,6 +317,69 @@ class VentasActivity : AppCompatActivity() {
             item.textoMontoGrupo.text = FormatoVentas.moneda(fila.totalCentavos)
             contenedor.addView(item.root)
         }
+    }
+
+    private fun mostrarReportes(estado: VentasEstado) {
+        val reportes = estado.reportes
+        val seleccion = reportes.seleccion
+        val reporte = reportes.reporte
+
+        actualizandoPeriodo = true
+        val presets = presetsPeriodo()
+        val etiquetas = presets.map { etiquetaPreset(it) }
+        binding.selectorPeriodo.setAdapter(
+            ArrayAdapter(this, R.layout.item_desplegable, etiquetas)
+        )
+        val indice = presets.indexOf(seleccion.preset).coerceAtLeast(0)
+        binding.selectorPeriodo.setText(etiquetas[indice], false)
+        actualizandoPeriodo = false
+
+        val personalizado = seleccion.preset == PeriodoPreset.PERSONALIZADO
+        binding.filaFechasReporte.visibility = if (personalizado) View.VISIBLE else View.GONE
+        binding.textoReporteRango.text = getString(
+            R.string.ventas_reporte_rango,
+            reporte.etiquetaPeriodo,
+        )
+        if (personalizado) {
+            val desde = seleccion.desdePersonalizado ?: reporte.desde
+            val hasta = seleccion.hastaPersonalizado ?: reporte.hasta
+            binding.botonReporteDesde.text = getString(
+                R.string.ventas_reporte_desde,
+                FechasVentas.fechaCorta(desde),
+            )
+            binding.botonReporteHasta.text = getString(
+                R.string.ventas_reporte_hasta,
+                FechasVentas.fechaCorta(hasta),
+            )
+        }
+
+        binding.textoReporteVentasNetas.text = getString(
+            R.string.ventas_reporte_ventas_netas,
+            FormatoVentas.moneda(reporte.ventasNetasCentavos),
+        )
+        binding.textoReporteVentasBrutas.text = getString(
+            R.string.ventas_reporte_ventas_brutas,
+            FormatoVentas.moneda(reporte.ventasBrutasCentavos),
+        )
+        binding.textoReporteRegalos.text = getString(
+            R.string.ventas_reporte_regalos,
+            FormatoVentas.moneda(reporte.regalosCentavos),
+        )
+        binding.textoReporteDevoluciones.text = getString(
+            R.string.ventas_reporte_devoluciones,
+            FormatoVentas.moneda(reporte.devolucionesCentavos),
+        )
+        binding.textoReporteCompras.text = getString(
+            R.string.ventas_reporte_compras,
+            FormatoVentas.moneda(reporte.comprasCentavos),
+        )
+        binding.textoReporteGanancia.text = getString(
+            R.string.ventas_reporte_ganancia,
+            FormatoVentas.moneda(reporte.gananciaCentavos),
+        )
+        binding.vistaVaciaReportes.root.visibility =
+            if (reporte.sinDatos) View.VISIBLE else View.GONE
+        binding.vistaVaciaReportes.textoVacio.setText(R.string.ventas_reportes_vacio)
     }
 
     private fun mostrarEstadoPantalla(

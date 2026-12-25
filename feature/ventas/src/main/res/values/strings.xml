@@ -55,4 +55,23 @@
     <string name="ventas_detalle_descuento">Descuento: %1$s</string>
     <string name="ventas_detalle_total">Total: %1$s</string>
     <string name="ventas_detalle_error">No se pudo cargar el detalle del pedido.</string>
+
+    <string name="ventas_reporte_periodo">Periodo</string>
+    <string name="ventas_reporte_preset_hoy">Hoy</string>
+    <string name="ventas_reporte_preset_siete">Últimos 7 días</string>
+    <string name="ventas_reporte_preset_mes">Mes actual</string>
+    <string name="ventas_reporte_preset_todo">Todo</string>
+    <string name="ventas_reporte_preset_personalizado">Personalizado</string>
+    <string name="ventas_reporte_desde">Desde: %1$s</string>
+    <string name="ventas_reporte_hasta">Hasta: %1$s</string>
+    <string name="ventas_reporte_rango">Periodo: %1$s</string>
+    <string name="ventas_reporte_totales">Totales del periodo</string>
+    <string name="ventas_reporte_ventas_netas">Ventas netas: %1$s</string>
+    <string name="ventas_reporte_ventas_brutas">Ventas brutas: %1$s</string>
+    <string name="ventas_reporte_regalos">Regalos (no ingreso): %1$s</string>
+    <string name="ventas_reporte_devoluciones">Devoluciones: %1$s</string>
+    <string name="ventas_reporte_compras">Compras: %1$s</string>
+    <string name="ventas_reporte_ganancia">Ganancia: %1$s</string>
+    <string name="ventas_reporte_nota">Ventas netas = ventas brutas − regalos − devoluciones. Incluye fiados; ganancia = ventas netas − compras.</string>
+    <string name="ventas_reportes_vacio">Aún no hay ventas ni compras en este periodo.</string>
 </resources>

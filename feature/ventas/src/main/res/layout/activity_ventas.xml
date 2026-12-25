@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/raiz"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -304,6 +305,7 @@
             android:id="@+id/contenidoReportes"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:fillViewport="true"
             android:visibility="gone">
 
@@ -311,13 +313,173 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="@dimen/space_xl">
+                android:paddingStart="@dimen/space_xl"
+                android:paddingTop="@dimen/space_base"
+                android:paddingEnd="@dimen/space_xl"
+                android:paddingBottom="@dimen/space_xl">
 
-                <TextView
+                <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/ventas_reportes_placeholder"
-                    android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo" />
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoPeriodo"
+                            style="@style/Widget.Ventas.Filtro"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="@string/ventas_reporte_periodo">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/selectorPeriodo"
+                                style="@style/Widget.Ventas.Filtro.Texto"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/textoReporteRango"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted"
+                            tools:text="Periodo: 25/12/2026" />
+
+                        <LinearLayout
+                            android:id="@+id/filaFechasReporte"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/botonReporteDesde"
+                                style="@style/Widget.Hotdog.Button.Secundario"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/space_xs"
+                                android:paddingEnd="@dimen/space_xs"
+                                android:textSize="@dimen/text_sm" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/botonReporteHasta"
+                                style="@style/Widget.Hotdog.Button.Secundario"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/space_xs"
+                                android:layout_weight="1"
+                                android:paddingStart="@dimen/space_xs"
+                                android:paddingEnd="@dimen/space_xs"
+                                android:textSize="@dimen/text_sm" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_reporte_totales"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/textoReporteVentasNetas"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold"
+                            tools:text="Ventas netas: $120.00" />
+
+                        <TextView
+                            android:id="@+id/textoReporteVentasBrutas"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+                            tools:text="Ventas brutas: $130.00" />
+
+                        <TextView
+                            android:id="@+id/textoReporteRegalos"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2xs"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted"
+                            tools:text="Regalos (no ingreso): $5.00" />
+
+                        <TextView
+                            android:id="@+id/textoReporteDevoluciones"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2xs"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted"
+                            tools:text="Devoluciones: $5.00" />
+
+                        <TextView
+                            android:id="@+id/textoReporteCompras"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Cuerpo"
+                            tools:text="Compras: $40.00" />
+
+                        <TextView
+                            android:id="@+id/textoReporteGanancia"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_xs"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold"
+                            tools:text="Ganancia: $80.00" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:text="@string/ventas_reporte_nota"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Pequeno"
+                            android:textColor="@color/text_muted" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <include
+                    android:id="@+id/vistaVaciaReportes"
+                    layout="@layout/include_estado_vacio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    android:visibility="gone" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </FrameLayout>
