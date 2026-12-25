@@ -25,7 +25,14 @@ object ReportesCalculo {
 
         val pagosPorOrden = datos.pagos.groupBy { it.ordenId }
         datos.ordenes
-            .filter { it.estado == EstadoOrden.PAGADA || it.estado == EstadoOrden.DEVUELTA_PARCIAL }
+            .filter { orden ->
+                orden.estado == EstadoOrden.PAGADA ||
+                    orden.estado == EstadoOrden.DEVUELTA_PARCIAL ||
+                    (orden.estado == EstadoOrden.ANULADA &&
+                        pagosPorOrden[orden.id].orEmpty().any { pago ->
+                            datos.devolucionesPorPago[pago.id].orEmpty().isNotEmpty()
+                        })
+            }
             .filter { it.creadaEn in inicio..fin }
             .forEach { orden ->
                 val pagos = pagosPorOrden[orden.id].orEmpty()

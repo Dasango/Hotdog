@@ -92,21 +92,28 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
 
     fun seleccionarReporteDesde(millis: Long) {
         periodoSeleccion.update {
-            it.copy(
-                preset = PeriodoPreset.PERSONALIZADO,
-                desdePersonalizado = FechasVentas.inicioDia(millis),
+            it.normalizarPersonalizado(
+                desde = FechasVentas.inicioDia(millis),
+                hasta = it.hastaPersonalizado ?: FechasVentas.finDia(millis),
             )
         }
     }
 
     fun seleccionarReporteHasta(millis: Long) {
         periodoSeleccion.update {
-            it.copy(
-                preset = PeriodoPreset.PERSONALIZADO,
-                hastaPersonalizado = FechasVentas.finDia(millis),
+            it.normalizarPersonalizado(
+                desde = it.desdePersonalizado ?: FechasVentas.inicioDia(millis),
+                hasta = FechasVentas.finDia(millis),
             )
         }
     }
+
+    private fun PeriodoSeleccion.normalizarPersonalizado(desde: Long, hasta: Long) =
+        copy(
+            preset = PeriodoPreset.PERSONALIZADO,
+            desdePersonalizado = minOf(FechasVentas.inicioDia(desde), FechasVentas.inicioDia(hasta)),
+            hastaPersonalizado = maxOf(FechasVentas.finDia(desde), FechasVentas.finDia(hasta)),
+        )
 
     fun cargarDetalle(ordenId: String, alListo: (DetallePedido?) -> Unit) {
         val orden = estado.value.historial.ordenes.firstOrNull { it.orden.id == ordenId }
@@ -250,7 +257,9 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
 
         val devolucionesPorPago = mutableMapOf<String, List<Devolucion>>()
         val ordenesDevueltas = base.ordenes
-            .filter { it.estado == EstadoOrden.DEVUELTA_PARCIAL }
+            .filter {
+                it.estado == EstadoOrden.DEVUELTA_PARCIAL || it.estado == EstadoOrden.ANULADA
+            }
             .map { it.id }
             .toSet()
         base.pagos
@@ -260,8 +269,6 @@ class VentasViewModel(application: Application) : AndroidViewModel(application) 
                     dependencias.ordenRepository.obtenerDevoluciones(pago.id)
                 } catch (cancelacion: CancellationException) {
                     throw cancelacion
-                } catch (_: Exception) {
-                    emptyList()
                 }
                 if (devoluciones.isNotEmpty()) {
                     devolucionesPorPago[pago.id] = devoluciones
