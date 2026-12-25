@@ -11,3 +11,6 @@ local.properties
 .vscode/
 bin/
 google-services.json
+
+# Documento de análisis local para la implementación de Ventas y pagos.
+/ROADMAP_VENTAS_Y_PAGOS.md

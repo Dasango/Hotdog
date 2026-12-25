@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="ventas_titulo">Ventas y pagos</string>
-    <string name="ventas_en_construccion">Pantalla en construcción</string>
+    <string name="ventas_pestana_historial">Historial</string>
+    <string name="ventas_pestana_reportes">Reportes</string>
+    <string name="ventas_historial_placeholder">Historial de ventas y pagos</string>
+    <string name="ventas_reportes_placeholder">Reportes de ventas, compras y ganancia</string>
     <string name="ventas_sin_negocio">No hay un negocio activo</string>
+    <string name="ventas_sin_negocio_detalle">Selecciona o crea un negocio para consultar sus ventas y pagos.</string>
+    <string name="ventas_acceso_restringido">Acceso restringido</string>
+    <string name="ventas_acceso_restringido_detalle">Solo el dueño del negocio puede consultar el historial y los reportes de ventas.</string>
+    <string name="ventas_error_carga">No se pudieron cargar las ventas</string>
+    <string name="ventas_error_carga_detalle">Ocurrió un problema al consultar los datos del negocio.</string>
+    <string name="ventas_sin_detalle">Sin información disponible.</string>
 </resources>
