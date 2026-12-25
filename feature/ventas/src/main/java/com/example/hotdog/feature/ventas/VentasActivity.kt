@@ -109,6 +109,7 @@ class VentasActivity : AppCompatActivity() {
         binding.botonReporteHasta.setOnClickListener { abrirSelectorFechaReporte(esDesde = false) }
         binding.botonExportarCsv.setOnClickListener { exportarCsv() }
         binding.botonExportarImagen.setOnClickListener { exportarImagen() }
+        binding.botonExportarPdf.setOnClickListener { exportarPdf() }
     }
 
     private fun exportarCsv() {
@@ -127,6 +128,32 @@ class VentasActivity : AppCompatActivity() {
                     uri,
                     Compartir.TIPO_CSV,
                     getString(R.string.ventas_exportar_csv_chooser),
+                )
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                ToastConIcono.triste(this@VentasActivity, R.string.ventas_exportar_error)
+            }
+        }
+    }
+
+    private fun exportarPdf() {
+        val exportacion = ReporteExportacion.desde(estadoActual.reportes.reporte)
+        lifecycleScope.launch {
+            try {
+                val uri = withContext(Dispatchers.IO) {
+                    Compartir.pdf(
+                        this@VentasActivity,
+                        exportacion.nombreArchivo,
+                        exportacion.titulo,
+                        exportacion.lineasPdf,
+                    )
+                }
+                Compartir.abrirMenuCompartir(
+                    this@VentasActivity,
+                    uri,
+                    Compartir.TIPO_PDF,
+                    getString(R.string.ventas_exportar_pdf_chooser),
                 )
             } catch (cancelacion: CancellationException) {
                 throw cancelacion

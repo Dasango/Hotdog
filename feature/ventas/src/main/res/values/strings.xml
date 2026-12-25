@@ -87,4 +87,6 @@
     <string name="ventas_exportar_error">No se pudo generar el archivo para compartir.</string>
     <string name="ventas_exportar_imagen">Compartir imagen PNG</string>
     <string name="ventas_exportar_imagen_chooser">Compartir reporte PNG</string>
+    <string name="ventas_exportar_pdf">Compartir PDF</string>
+    <string name="ventas_exportar_pdf_chooser">Compartir reporte PDF</string>
 </resources>

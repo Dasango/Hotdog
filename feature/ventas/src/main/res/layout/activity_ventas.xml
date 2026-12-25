@@ -578,6 +578,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/space_sm"
                             android:text="@string/ventas_exportar_imagen" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/botonExportarPdf"
+                            style="@style/Widget.Hotdog.Button.Secundario"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_sm"
+                            android:text="@string/ventas_exportar_pdf" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
