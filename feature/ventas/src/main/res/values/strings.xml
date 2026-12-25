@@ -80,4 +80,9 @@
     <string name="ventas_grafico_compras">Compras</string>
     <string name="ventas_grafico_vacio">Sin datos en el periodo</string>
     <string name="ventas_grafico_descripcion">Gráfico de ventas netas y compras</string>
+    <string name="ventas_exportar_titulo">Exportar reporte</string>
+    <string name="ventas_exportar_descripcion">Comparte el periodo, los totales y el detalle diario y mensual.</string>
+    <string name="ventas_exportar_csv">Compartir CSV</string>
+    <string name="ventas_exportar_csv_chooser">Compartir reporte CSV</string>
+    <string name="ventas_exportar_error">No se pudo generar el archivo para compartir.</string>
 </resources>

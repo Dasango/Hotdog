@@ -12,13 +12,17 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.hotdog.core.compartir.Compartir
 import com.example.hotdog.core.designsystem.BarraInferior
 import com.example.hotdog.core.designsystem.PantallaConEncabezado
 import com.example.hotdog.core.designsystem.ToastConIcono
 import com.example.hotdog.feature.ventas.databinding.ActivityVentasBinding
 import com.example.hotdog.feature.ventas.databinding.ItemResumenGrupoBinding
 import com.google.android.material.tabs.TabLayout
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Calendar
 import com.example.hotdog.core.designsystem.R as DesignR
 
@@ -102,6 +106,32 @@ class VentasActivity : AppCompatActivity() {
         }
         binding.botonReporteDesde.setOnClickListener { abrirSelectorFechaReporte(esDesde = true) }
         binding.botonReporteHasta.setOnClickListener { abrirSelectorFechaReporte(esDesde = false) }
+        binding.botonExportarCsv.setOnClickListener { exportarCsv() }
+    }
+
+    private fun exportarCsv() {
+        val exportacion = ReporteExportacion.desde(estadoActual.reportes.reporte)
+        lifecycleScope.launch {
+            try {
+                val uri = withContext(Dispatchers.IO) {
+                    Compartir.csv(
+                        this@VentasActivity,
+                        exportacion.nombreArchivo,
+                        exportacion.filasCsv,
+                    )
+                }
+                Compartir.abrirMenuCompartir(
+                    this@VentasActivity,
+                    uri,
+                    Compartir.TIPO_CSV,
+                    getString(R.string.ventas_exportar_csv_chooser),
+                )
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                ToastConIcono.triste(this@VentasActivity, R.string.ventas_exportar_error)
+            }
+        }
     }
 
     private fun presetsPeriodo(): List<PeriodoPreset> = listOf(
