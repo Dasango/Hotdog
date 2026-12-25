@@ -1,6 +1,7 @@
 package com.example.hotdog.feature.ventas
 
 import android.app.DatePickerDialog
+import android.graphics.Bitmap
 import android.content.DialogInterface
 import android.os.Bundle
 import android.view.View
@@ -107,6 +108,7 @@ class VentasActivity : AppCompatActivity() {
         binding.botonReporteDesde.setOnClickListener { abrirSelectorFechaReporte(esDesde = true) }
         binding.botonReporteHasta.setOnClickListener { abrirSelectorFechaReporte(esDesde = false) }
         binding.botonExportarCsv.setOnClickListener { exportarCsv() }
+        binding.botonExportarImagen.setOnClickListener { exportarImagen() }
     }
 
     private fun exportarCsv() {
@@ -151,6 +153,36 @@ class VentasActivity : AppCompatActivity() {
             PeriodoPreset.PERSONALIZADO -> R.string.ventas_reporte_preset_personalizado
         }
     )
+
+    private fun exportarImagen() {
+        val exportacion = ReporteExportacion.desde(estadoActual.reportes.reporte)
+        lifecycleScope.launch {
+            var bitmap: Bitmap? = null
+            try {
+                bitmap = ReporteImagen.renderizar(this@VentasActivity, exportacion)
+                val imagen = bitmap
+                val uri = withContext(Dispatchers.IO) {
+                    Compartir.imagen(
+                        this@VentasActivity,
+                        exportacion.nombreArchivo,
+                        imagen,
+                    )
+                }
+                Compartir.abrirMenuCompartir(
+                    this@VentasActivity,
+                    uri,
+                    Compartir.TIPO_PNG,
+                    getString(R.string.ventas_exportar_imagen_chooser),
+                )
+            } catch (cancelacion: CancellationException) {
+                throw cancelacion
+            } catch (_: Exception) {
+                ToastConIcono.triste(this@VentasActivity, R.string.ventas_exportar_error)
+            } finally {
+                bitmap?.recycle()
+            }
+        }
+    }
 
     private fun abrirSelectorFechaReporte(esDesde: Boolean) {
         val seleccion = estadoActual.reportes.seleccion

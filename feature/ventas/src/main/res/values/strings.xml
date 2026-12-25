@@ -85,4 +85,6 @@
     <string name="ventas_exportar_csv">Compartir CSV</string>
     <string name="ventas_exportar_csv_chooser">Compartir reporte CSV</string>
     <string name="ventas_exportar_error">No se pudo generar el archivo para compartir.</string>
+    <string name="ventas_exportar_imagen">Compartir imagen PNG</string>
+    <string name="ventas_exportar_imagen_chooser">Compartir reporte PNG</string>
 </resources>
