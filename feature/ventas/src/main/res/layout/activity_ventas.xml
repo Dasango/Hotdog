@@ -473,6 +473,66 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_grafico_por_dia"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <com.example.hotdog.feature.ventas.GraficoBarrasVentas
+                            android:id="@+id/graficoDia"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/ventas_grafico_alto"
+                            android:layout_marginTop="@dimen/space_xs" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_md"
+                    app:cardBackgroundColor="@color/surface_page"
+                    app:cardCornerRadius="@dimen/radius_xl"
+                    app:strokeColor="@color/surface_border"
+                    app:strokeWidth="@dimen/stroke_hairline">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_base">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ventas_grafico_por_mes"
+                            android:textAppearance="@style/TextAppearance.Hotdog.Subtitulo"
+                            android:textStyle="bold" />
+
+                        <com.example.hotdog.feature.ventas.GraficoBarrasVentas
+                            android:id="@+id/graficoMes"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/ventas_grafico_alto"
+                            android:layout_marginTop="@dimen/space_xs" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <include
                     android:id="@+id/vistaVaciaReportes"
                     layout="@layout/include_estado_vacio"

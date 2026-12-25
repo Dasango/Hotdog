@@ -377,6 +377,8 @@ class VentasActivity : AppCompatActivity() {
             R.string.ventas_reporte_ganancia,
             FormatoVentas.moneda(reporte.gananciaCentavos),
         )
+        binding.graficoDia.setPuntos(reporte.porDia)
+        binding.graficoMes.setPuntos(reporte.porMes)
         binding.vistaVaciaReportes.root.visibility =
             if (reporte.sinDatos) View.VISIBLE else View.GONE
         binding.vistaVaciaReportes.textoVacio.setText(R.string.ventas_reportes_vacio)

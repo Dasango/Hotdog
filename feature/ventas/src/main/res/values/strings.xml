@@ -74,4 +74,10 @@
     <string name="ventas_reporte_ganancia">Ganancia: %1$s</string>
     <string name="ventas_reporte_nota">Ventas netas = ventas brutas − regalos − devoluciones. Incluye fiados; ganancia = ventas netas − compras.</string>
     <string name="ventas_reportes_vacio">Aún no hay ventas ni compras en este periodo.</string>
+    <string name="ventas_grafico_por_dia">Ventas netas y compras por día</string>
+    <string name="ventas_grafico_por_mes">Ventas netas y compras por mes</string>
+    <string name="ventas_grafico_ventas_netas">Ventas netas</string>
+    <string name="ventas_grafico_compras">Compras</string>
+    <string name="ventas_grafico_vacio">Sin datos en el periodo</string>
+    <string name="ventas_grafico_descripcion">Gráfico de ventas netas y compras</string>
 </resources>
