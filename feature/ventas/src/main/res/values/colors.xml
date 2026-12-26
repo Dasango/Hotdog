@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ventas_error">#C62828</color>
+    <color name="ventas_exito">#2E7D32</color>
+    <color name="ventas_grafico_ventas">#F5AF23</color>
+    <color name="ventas_grafico_compras">#8B3A2B</color>
+    <color name="ventas_grafico_eje">#9CA3AF</color>
+    <color name="ventas_chip_fondo">#FFF7E0</color>
+</resources>
